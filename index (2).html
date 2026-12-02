@@ -1,0 +1,3702 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Belajar Geografi — Kelas 11 SMA (Fase F)</title>
+  <style>
+    /* ==========================================================================
+       VARIABEL TEMA & RESET DASAR (OFFLINE-READY, MODERN GEOGRAPHY THEME)
+       ========================================================================== */
+    :root {
+      --primary: #0f766e;         /* Emerald / Teal Geografi */
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --secondary: #0369a1;       /* Ocean Blue */
+      --secondary-light: #e0f2fe;
+      --accent: #d97706;          /* Warm Amber / Terracotta */
+      --accent-light: #fef3c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --transition: all 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGASI UTAMA
+       ========================================================================== */
+    header {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #0369a1 100%);
+      color: #ffffff;
+      padding: 1rem 1.25rem 0;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-download-html {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition);
+    }
+
+    .btn-download-html:hover {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    /* Tab Navigasi Utama */
+    .main-nav {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 0;
+    }
+
+    .main-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      border: none;
+      padding: 0.7rem 1.05rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 10px 10px 0 0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: var(--transition);
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .nav-tab.active {
+      background: var(--bg-body);
+      color: var(--primary-dark);
+    }
+
+    /* ==========================================================================
+       CONTAINER UTAMA & SECTION VIEW
+       ========================================================================== */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       KOMPONEN KARTU, TOMBOL, BADGE
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-emerald { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-blue { background: var(--secondary-light); color: var(--secondary); }
+    .badge-amber { background: var(--accent-light); color: var(--accent); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #ffffff;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #075985;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: #b45309;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: #cbd5e1;
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-bg);
+    }
+
+    /* ==========================================================================
+       TAB 1: BERANDA & DASHBOARD PROGRES
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(120deg, #065f46 0%, #0f766e 60%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 768px) {
+      .hero-banner {
+        grid-template-columns: 1fr;
+        padding: 1.35rem;
+      }
+    }
+
+    .hero-banner h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+
+    .hero-banner p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .bab-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .bab-mini-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    /* ==========================================================================
+       TAB 2: MATERI BELAJAR INTERAKTIF
+       ========================================================================== */
+    .materi-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .materi-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .materi-sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      position: sticky;
+      top: 112px;
+    }
+
+    @media (max-width: 860px) {
+      .materi-sidebar {
+        position: static;
+      }
+    }
+
+    .bab-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.4rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .bab-nav-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .bab-nav-btn.active {
+      background: var(--primary-light);
+      border-color: #99f6e4;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .materi-content h2 {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .materi-section-block {
+      margin-top: 1.35rem;
+      padding-top: 1.15rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .materi-section-block h3 {
+      font-size: 1.1rem;
+      color: var(--secondary);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .materi-content p {
+      margin-bottom: 0.75rem;
+      color: #1e293b;
+    }
+
+    .materi-content ul, .materi-content ol {
+      margin-left: 1.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .materi-content li {
+      margin-bottom: 0.4rem;
+    }
+
+    .formula-box {
+      background: #f0f9ff;
+      border-left: 4px solid var(--secondary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 0.85rem 0;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.92rem;
+    }
+
+    .case-study-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+    }
+
+    .case-study-box h4 {
+      color: #92400e;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .svg-diagram-container {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+
+    .svg-diagram-container svg {
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .svg-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       TAB 3: CONTOH SOAL & PEMBAHASAN BERTAHAP
+       ========================================================================== */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .example-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .example-question {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0.65rem 0 1rem;
+      color: var(--text-main);
+    }
+
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .step-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .step-header {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: none;
+      padding: 0.7rem 1rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-header:hover {
+      background: #e2e8f0;
+    }
+
+    .step-body {
+      padding: 0.85rem 1rem;
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.93rem;
+      display: none;
+    }
+
+    .step-body.open {
+      display: block;
+    }
+
+    /* ==========================================================================
+       TAB 4: CBT / EVALUASI & BANK SOAL
+       ========================================================================== */
+    .cbt-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+      color: var(--text-main);
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    /* Layar Pengerjaan CBT */
+    .cbt-active-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .cbt-active-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cbt-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-subtle);
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 1rem;
+    }
+
+    .timer-pill {
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.65;
+      margin: 0.85rem 0 1.2rem;
+      color: var(--text-main);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      transition: var(--transition);
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .cbt-nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Navigasi Nomor Soal */
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+      margin: 0.85rem 0;
+    }
+
+    .num-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .num-btn.current {
+      outline: 3px solid var(--secondary);
+      outline-offset: 1px;
+    }
+
+    .num-btn.answered {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .num-btn.flagged {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: #f59e0b;
+    }
+
+    .legend-list {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Halaman Hasil & Pembahasan Evaluasi */
+    .score-hero {
+      text-align: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+      border-radius: var(--radius-lg);
+      border: 1px solid #bae6fd;
+      margin-bottom: 1.5rem;
+    }
+
+    .score-circle {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.85rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .score-circle span.num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .score-circle span.lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .review-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+      background: #ffffff;
+    }
+
+    .review-item.correct {
+      border-left: 5px solid var(--success);
+    }
+
+    .review-item.wrong {
+      border-left: 5px solid var(--danger);
+    }
+
+    .explanation-box {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-color);
+    }
+
+    /* ==========================================================================
+       MODAL DIALOG CUSTOM (PENGGANTI ALERT / CONFIRM) & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    .toast-notification {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 1000;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast-notification.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER & NAVIGASI UTAMA
+       ======================================================================== -->
+  <header>
+    <div class="header-container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <!-- Ikon Bola Dunia SVG -->
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <div>
+            <h1>Ruang Belajar Geografi</h1>
+            <p>Kelas 11 SMA • Fase F Kurikulum Merdeka</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-download-html" id="btnDownloadHeader" title="Unduh file index.html siap upload ke GitHub Pages">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Unduh index.html (GitHub Pages)</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="tablist" aria-label="Navigasi Utama Aplikasi">
+        <button class="nav-tab active" data-target="view-beranda" role="tab" aria-selected="true">
+          <span>🏠</span> Beranda &amp; Progres
+        </button>
+        <button class="nav-tab" data-target="view-materi" role="tab" aria-selected="false">
+          <span>📖</span> Materi Belajar
+        </button>
+        <button class="nav-tab" data-target="view-contoh" role="tab" aria-selected="false">
+          <span>🧩</span> Contoh Soal &amp; Pembahasan
+        </button>
+        <button class="nav-tab" data-target="view-cbt" role="tab" aria-selected="false">
+          <span>📝</span> Latihan &amp; Evaluasi (CBT)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       KONTEN UTAMA (4 HALAMAN / TAB)
+       ======================================================================== -->
+  <main>
+
+    <!-- ======================================================================
+         TAB 1: BERANDA & PROGRES BELAJAR
+         ====================================================================== -->
+    <section id="view-beranda" class="view-section active">
+      <div class="hero-banner">
+        <div>
+          <span class="badge badge-amber" style="margin-bottom: 0.6rem;">🌎 Portal Belajar Mandiri Interaktif</span>
+          <h2>Pahami Dinamika Wilayah, Desa-Kota, dan Pembangunan Berkelanjutan</h2>
+          <p>Pelajari 4 bab inti Geografi Kelas 11 lengkap dengan diagram keruangan, contoh soal bertahap, serta simulasi ujian CBT dengan bank soal teracak dan analisis otomatis.</p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-accent" onclick="switchTab('view-materi')">Mulai Belajar Materi</button>
+            <button type="button" class="btn btn-outline" onclick="switchTab('view-cbt')">Uji Kemampuan (CBT)</button>
+          </div>
+        </div>
+        <div style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; padding: 1.1rem;">
+          <div style="font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem;">📊 Ringkasan Kesiapan Belajar</div>
+          <div style="font-size: 0.85rem; opacity: 0.95; margin-bottom: 0.35rem;">
+            Materi Dipelajari: <strong id="heroMateriCount">0 / 4 Bab</strong>
+          </div>
+          <div class="progress-bar-wrap" style="background: rgba(255,255,255,0.25); margin-bottom: 0.85rem;">
+            <div class="progress-bar-fill" id="heroProgressBar" style="width: 0%; background: #fde047;"></div>
+          </div>
+          <div style="font-size: 0.82rem; opacity: 0.9;">
+            Progres tersimpan otomatis di perangkat ini tanpa perlu akun atau koneksi internet.
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistik Progres Siswa -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Progres Materi Selesai</div>
+          <div class="stat-value" id="statMateriPercent">0%</div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="statMateriBar" style="width: 0%;"></div>
+          </div>
+          <div class="stat-sub" id="statMateriDetail">0 dari 4 bab ditandai selesai</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Rata-Rata Nilai Evaluasi</div>
+          <div class="stat-value" id="statAvgScore">-</div>
+          <div class="stat-sub" id="statQuizCount">Belum ada riwayat evaluasi CBT</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Nilai Tertinggi Dicapai</div>
+          <div class="stat-value" id="statHighScore">-</div>
+          <div class="stat-sub">Target Kriteria Ketercapaian: ≥ 75</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Bank Soal Salah (Perlu Diulang)</div>
+          <div class="stat-value" id="statWrongCount" style="color: var(--accent);">0 Soal</div>
+          <div class="stat-sub">
+            <button type="button" id="btnQuickRetryHome" class="btn btn-accent" style="padding: 0.3rem 0.65rem; font-size: 0.78rem; margin-top: 0.35rem; display: none;" onclick="startRetryWrongFromHome()">
+              🔄 Latih Soal Salah Sekarang
+            </button>
+            <span id="lblNoWrongHome" style="display: inline;">Pertahankan ketelitianmu!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peta Kurikulum 4 Bab -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🗺 Peta Materi Pembelajaran (4 Bab Utama)</h3>
+          <button type="button" class="btn btn-danger-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="confirmResetProgress()">
+            Reset Progres Belajar
+          </button>
+        </div>
+        <div class="bab-overview-grid" id="homeBabGrid">
+          <div class="bab-mini-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                <span class="badge badge-blue">Bab 1</span>
+                <span class="badge badge-amber">Belum Selesai</span>
+              </div>
+              <h4 style="font-size:1rem; margin-bottom:0.35rem; color:var(--text-main);">Konsep Wilayah dan Tata Ruang dalam Pembangunan</h4>
+              <p style="font-size:0.84rem; color:var(--text-muted);">Memahami perbedaan wilayah homogen dan nodal, metode regionalisasi, teori pusat pertumbuhan Christaller &amp; Perroux, serta hierarki rencana tata ruang di Indonesia.</p>
+            </div>
+            <button type="button" class="btn btn-outline" style="width:100%; font-size:0.84rem;" onclick="openMateriBab(1)">
+              Buka Materi Bab 1 →
+            </button>
+          </div>
+        
+          <div class="bab-mini-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                <span class="badge badge-blue">Bab 2</span>
+                <span class="badge badge-amber">Belum Selesai</span>
+              </div>
+              <h4 style="font-size:1rem; margin-bottom:0.35rem; color:var(--text-main);">Pengembangan Desa dan Kota</h4>
+              <p style="font-size:0.84rem; color:var(--text-muted);">Menguasai tipologi desa swadaya-swakarya-swasembada, model struktur ruang kota (Burgess, Hoyt, Harris-Ullman), serta perhitungan Gravitasi, Titik Henti, dan Konektivitas.</p>
+            </div>
+            <button type="button" class="btn btn-outline" style="width:100%; font-size:0.84rem;" onclick="openMateriBab(2)">
+              Buka Materi Bab 2 →
+            </button>
+          </div>
+        
+          <div class="bab-mini-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                <span class="badge badge-blue">Bab 3</span>
+                <span class="badge badge-amber">Belum Selesai</span>
+              </div>
+              <h4 style="font-size:1rem; margin-bottom:0.35rem; color:var(--text-main);">Perencanaan dan Kebijakan Pengembangan Wilayah</h4>
+              <p style="font-size:0.84rem; color:var(--text-muted);">Menganalisis tahapan perencanaan tata ruang, sinkronisasi kebijakan RPJMN-RTRWN, pembagian wilayah pengembangan utama Indonesia, serta strategi mengatasi ketimpangan wilayah.</p>
+            </div>
+            <button type="button" class="btn btn-outline" style="width:100%; font-size:0.84rem;" onclick="openMateriBab(3)">
+              Buka Materi Bab 3 →
+            </button>
+          </div>
+        
+          <div class="bab-mini-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                <span class="badge badge-blue">Bab 4</span>
+                <span class="badge badge-amber">Belum Selesai</span>
+              </div>
+              <h4 style="font-size:1rem; margin-bottom:0.35rem; color:var(--text-main);">Pembangunan Wilayah Berkelanjutan</h4>
+              <p style="font-size:0.84rem; color:var(--text-muted);">Memahami keseimbangan pilar ekonomi-sosial-lingkungan, konsep DDL dan DTL, integrasi mitigasi bencana dalam RTRW, serta penerapan konsep Green City dan Smart City.</p>
+            </div>
+            <button type="button" class="btn btn-outline" style="width:100%; font-size:0.84rem;" onclick="openMateriBab(4)">
+              Buka Materi Bab 4 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Riwayat Evaluasi Terakhir -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📋 Riwayat Evaluasi CBT Terakhir</h3>
+          <span class="badge badge-blue" id="historyCountBadge">0 Sesi</span>
+        </div>
+        <div id="historyContainer"><p style="color: var(--text-muted); font-size: 0.92rem;">Belum ada riwayat pengerjaan evaluasi. Silakan buka tab <strong>Latihan &amp; Evaluasi (CBT)</strong> untuk memulai.</p></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: MATERI BELAJAR LENGKAP
+         ====================================================================== -->
+    <section id="view-materi" class="view-section">
+      <div class="materi-layout">
+        <!-- Sidebar Daftar Bab -->
+        <aside class="materi-sidebar">
+          <div style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.65rem; letter-spacing: 0.04em;">
+            Daftar Bab Geografi XI
+          </div>
+          <div id="materiSidebarList">
+          <button type="button" class="bab-nav-btn active" onclick="selectMateriBab(1)">
+            <div>
+              <div style="font-size:0.78rem; opacity:0.8;">Bab 1</div>
+              <div style="font-size:0.88rem; line-height:1.3;">Konsep Wilayah dan Tata Ruang dalam Pembangunan</div>
+            </div>
+            <span title="Belum selesai" style="font-size:0.95rem;">
+              ◯
+            </span>
+          </button>
+        
+          <button type="button" class="bab-nav-btn " onclick="selectMateriBab(2)">
+            <div>
+              <div style="font-size:0.78rem; opacity:0.8;">Bab 2</div>
+              <div style="font-size:0.88rem; line-height:1.3;">Pengembangan Desa dan Kota</div>
+            </div>
+            <span title="Belum selesai" style="font-size:0.95rem;">
+              ◯
+            </span>
+          </button>
+        
+          <button type="button" class="bab-nav-btn " onclick="selectMateriBab(3)">
+            <div>
+              <div style="font-size:0.78rem; opacity:0.8;">Bab 3</div>
+              <div style="font-size:0.88rem; line-height:1.3;">Perencanaan dan Kebijakan Pengembangan Wilayah</div>
+            </div>
+            <span title="Belum selesai" style="font-size:0.95rem;">
+              ◯
+            </span>
+          </button>
+        
+          <button type="button" class="bab-nav-btn " onclick="selectMateriBab(4)">
+            <div>
+              <div style="font-size:0.78rem; opacity:0.8;">Bab 4</div>
+              <div style="font-size:0.88rem; line-height:1.3;">Pembangunan Wilayah Berkelanjutan</div>
+            </div>
+            <span title="Belum selesai" style="font-size:0.95rem;">
+              ◯
+            </span>
+          </button>
+        </div>
+        </aside>
+
+        <!-- Area Konten Materi -->
+        <article class="card materi-content" id="materiArticleContainer">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+          <span class="badge badge-emerald">Bab 1 • Kurikulum Merdeka Fase F</span>
+          <span class="badge badge-amber">Sedang Dipelajari</span>
+        </div>
+        <h2>Konsep Wilayah dan Tata Ruang dalam Pembangunan</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1.15rem;">Wilayah Formal &amp; Fungsional, Pewilayahan, Pusat Pertumbuhan, dan RTRW</p>
+
+        
+          <div class="materi-section-block" style="border-top:none; padding-top:0; margin-top:0;">
+            <h3>1. Konsep Wilayah (Region) dan Klasifikasinya</h3>
+            <p>Dalam geografi, <strong>wilayah (region)</strong> adalah bagian permukaan bumi yang memiliki karakteristik tertentu yang membedakannya dari wilayah lain di sekitarnya. Secara umum, wilayah dibagi menjadi dua kategori utama:</p>
+            <ul>
+              <li><strong>Wilayah Formal (Uniform / Homogenous Region):</strong> Wilayah yang dibentuk oleh adanya kesamaan kenampakan fisik maupun sosial-budaya yang bersifat statis dan seragam. Contoh: Kawasan pegunungan kapur (karst) Gunungkidul, zona iklim tropis, kawasan industri tekstil, atau daerah pertanian lahan basah.</li>
+              <li><strong>Wilayah Fungsional (Nodal Region):</strong> Wilayah yang dicirikan oleh adanya interaksi, arus pergerakan barang, jasa, informasi, dan penduduk yang berpusat pada satu atau beberapa titik inti (<em>node</em>). Contoh: Kawasan Metropolitan Jabodetabek, Kedungsepur (Kendal-Demak-Ungaran-Salatiga-Semarang-Purwodadi), dan Gerbangkertosusila.</li>
+            </ul>
+          </div>
+
+          <div class="materi-section-block">
+            <h3>2. Pewilayahan (Regionalisasi)</h3>
+            <p><strong>Pewilayahan (regionalisasi)</strong> adalah upaya membagi permukaan bumi ke dalam unit-unit wilayah tertentu untuk tujuan analisis, perencanaan pembangunan, maupun efisiensi pemerintahan. Metode pewilayahan dilakukan melalui dua cara:</p>
+            <ul>
+              <li><strong>Generalisasi Wilayah (Region Generalization):</strong> Mengelompokkan wilayah dengan menghilangkan faktor-faktor detail yang kurang relevan sehingga menonjolkan karakter utama (misalnya peta zona iklim dunia).</li>
+              <li><strong>Klasifikasi Wilayah (Region Classification):</strong> Menggolongkan wilayah secara sistematis berdasarkan kriteria kuantitatif atau kualitatif tertentu (misalnya klasifikasi desa swadaya, swakarya, dan swasembada).</li>
+            </ul>
+          </div>
+
+          <div class="materi-section-block">
+            <h3>3. Teori Pusat Pertumbuhan (Growth Pole)</h3>
+            <p>Pusat pertumbuhan adalah suatu wilayah atau kawasan yang pertumbuhannya sangat pesat sehingga mampu memengaruhi dan menarik perkembangan wilayah-wilayah di sekitarnya (<em>hinterland</em>).</p>
+            <ul>
+              <li><strong>Teori Kutub Pertumbuhan (François Perroux, 1955):</strong> Pembangunan tidak terjadi secara serentak di semua tempat, melainkan muncul di titik-titik tertentu yang disebut <em>kutub pertumbuhan</em> dengan industri unggulan (<em>propulsive industry</em>). Efeknya terbagi dua: <em>Spread Effect / Trickling Down Effect</em> (dampak positif menyebarnya kemajuan ke daerah sekitar) dan <em>Backwash Effect / Polarization Effect</em> (dampak negatif tersedotnya modal dan tenaga kerja terampil dari desa ke kota).</li>
+              <li><strong>Teori Tempat Sentral / Central Place Theory (Walter Christaller, 1933):</strong> Tempat sentral (kota) berfungsi menyediakan barang dan jasa bagi penduduk di wilayah sekitarnya. Konsep kuncinya adalah <strong>Range</strong> (jangkauan jarak maksimum yang rela ditempuh konsumen) dan <strong>Threshold</strong> (jumlah penduduk minimal yang diperlukan agar suatu unit usaha tetap untung).</li>
+            </ul>
+
+            <div class="svg-diagram-container">
+              <svg width="560" height="220" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" aria-label="Diagram Teori Tempat Sentral Christaller">
+                <rect x="0" y="0" width="560" height="220" rx="12" fill="#f8fafc"></rect>
+                <!-- K=3 Pasar -->
+                <g transform="translate(95, 110)">
+                  <polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"></polygon>
+                  <circle cx="0" cy="0" r="9" fill="#0f766e"></circle>
+                  <circle cx="0" cy="-62" r="5" fill="#d97706"></circle>
+                  <circle cx="54" cy="-31" r="5" fill="#d97706"></circle>
+                  <circle cx="54" cy="31" r="5" fill="#d97706"></circle>
+                  <circle cx="0" cy="62" r="5" fill="#d97706"></circle>
+                  <circle cx="-54" cy="31" r="5" fill="#d97706"></circle>
+                  <circle cx="-54" cy="-31" r="5" fill="#d97706"></circle>
+                  <text x="0" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Hierarki K = 3</text>
+                  <text x="0" y="100" text-anchor="middle" font-size="10.5" fill="#475569">Asas Pasar Optimal</text>
+                </g>
+                <!-- K=4 Transportasi -->
+                <g transform="translate(280, 110)">
+                  <polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"></polygon>
+                  <line x1="-54" y1="0" x2="54" y2="0" stroke="#0369a1" stroke-width="1.5" stroke-dasharray="4"></line>
+                  <circle cx="0" cy="0" r="9" fill="#0369a1"></circle>
+                  <circle cx="47" cy="0" r="5" fill="#d97706"></circle>
+                  <circle cx="-47" cy="0" r="5" fill="#d97706"></circle>
+                  <circle cx="27" cy="-46" r="5" fill="#d97706"></circle>
+                  <circle cx="-27" cy="-46" r="5" fill="#d97706"></circle>
+                  <circle cx="27" cy="46" r="5" fill="#d97706"></circle>
+                  <circle cx="-27" cy="46" r="5" fill="#d97706"></circle>
+                  <text x="0" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Hierarki K = 4</text>
+                  <text x="0" y="100" text-anchor="middle" font-size="10.5" fill="#475569">Asas Lalu Lintas/Transport</text>
+                </g>
+                <!-- K=7 Administrasi -->
+                <g transform="translate(465, 110)">
+                  <polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"></polygon>
+                  <circle cx="0" cy="0" r="9" fill="#b45309"></circle>
+                  <circle cx="0" cy="-35" r="5" fill="#0f766e"></circle>
+                  <circle cx="30" cy="-18" r="5" fill="#0f766e"></circle>
+                  <circle cx="30" cy="18" r="5" fill="#0f766e"></circle>
+                  <circle cx="0" cy="35" r="5" fill="#0f766e"></circle>
+                  <circle cx="-30" cy="18" r="5" fill="#0f766e"></circle>
+                  <circle cx="-30" cy="-18" r="5" fill="#0f766e"></circle>
+                  <text x="0" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Hierarki K = 7</text>
+                  <text x="0" y="100" text-anchor="middle" font-size="10.5" fill="#475569">Asas Administrasi Utuh</text>
+                </g>
+              </svg>
+              <div class="svg-caption">Ilustrasi Pola Heksagonal Tempat Sentral Walter Christaller (K=3 Pasar, K=4 Transportasi, K=7 Administrasi).</div>
+            </div>
+          </div>
+
+          <div class="materi-section-block">
+            <h3>4. Tata Ruang dan Hierarki RTRW di Indonesia</h3>
+            <p>Menurut <strong>UU No. 26 Tahun 2007 tentang Penataan Ruang</strong> (yang diperbarui melalui UU Cipta Kerja), tata ruang adalah wujud struktur ruang dan pola ruang. Struktur ruang meliputi susunan pusat-pusat permukiman dan sistem jaringan prasarana, sedangkan pola ruang meliputi distribusi peruntukan ruang untuk <strong>kawasan lindung</strong> dan <strong>kawasan budi daya</strong>.</p>
+            <ul>
+              <li><strong>RTRW Nasional (RTRWN):</strong> Jangka waktu 20 tahun, memuat arahan kebijakan pemanfaatan ruang wilayah negara (seperti penetapan Kawasan Strategis Nasional).</li>
+              <li><strong>RTRW Provinsi:</strong> Penjabaran RTRWN ke dalam strategi pengembangan lintas kabupaten/kota di tingkat provinsi.</li>
+              <li><strong>RTRW Kabupaten/Kota:</strong> Rencana operasional yang lebih rinci dan dilengkapi dengan <strong>RDTR (Rencana Detail Tata Ruang)</strong> serta peraturan zonasi (<em>zoning regulation</em>) sebagai dasar penerbitan izin pemanfaatan ruang.</li>
+            </ul>
+            <div class="case-study-box">
+              <h4>🔍 Studi Kasus Singkat: Alih Fungsi Lahan di Kawasan Puncak</h4>
+              <p style="margin-bottom:0;">Kawasan Puncak (Bogor-Cianjur) berfungsi sebagai kawasan resapan air (kawasan lindung) bagi wilayah hilir Jakarta. Pembangunan vila dan komersial tanpa mengacu pada RDTR dan peraturan zonasi menurunkan daya resap tanah dan memicu banjir kiriman di wilayah hilir.</p>
+            </div>
+          </div>
+        
+
+        <div style="margin-top:1.75rem; padding-top:1.15rem; border-top:1px solid var(--border-color); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+          <button type="button" class="btn btn-primary" onclick="toggleBabComplete(1)">
+            ✅ Tandai Selesai Dipelajari
+          </button>
+
+          <div style="display:flex; gap:0.5rem;">
+            
+            <button type="button" class="btn btn-secondary" onclick="selectMateriBab(2)">Bab 2 →</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: CONTOH SOAL & PEMBAHASAN BERTAHAP
+         ====================================================================== -->
+    <section id="view-contoh" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🧩 Contoh Soal &amp; Pembahasan Bertahap (Step-by-Step)</h2>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem;">
+              Klik setiap tahapan langkah untuk melatih alur berpikir geografis dan penyelesaian hitungan keruangan secara sistematis.
+            </p>
+          </div>
+          <button type="button" class="btn btn-outline" style="font-size: 0.82rem;" onclick="toggleAllExampleSteps(true)">
+            Buka Semua Langkah
+          </button>
+        </div>
+
+        <div class="filter-pills" id="exampleFilterPills">
+          <button class="pill-btn active" data-bab="all">Semua Bab (8 Soal)</button>
+          <button class="pill-btn" data-bab="1">Bab 1: Wilayah &amp; Tata Ruang</button>
+          <button class="pill-btn" data-bab="2">Bab 2: Desa &amp; Kota</button>
+          <button class="pill-btn" data-bab="3">Bab 3: Perencanaan Wilayah</button>
+          <button class="pill-btn" data-bab="4">Bab 4: Pembangunan Berkelanjutan</button>
+        </div>
+
+        <div id="examplesContainer">
+        <div class="example-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge badge-blue">Bab 1: Wilayah &amp; Tata Ruang</span>
+            <span class="badge badge-amber">Analisis Konsep Wilayah</span>
+          </div>
+          <div class="example-question">Contoh 1. Kawasan Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi) menunjukkan arus mobilitas jutaan penglaju (commuter) setiap pagi menuju Jakarta dan kembali ke kota penyangga pada sore hari, didukung jaringan KRL dan jalan tol. Berdasarkan karakteristik geografisnya, mengapa Jabodetabek dikategorikan sebagai wilayah fungsional (nodal), bukan wilayah formal?</div>
+
+          <div class="steps-container">
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 1: Identifikasi Ciri Utama pada Kasus</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body open">
+                  Kata kunci pada soal adalah: <em>arus mobilitas penglaju, berpusat menuju Jakarta, dan didukung jaringan transportasi (KRL &amp; jalan tol)</em>. Wilayah-wilayah penyangga memiliki kondisi fisik dan administratif yang berbeda-beda, namun terhubung oleh aktivitas harian.
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 2: Bandingkan Konsep Wilayah Formal vs Fungsional</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  <strong>Wilayah formal</strong> bersifat statis dan didasarkan pada kesamaan/homogenitas fisik atau sosial (misalnya kesamaan jenis tanah atau iklim). Sebaliknya, <strong>wilayah fungsional (nodal)</strong> bersifat dinamis, menekankan pada hubungan ketergantungan (interaksi) dan pergerakan yang berpusat pada suatu titik inti (<em>node</em>).
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 3: Kesimpulan Jawaban</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  Jabodetabek adalah <strong>wilayah fungsional (nodal)</strong> karena terbentuk oleh pola interaksi keruangan dan arus pergerakan penduduk, barang, serta jasa yang berpusat pada Jakarta sebagai kota inti (<em>core</em>).
+                </div>
+              </div>
+            
+          </div>
+        </div>
+      
+        <div class="example-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge badge-blue">Bab 1: Wilayah &amp; Tata Ruang</span>
+            <span class="badge badge-amber">Teori Tempat Sentral Christaller</span>
+          </div>
+          <div class="example-question">Contoh 2. Sebuah pemerintah kabupaten merencanakan pembangunan pusat pemerintahan dan pelayanan administrasi terpadu yang harus melayani seluruh wilayah kecamatan di sekitarnya secara utuh tanpa terbagi ke kabupaten lain. Menurut Teori Tempat Sentral Walter Christaller, hierarki tempat sentral manakah yang paling sesuai diterapkan?</div>
+
+          <div class="steps-container">
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 1: Identifikasi Fungsi Pelayanan yang Diminta</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body open">
+                  Fungsi yang direncanakan adalah <strong>pusat pemerintahan dan pelayanan administrasi terpadu</strong> yang mencakup seluruh wilayah di bawahnya secara utuh.
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 2: Analisis Hierarki Nilai K Christaller</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  Christaller membagi tiga hierarki heksagonal:<br>• <strong>K = 3 (Asas Pasar):</strong> Optimal untuk penyediaan barang kebutuhan sehari-hari.<br>• <strong>K = 4 (Asas Lalu Lintas/Transportasi):</strong> Optimal untuk jalur transportasi terpendek yang menghubungkan kota-kota.<br>• <strong>K = 7 (Asas Administrasi):</strong> Seluruh wilayah heksagonal di bawahnya masuk secara utuh ke dalam pengaruh pusat pemerintahan utama tanpa terpotong batas.
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 3: Kesimpulan Jawaban</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  Hierarki yang paling tepat diterapkan adalah <strong>Tempat Sentral Berhierarki K = 7 (Asas Administrasi)</strong> karena menjamin keutuhan cakupan wilayah administratif pemerintahan.
+                </div>
+              </div>
+            
+          </div>
+        </div>
+      
+        <div class="example-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge badge-blue">Bab 2: Desa &amp; Kota</span>
+            <span class="badge badge-amber">Hitungan Titik Henti (Breaking Point)</span>
+          </div>
+          <div class="example-question">Contoh 3. Kota A memiliki jumlah penduduk sebanyak 450.000 jiwa, sedangkan Kota B memiliki jumlah penduduk sebanyak 50.000 jiwa. Jarak antara Kota A dan Kota B adalah 40 km. Pemerintah daerah berencana membangun fasilitas rumah sakit rujukan regional di lokasi titik henti antara kedua kota tersebut. Di manakah lokasi ideal pembangunan rumah sakit tersebut?</div>
+
+          <div class="steps-container">
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 1: Identifikasi Variabel Diketahui</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body open">
+                  • Jumlah penduduk kota lebih besar (P<sub>A</sub>) = 450.000 jiwa<br>• Jumlah penduduk kota lebih kecil (P<sub>B</sub>) = 50.000 jiwa<br>• Jarak antara Kota A dan Kota B (d<sub>AB</sub>) = 40 km
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 2: Masukkan ke Rumus Teori Titik Henti</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  Rumus: <code>D<sub>AB</sub> = d<sub>AB</sub> / (1 + √(P<sub>A</sub> / P<sub>B</sub>))</code><br>D<sub>AB</sub> = 40 / (1 + √(450.000 / 50.000))<br>D<sub>AB</sub> = 40 / (1 + √9)<br>D<sub>AB</sub> = 40 / (1 + 3) = 40 / 4 = <strong>10 km</strong>
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 3: Kesimpulan Arah Pengukuran</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  Ingat aturan baku Teori Titik Henti: jarak selalu diukur dari kota yang jumlah penduduknya <strong>lebih kecil</strong>. Jadi, lokasi ideal rumah sakit adalah <strong>10 km dari Kota B</strong> (atau 30 km dari Kota A).
+                </div>
+              </div>
+            
+          </div>
+        </div>
+      
+        <div class="example-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge badge-blue">Bab 2: Desa &amp; Kota</span>
+            <span class="badge badge-amber">Hitungan Indeks Konektivitas Kansky</span>
+          </div>
+          <div class="example-question">Contoh 4. Wilayah X memiliki 6 kota kecamatan (simpul) yang dihubungkan oleh 9 ruas jalan aspal antar-kecamatan. Sementara itu, Wilayah Y memiliki 5 kota kecamatan yang dihubungkan oleh 10 ruas jalan aspal. Wilayah manakah yang memiliki tingkat konektivitas jaringan transportasi lebih tinggi?</div>
+
+          <div class="steps-container">
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 1: Identifikasi Jumlah Simpul (v) dan Ruas Jalan (e)</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body open">
+                  • <strong>Wilayah X:</strong> v = 6 kota, e = 9 ruas jalan<br>• <strong>Wilayah Y:</strong> v = 5 kota, e = 10 ruas jalan
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 2: Hitung Indeks Konektivitas (β = e / v)</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  • Indeks Konektivitas Wilayah X (β<sub>X</sub>) = 9 / 6 = <strong>1,5</strong><br>• Indeks Konektivitas Wilayah Y (β<sub>Y</sub>) = 10 / 5 = <strong>2,0</strong>
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 3: Kesimpulan Analisis</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  <strong>Wilayah Y memiliki konektivitas lebih tinggi (β = 2,0)</strong> dibandingkan Wilayah X (β = 1,5), sehingga aksesibilitas dan mobilitas barang/penduduk antar-kota di Wilayah Y lebih lancar.
+                </div>
+              </div>
+            
+          </div>
+        </div>
+      
+        <div class="example-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge badge-blue">Bab 3: Perencanaan Wilayah</span>
+            <span class="badge badge-amber">Analisis Pendekatan Perencanaan</span>
+          </div>
+          <div class="example-question">Contoh 5. Dalam penyusunan rencana pembangunan desa wisata berbasis kearifan lokal, pemerintah kabupaten mengundang kepala desa, tokoh adat, karang taruna, dan pelaku UMKM setempat untuk mengusulkan kebutuhan infrastruktur serta zona konservasi adat melalui forum Musrenbang. Pendekatan perencanaan pembangunan apakah yang diterapkan pada kasus tersebut?</div>
+
+          <div class="steps-container">
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 1: Identifikasi Aktor dan Alur Perencanaan</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body open">
+                  Usulan perencanaan berasal dari warga lokal (kepala desa, tokoh adat, pemuda, UMKM) melalui forum Musrenbang untuk kemudian diakomodasi ke tingkat kabupaten.
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 2: Analisis Konsep Pendekatan Perencanaan</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  Perencanaan yang menempatkan masyarakat akar rumput sebagai subjek utama pengusul program disebut <strong>pendekatan dari bawah (Bottom-Up Approach)</strong>. Sebaliknya, jika program ditetapkan langsung dari pemerintah pusat tanpa usulan lokal disebut <em>Top-Down</em>.
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 3: Kesimpulan Jawaban</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  Kasus tersebut menerapkan <strong>Pendekatan Bottom-Up (Perencanaan dari Bawah)</strong> yang mendorong partisipasi aktif masyarakat sehingga program sesuai dengan karakteristik dan kebutuhan lokal.
+                </div>
+              </div>
+            
+          </div>
+        </div>
+      
+        <div class="example-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge badge-blue">Bab 3: Perencanaan Wilayah</span>
+            <span class="badge badge-amber">Ketimpangan Wilayah &amp; Backwash Effect</span>
+          </div>
+          <div class="example-question">Contoh 6. Pembangunan kawasan industri modern di Kota M ternyata menyebabkan banyaknya pemuda produktif dan modal usaha dari desa-desa agraris di sekitarnya berpindah ke Kota M, sehingga sektor pertanian di desa mengalami kekurangan tenaga kerja. Fenomena apakah yang terjadi menurut teori kutub pertumbuhan?</div>
+
+          <div class="steps-container">
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 1: Identifikasi Dampak Interaksi Pusat-Pinggiran</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body open">
+                  Terjadi perpindahan sumber daya produktif (tenaga kerja muda dan modal) dari wilayah pinggiran (desa) menuju pusat pertumbuhan (Kota M) yang merugikan wilayah pinggiran.
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 2: Bedakan Spread Effect vs Backwash Effect</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  • <strong>Spread Effect (Trickling Down):</strong> Dampak positif berupa meluasnya lapangan kerja, alih teknologi, dan peningkatan pendapatan ke wilayah sekitar.<br>• <strong>Backwash Effect (Polarization):</strong> Dampak negatif berupa tersedotnya sumber daya manusia terampil, bahan mentah, dan modal dari daerah pinggiran ke pusat pertumbuhan.
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 3: Kesimpulan Jawaban</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  Fenomena tersebut merupakan <strong>Backwash Effect (Efek Pengurasan / Polarisasi)</strong> yang dapat memperlebar ketimpangan antara kota dan desa jika tidak diimbangi investasi penguatan ekonomi desa.
+                </div>
+              </div>
+            
+          </div>
+        </div>
+      
+        <div class="example-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge badge-blue">Bab 4: Pembangunan Berkelanjutan</span>
+            <span class="badge badge-amber">Daya Dukung &amp; Daya Tampung Lingkungan</span>
+          </div>
+          <div class="example-question">Contoh 7. Sebuah kawasan pariwisata bahari membatasi jumlah kunjungan wisatawan maksimal 500 orang per hari dan mewajibkan setiap resor memiliki instalasi pengolahan air limbah (IPAL) sebelum dibuang ke laut agar terumbu karang tidak rusak. Upaya ini berkaitan langsung dengan konsep apa dalam pembangunan berkelanjutan?</div>
+
+          <div class="steps-container">
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 1: Identifikasi Dua Kebijakan Lingkungan pada Kasus</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body open">
+                  1) Pembatasan jumlah wisatawan maksimal 500 orang/hari.<br>2) Kewajiban IPAL agar limbah tidak melampaui kemampuan alam menyerap polutan.
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 2: Hubungkan dengan Konsep DDL dan DTL</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  Pembatasan jumlah pengunjung menjaga agar pemanfaatan ruang tidak melampaui <strong>Daya Dukung Lingkungan (DDL)</strong>, sedangkan pengolahan limbah melalui IPAL menjaga agar beban pencemaran tidak melampaui <strong>Daya Tampung Lingkungan (DTL)</strong> ekosistem pesisir.
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 3: Kesimpulan Jawaban</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  Kebijakan tersebut merupakan penerapan prinsip <strong>pengendalian pemanfaatan ruang sesuai Daya Dukung dan Daya Tampung Lingkungan Hidup (DDL dan DTL)</strong> untuk menjamin kelestarian ekosistem jangka panjang.
+                </div>
+              </div>
+            
+          </div>
+        </div>
+      
+        <div class="example-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge badge-blue">Bab 4: Pembangunan Berkelanjutan</span>
+            <span class="badge badge-amber">Mitigasi Bencana dalam Tata Ruang</span>
+          </div>
+          <div class="example-question">Contoh 8. Setelah pemetaan geologi menemukan adanya jalur sesar aktif yang melintasi bagian barat sebuah kota, pemerintah kota merevisi RDTR dengan mengubah zona jalur sesar tersebut menjadi Ruang Terbuka Hijau (RTH) dan taman kota, serta melarang pendirian bangunan bertingkat di atasnya. Mengapa langkah ini strategis?</div>
+
+          <div class="steps-container">
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 1: Identifikasi Bahaya Geologis dan Perubahan Zonasi</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body open">
+                  Bahaya geologis berupa <strong>jalur sesar aktif</strong> (potensi gempa bumi dan pergeseran permukaan tanah). Perubahan zonasi dilakukan dari kawasan terbangun menjadi RTH.
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 2: Analisis Fungsi RTH dalam Mitigasi Struktural &amp; Non-Struktural</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  Dengan mengosongkan jalur sesar dari gedung bertingkat dan menjadikannya RTH, risiko korban jiwa akibat runtuhan bangunan dapat ditekan drastis. Selain itu, RTH berfungsi sebagai ruang terbuka aman untuk <strong>titik evakuasi sementara</strong> saat gempa terjadi sekaligus memenuhi target RTH kota hijau.
+                </div>
+              </div>
+            
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>Langkah 3: Kesimpulan Jawaban</span>
+                  <span>▾</span>
+                </button>
+                <div class="step-body ">
+                  Langkah tersebut merupakan bentuk <strong>mitigasi bencana berbasis penataan ruang (spatial mitigation)</strong> yang memadukan pengurangan risiko bencana gempa dengan penyediaan Ruang Terbuka Hijau berkelanjutan.
+                </div>
+              </div>
+            
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: LATIHAN & EVALUASI (CBT)
+         ====================================================================== -->
+    <section id="view-cbt" class="view-section">
+
+      <!-- SUB-VIEW 4A: PENGATURAN SESI KUIS -->
+      <div id="cbt-setup-view" class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📝 Pengaturan Sesi Evaluasi Mandiri (CBT)</h2>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem;">
+              Bank soal terdiri dari <strong>32 soal HOTS &amp; konsep terverifikasi</strong>. Urutan soal maupun opsi jawaban (A–E) diacak secara otomatis di setiap sesi.
+            </p>
+          </div>
+          <span class="badge badge-emerald">Total Bank Soal: 32 Nomor</span>
+        </div>
+
+        <div class="cbt-setup-grid">
+          <div class="form-group">
+            <label for="selectTopic">1. Pilih Cakupan Materi (Topik)</label>
+            <select id="selectTopic" class="form-select">
+              <option value="all">Semua Bab (Bab 1 – Bab 4 Campuran)</option>
+              <option value="1">Bab 1: Konsep Wilayah dan Tata Ruang</option>
+              <option value="2">Bab 2: Pengembangan Desa dan Kota</option>
+              <option value="3">Bab 3: Perencanaan &amp; Kebijakan Wilayah</option>
+              <option value="4">Bab 4: Pembangunan Wilayah Berkelanjutan</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="selectCount">2. Pilih Jumlah Soal Evaluasi</label>
+            <select id="selectCount" class="form-select">
+              <option value="10">10 Soal (Latihan Singkat • Estimasi 15 Menit)</option>
+              <option value="20" selected="">20 Soal (Evaluasi Menengah • Estimasi 30 Menit)</option>
+              <option value="30">30 Soal (Simulasi Ujian Lengkap • Estimasi 45 Menit)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.25rem; font-size: 0.88rem;">
+          <strong>ⓘ Ketentuan Evaluasi:</strong>
+          <ul style="margin-left: 1.25rem; margin-top: 0.35rem; color: var(--text-muted);">
+            <li>Jika memilih 1 bab spesifik, jumlah soal maksimal mengikuti ketersediaan soal pada bab tersebut (8 soal per bab).</li>
+            <li>Setelah selesai, sistem langsung menampilkan skor, analisis per bab, pembahasan lengkap, serta tombol <strong>Ulangi Soal yang Salah</strong>.</li>
+          </ul>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+          <button type="button" class="btn btn-primary" onclick="startQuizSession('normal')">
+            ▶ Mulai Evaluasi Sekarang
+          </button>
+          <button type="button" class="btn btn-accent" id="btnRetryWrongSetup" style="display: none;" onclick="startQuizSession('retry')">
+            🔄 Ulangi Soal yang Salah (<span id="retrySetupCount">0</span> Soal)
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 4B: LAYAR PENGERJAAN SOAL CBT -->
+      <div id="cbt-exam-view" style="display: none;">
+        <div class="cbt-active-layout">
+          <!-- Kolom Kiri: Soal & Pilihan Jawaban -->
+          <div class="card">
+            <div class="cbt-topbar">
+              <div>
+                <span class="badge badge-blue" id="examQuestionBadge">Soal 1 dari 20</span>
+                <span class="badge badge-emerald" id="examBabBadge" style="margin-left: 0.35rem;">Bab 1</span>
+              </div>
+              <div class="timer-pill" id="examTimer">⏱ 00:00</div>
+            </div>
+
+            <div class="question-text" id="examQuestionText">
+              Memuat pertanyaan...
+            </div>
+
+            <div class="options-list" id="examOptionsList">
+              <!-- Opsi A-E diisi oleh JS -->
+            </div>
+
+            <div class="cbt-nav-controls">
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="button" class="btn btn-outline" id="btnPrevQ" onclick="navigateQuestion(-1)">← Sebelumnya</button>
+                <button type="button" class="btn btn-outline" id="btnFlagQ" onclick="toggleFlagQuestion()">🚩 Ragu-Ragu</button>
+              </div>
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="button" class="btn btn-secondary" id="btnNextQ" onclick="navigateQuestion(1)">Selanjutnya →</button>
+                <button type="button" class="btn btn-primary" id="btnSubmitExam" onclick="confirmFinishExam()">✔ Selesai &amp; Koreksi</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Panel Navigasi Nomor -->
+          <aside class="card">
+            <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">Navigasi Nomor Soal</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);" id="examAnsweredCounter">Terjawab: 0 / 20</div>
+
+            <div class="number-grid" id="examNumberGrid">
+              <!-- Nomor soal diisi oleh JS -->
+            </div>
+
+            <div class="legend-list">
+              <div class="legend-item"><span class="legend-dot" style="background: var(--primary);"></span> Sudah Dijawab</div>
+              <div class="legend-item"><span class="legend-dot" style="background: var(--warning-bg); border: 1px solid #f59e0b;"></span> Ragu-Ragu</div>
+              <div class="legend-item"><span class="legend-dot" style="background: #ffffff; border: 1px solid #cbd5e1;"></span> Belum Dijawab</div>
+            </div>
+
+            <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="confirmFinishExam()">
+              Kumpulkan Jawaban
+            </button>
+          </aside>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 4C: HASIL EVALUASI & PEMBAHASAN -->
+      <div id="cbt-result-view" style="display: none;">
+        <div class="card">
+          <div class="score-hero">
+            <div class="score-circle">
+              <span class="num" id="resScoreNum">0</span>
+              <span class="lbl">NILAI AKHIR</span>
+            </div>
+            <h2 id="resPredicate" style="font-size: 1.35rem; margin-bottom: 0.35rem;">Predikat Evaluasi</h2>
+            <p id="resSummaryText" style="font-size: 0.92rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 1rem;"></p>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem;">
+              <button type="button" class="btn btn-accent" id="btnRetryWrongResult" style="display: none;" onclick="retryWrongFromCurrentResult()">
+                🔄 Ulangi Soal yang Salah (<span id="resWrongCount">0</span> Soal)
+              </button>
+              <button type="button" class="btn btn-primary" onclick="resetCbtToSetup()">
+                📝 Buat Sesi Evaluasi Baru
+              </button>
+              <button type="button" class="btn btn-outline" onclick="switchTab('view-beranda')">
+                Kembali ke Beranda
+              </button>
+            </div>
+          </div>
+
+          <!-- Analisis Performa Per Bab -->
+          <h3 style="font-size: 1.05rem; margin-bottom: 0.75rem;">📊 Analisis Penguasaan Per Bab</h3>
+          <div class="stats-grid" id="resBabBreakdown" style="margin-bottom: 1.5rem;">
+            <!-- Breakdown per bab diisi JS -->
+          </div>
+
+          <!-- Pembahasan Lengkap Seluruh Soal Sesi Ini -->
+          <div class="card-header">
+            <h3 class="card-title">📚 Kunci Jawaban &amp; Pembahasan Lengkap</h3>
+            <div class="filter-pills" style="margin-bottom: 0;" id="resultFilterPills">
+              <button class="pill-btn active" data-filter="all">Semua Soal</button>
+              <button class="pill-btn" data-filter="wrong">Hanya yang Salah</button>
+              <button class="pill-btn" data-filter="correct">Hanya yang Benar</button>
+            </div>
+          </div>
+
+          <div id="resReviewList">
+            <!-- Daftar review soal diisi JS -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Ruang Belajar Geografi</strong> • Media Pembelajaran Mandiri Kelas 11 SMA (Fase F)
+      </div>
+      <div>
+        <button type="button" class="btn btn-outline" id="btnDownloadFooter" style="padding: 0.4rem 0.85rem; font-size: 0.82rem;">
+          ⬇ Unduh File index.html (Siap GitHub Pages)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL KONFIRMASI CUSTOM (TANPA ALERT/CONFIRM BAWAAN BROWSER)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="customModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">Konfirmasi</h3>
+      <p id="modalMessage">Apakah Anda yakin?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="modalCancelBtn">Batal</button>
+        <button type="button" class="btn btn-primary" id="modalConfirmBtn">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast-notification" id="toastBox" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       LOGIKA JAVASCRIPT LENGKAP (MATERI, CONTOH SOAL, BANK SOAL, CBT, STORAGE)
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. DATA MATERI LENGKAP 4 BAB (KURIKULUM MERDEKA FASE F - KELAS 11)
+       ======================================================================== */
+    const MATERI_DATA = [
+      {
+        id: 1,
+        kode: "Bab 1",
+        judul: "Konsep Wilayah dan Tata Ruang dalam Pembangunan",
+        subjudul: "Wilayah Formal & Fungsional, Pewilayahan, Pusat Pertumbuhan, dan RTRW",
+        ringkasan: "Memahami perbedaan wilayah homogen dan nodal, metode regionalisasi, teori pusat pertumbuhan Christaller & Perroux, serta hierarki rencana tata ruang di Indonesia.",
+        kontenHTML: `
+          <div class="materi-section-block" style="border-top:none; padding-top:0; margin-top:0;">
+            <h3>1. Konsep Wilayah (Region) dan Klasifikasinya</h3>
+            <p>Dalam geografi, <strong>wilayah (region)</strong> adalah bagian permukaan bumi yang memiliki karakteristik tertentu yang membedakannya dari wilayah lain di sekitarnya. Secara umum, wilayah dibagi menjadi dua kategori utama:</p>
+            <ul>
+              <li><strong>Wilayah Formal (Uniform / Homogenous Region):</strong> Wilayah yang dibentuk oleh adanya kesamaan kenampakan fisik maupun sosial-budaya yang bersifat statis dan seragam. Contoh: Kawasan pegunungan kapur (karst) Gunungkidul, zona iklim tropis, kawasan industri tekstil, atau daerah pertanian lahan basah.</li>
+              <li><strong>Wilayah Fungsional (Nodal Region):</strong> Wilayah yang dicirikan oleh adanya interaksi, arus pergerakan barang, jasa, informasi, dan penduduk yang berpusat pada satu atau beberapa titik inti (<em>node</em>). Contoh: Kawasan Metropolitan Jabodetabek, Kedungsepur (Kendal-Demak-Ungaran-Salatiga-Semarang-Purwodadi), dan Gerbangkertosusila.</li>
+            </ul>
+          </div>
+
+          <div class="materi-section-block">
+            <h3>2. Pewilayahan (Regionalisasi)</h3>
+            <p><strong>Pewilayahan (regionalisasi)</strong> adalah upaya membagi permukaan bumi ke dalam unit-unit wilayah tertentu untuk tujuan analisis, perencanaan pembangunan, maupun efisiensi pemerintahan. Metode pewilayahan dilakukan melalui dua cara:</p>
+            <ul>
+              <li><strong>Generalisasi Wilayah (Region Generalization):</strong> Mengelompokkan wilayah dengan menghilangkan faktor-faktor detail yang kurang relevan sehingga menonjolkan karakter utama (misalnya peta zona iklim dunia).</li>
+              <li><strong>Klasifikasi Wilayah (Region Classification):</strong> Menggolongkan wilayah secara sistematis berdasarkan kriteria kuantitatif atau kualitatif tertentu (misalnya klasifikasi desa swadaya, swakarya, dan swasembada).</li>
+            </ul>
+          </div>
+
+          <div class="materi-section-block">
+            <h3>3. Teori Pusat Pertumbuhan (Growth Pole)</h3>
+            <p>Pusat pertumbuhan adalah suatu wilayah atau kawasan yang pertumbuhannya sangat pesat sehingga mampu memengaruhi dan menarik perkembangan wilayah-wilayah di sekitarnya (<em>hinterland</em>).</p>
+            <ul>
+              <li><strong>Teori Kutub Pertumbuhan (François Perroux, 1955):</strong> Pembangunan tidak terjadi secara serentak di semua tempat, melainkan muncul di titik-titik tertentu yang disebut <em>kutub pertumbuhan</em> dengan industri unggulan (<em>propulsive industry</em>). Efeknya terbagi dua: <em>Spread Effect / Trickling Down Effect</em> (dampak positif menyebarnya kemajuan ke daerah sekitar) dan <em>Backwash Effect / Polarization Effect</em> (dampak negatif tersedotnya modal dan tenaga kerja terampil dari desa ke kota).</li>
+              <li><strong>Teori Tempat Sentral / Central Place Theory (Walter Christaller, 1933):</strong> Tempat sentral (kota) berfungsi menyediakan barang dan jasa bagi penduduk di wilayah sekitarnya. Konsep kuncinya adalah <strong>Range</strong> (jangkauan jarak maksimum yang rela ditempuh konsumen) dan <strong>Threshold</strong> (jumlah penduduk minimal yang diperlukan agar suatu unit usaha tetap untung).</li>
+            </ul>
+
+            <div class="svg-diagram-container">
+              <svg width="560" height="220" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" aria-label="Diagram Teori Tempat Sentral Christaller">
+                <rect x="0" y="0" width="560" height="220" rx="12" fill="#f8fafc"/>
+                <!-- K=3 Pasar -->
+                <g transform="translate(95, 110)">
+                  <polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>
+                  <circle cx="0" cy="0" r="9" fill="#0f766e"/>
+                  <circle cx="0" cy="-62" r="5" fill="#d97706"/>
+                  <circle cx="54" cy="-31" r="5" fill="#d97706"/>
+                  <circle cx="54" cy="31" r="5" fill="#d97706"/>
+                  <circle cx="0" cy="62" r="5" fill="#d97706"/>
+                  <circle cx="-54" cy="31" r="5" fill="#d97706"/>
+                  <circle cx="-54" cy="-31" r="5" fill="#d97706"/>
+                  <text x="0" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Hierarki K = 3</text>
+                  <text x="0" y="100" text-anchor="middle" font-size="10.5" fill="#475569">Asas Pasar Optimal</text>
+                </g>
+                <!-- K=4 Transportasi -->
+                <g transform="translate(280, 110)">
+                  <polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+                  <line x1="-54" y1="0" x2="54" y2="0" stroke="#0369a1" stroke-width="1.5" stroke-dasharray="4"/>
+                  <circle cx="0" cy="0" r="9" fill="#0369a1"/>
+                  <circle cx="47" cy="0" r="5" fill="#d97706"/>
+                  <circle cx="-47" cy="0" r="5" fill="#d97706"/>
+                  <circle cx="27" cy="-46" r="5" fill="#d97706"/>
+                  <circle cx="-27" cy="-46" r="5" fill="#d97706"/>
+                  <circle cx="27" cy="46" r="5" fill="#d97706"/>
+                  <circle cx="-27" cy="46" r="5" fill="#d97706"/>
+                  <text x="0" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Hierarki K = 4</text>
+                  <text x="0" y="100" text-anchor="middle" font-size="10.5" fill="#475569">Asas Lalu Lintas/Transport</text>
+                </g>
+                <!-- K=7 Administrasi -->
+                <g transform="translate(465, 110)">
+                  <polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+                  <circle cx="0" cy="0" r="9" fill="#b45309"/>
+                  <circle cx="0" cy="-35" r="5" fill="#0f766e"/>
+                  <circle cx="30" cy="-18" r="5" fill="#0f766e"/>
+                  <circle cx="30" cy="18" r="5" fill="#0f766e"/>
+                  <circle cx="0" cy="35" r="5" fill="#0f766e"/>
+                  <circle cx="-30" cy="18" r="5" fill="#0f766e"/>
+                  <circle cx="-30" cy="-18" r="5" fill="#0f766e"/>
+                  <text x="0" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Hierarki K = 7</text>
+                  <text x="0" y="100" text-anchor="middle" font-size="10.5" fill="#475569">Asas Administrasi Utuh</text>
+                </g>
+              </svg>
+              <div class="svg-caption">Ilustrasi Pola Heksagonal Tempat Sentral Walter Christaller (K=3 Pasar, K=4 Transportasi, K=7 Administrasi).</div>
+            </div>
+          </div>
+
+          <div class="materi-section-block">
+            <h3>4. Tata Ruang dan Hierarki RTRW di Indonesia</h3>
+            <p>Menurut <strong>UU No. 26 Tahun 2007 tentang Penataan Ruang</strong> (yang diperbarui melalui UU Cipta Kerja), tata ruang adalah wujud struktur ruang dan pola ruang. Struktur ruang meliputi susunan pusat-pusat permukiman dan sistem jaringan prasarana, sedangkan pola ruang meliputi distribusi peruntukan ruang untuk <strong>kawasan lindung</strong> dan <strong>kawasan budi daya</strong>.</p>
+            <ul>
+              <li><strong>RTRW Nasional (RTRWN):</strong> Jangka waktu 20 tahun, memuat arahan kebijakan pemanfaatan ruang wilayah negara (seperti penetapan Kawasan Strategis Nasional).</li>
+              <li><strong>RTRW Provinsi:</strong> Penjabaran RTRWN ke dalam strategi pengembangan lintas kabupaten/kota di tingkat provinsi.</li>
+              <li><strong>RTRW Kabupaten/Kota:</strong> Rencana operasional yang lebih rinci dan dilengkapi dengan <strong>RDTR (Rencana Detail Tata Ruang)</strong> serta peraturan zonasi (<em>zoning regulation</em>) sebagai dasar penerbitan izin pemanfaatan ruang.</li>
+            </ul>
+            <div class="case-study-box">
+              <h4>&#128269; Studi Kasus Singkat: Alih Fungsi Lahan di Kawasan Puncak</h4>
+              <p style="margin-bottom:0;">Kawasan Puncak (Bogor-Cianjur) berfungsi sebagai kawasan resapan air (kawasan lindung) bagi wilayah hilir Jakarta. Pembangunan vila dan komersial tanpa mengacu pada RDTR dan peraturan zonasi menurunkan daya resap tanah dan memicu banjir kiriman di wilayah hilir.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        kode: "Bab 2",
+        judul: "Pengembangan Desa dan Kota",
+        subjudul: "Klasifikasi Desa, Struktur Keruangan Kota, dan Rumus Interaksi Desa-Kota",
+        ringkasan: "Menguasai tipologi desa swadaya-swakarya-swasembada, model struktur ruang kota (Burgess, Hoyt, Harris-Ullman), serta perhitungan Gravitasi, Titik Henti, dan Konektivitas.",
+        kontenHTML: `
+          <div class="materi-section-block" style="border-top:none; padding-top:0; margin-top:0;">
+            <h3>1. Karakteristik dan Klasifikasi Desa</h3>
+            <p>Menurut Bintarto, desa merupakan perwujudan geografis yang ditimbulkan oleh unsur-unsur fisiografis, sosial, ekonomis, politik, dan kultural dalam hubungannya dengan daerah lain. Berdasarkan tingkat perkembangannya, desa diklasifikasikan menjadi tiga tahap:</p>
+            <ul>
+              <li><strong>Desa Swadaya:</strong> Desa tradisional yang masih terisolasi, adat istiadat mengikat kuat, mata pencaharian homogen (agraris subsisten), pendidikan rendah, dan produktivitas hanya untuk memenuhi kebutuhan sendiri.</li>
+              <li><strong>Desa Swakarya:</strong> Desa peralihan yang mulai mendapat pengaruh dari luar, adat mulai melonggar, lapangan pekerjaan mulai beragam (industri rumah tangga/jasa), dan mampu menjual kelebihan produksi ke daerah lain.</li>
+              <li><strong>Desa Swasembada:</strong> Desa maju dengan sarana-prasarana lengkap, akses transportasi lancar, masyarakat rasional dan melek teknologi, serta lembaga sosial-ekonomi berjalan efektif.</li>
+            </ul>
+          </div>
+
+          <div class="materi-section-block">
+            <h3>2. Struktur Keruangan Kota</h3>
+            <p>Perkembangan fisik dan penggunaan lahan kota dijelaskan melalui tiga teori klasik struktur ruang kota:</p>
+            <ul>
+              <li><strong>Teori Konsentris (Ernest W. Burgess, 1925):</strong> Kota berkembang melingkar secara konsentris dari pusat ke pinggiran. Zona 1: Pusat Daerah Kegiatan (CBD), Zona 2: Zona Peralihan/Transisi, Zona 3: Permukiman Kelas Pekerja/Buruh, Zona 4: Permukiman Kelas Menengah, Zona 5: Zona Penglaju (<em>Commuter Zone</em>).</li>
+              <li><strong>Teori Sektoral (Homer Hoyt, 1939):</strong> Struktur kota berkembang membentuk sektor-sektor memanjang mengikuti jalur transportasi utama (jalan raya, rel kereta) dan kondisi topografi, bukan lingkaran penuh.</li>
+              <li><strong>Teori Inti Ganda / Multiple Nuclei (Harris &amp; Ullman, 1945):</strong> Kota besar tidak hanya memiliki satu pusat (CBD), melainkan tumbuh beberapa pusat baru yang terpisah sesuai fungsi khusus (seperti kawasan universitas, pelabuhan, kawasan industri, dan bandara).</li>
+            </ul>
+
+            <div class="svg-diagram-container">
+              <svg width="560" height="210" viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" aria-label="Perbandingan Struktur Keruangan Kota">
+                <rect x="0" y="0" width="560" height="210" rx="12" fill="#f8fafc"/>
+                <!-- 1. Konsentris -->
+                <g transform="translate(95, 95)">
+                  <circle cx="0" cy="0" r="68" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+                  <circle cx="0" cy="0" r="52" fill="#bae6fd" stroke="#0369a1" stroke-width="1.5"/>
+                  <circle cx="0" cy="0" r="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                  <circle cx="0" cy="0" r="22" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+                  <circle cx="0" cy="0" r="11" fill="#0f766e"/>
+                  <text x="0" y="5" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">1</text>
+                  <text x="0" y="88" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">Teori Konsentris</text>
+                  <text x="0" y="102" text-anchor="middle" font-size="10" fill="#475569">(E.W. Burgess)</text>
+                </g>
+                <!-- 2. Sektoral -->
+                <g transform="translate(280, 95)">
+                  <circle cx="0" cy="0" r="68" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+                  <path d="M0,0 L48,-48 A68,68 0 0,1 68,0 Z" fill="#fed7aa" stroke="#ea580c"/>
+                  <path d="M0,0 L68,0 A68,68 0 0,1 48,48 Z" fill="#fef3c7" stroke="#d97706"/>
+                  <path d="M0,0 L-48,48 A68,68 0 0,1 -68,0 Z" fill="#fed7aa" stroke="#ea580c"/>
+                  <path d="M0,0 L-68,0 A68,68 0 0,1 -20,-65 Z" fill="#ccfbf1" stroke="#0f766e"/>
+                  <circle cx="0" cy="0" r="12" fill="#0f766e"/>
+                  <text x="0" y="4" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">CBD</text>
+                  <text x="0" y="88" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">Teori Sektoral</text>
+                  <text x="0" y="102" text-anchor="middle" font-size="10" fill="#475569">(Homer Hoyt)</text>
+                </g>
+                <!-- 3. Inti Ganda -->
+                <g transform="translate(465, 95)">
+                  <rect x="-65" y="-65" width="130" height="130" rx="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                  <circle cx="-18" cy="-15" r="16" fill="#0f766e"/>
+                  <text x="-18" y="-12" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">CBD</text>
+                  <circle cx="30" cy="-25" r="14" fill="#d97706"/>
+                  <text x="30" y="-22" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff">Ind</text>
+                  <circle cx="-25" cy="30" r="15" fill="#0369a1"/>
+                  <text x="-25" y="33" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff">Kampus</text>
+                  <circle cx="28" cy="28" r="14" fill="#be123c"/>
+                  <text x="28" y="31" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff">Sub-CBD</text>
+                  <text x="0" y="88" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">Teori Inti Ganda</text>
+                  <text x="0" y="102" text-anchor="middle" font-size="10" fill="#475569">(Harris &amp; Ullman)</text>
+                </g>
+              </svg>
+              <div class="svg-caption">Perbandingan Tiga Model Klasik Struktur Penggunaan Lahan Perkotaan.</div>
+            </div>
+          </div>
+
+          <div class="materi-section-block">
+            <h3>3. Analisis Kuantitatif Interaksi Desa dan Kota</h3>
+            <p>Menurut Edward Ullman, interaksi antarwilayah dipicu oleh tiga faktor utama: <em>Regional Complementarity</em> (wilayah saling melengkapi), <em>Intervening Opportunity</em> (kesempatan berintervensi), dan <em>Spatial Transferability</em> (kemudahan pemindahan dalam ruang). Kekuatan interaksi dapat dihitung secara kuantitatif:</p>
+
+            <div class="formula-box">
+              <strong>1) Teori Gravitasi (W.J. Reilly):</strong><br/>
+              I<sub>AB</sub> = k &times; (P<sub>A</sub> &times; P<sub>B</sub>) / (d<sub>AB</sub>)<sup>2</sup><br/>
+              <small>Keterangan: I<sub>AB</sub> = kekuatan interaksi; P<sub>A</sub>, P<sub>B</sub> = jumlah penduduk wilayah A &amp; B; d<sub>AB</sub> = jarak antara A dan B; k = konstanta (biasanya 1).</small>
+            </div>
+
+            <div class="formula-box">
+              <strong>2) Teori Titik Henti (Breaking Point Theory):</strong><br/>
+              D<sub>AB</sub> = d<sub>AB</sub> / (1 + &radic;(P<sub>A</sub> / P<sub>B</sub>))<br/>
+              <small>Keterangan: D<sub>AB</sub> = jarak lokasi titik henti diukur dari kota yang penduduknya LEBIH KECIL (P<sub>B</sub>); P<sub>A</sub> = penduduk kota lebih besar; P<sub>B</sub> = penduduk kota lebih kecil.</small>
+            </div>
+
+            <div class="formula-box">
+              <strong>3) Indeks Konektivitas Jaringan Transportasi (K.J. Kansky):</strong><br/>
+              &beta; = e / v<br/>
+              <small>Keterangan: &beta; = indeks konektivitas; e = jumlah jaringan jalan/ruas penghubung (edge); v = jumlah kota/simpul (vertex). Semakin tinggi nilai &beta;, semakin lancar mobilitas wilayah tersebut.</small>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        kode: "Bab 3",
+        judul: "Perencanaan dan Kebijakan Pengembangan Wilayah",
+        subjudul: "Pendekatan Top-Down vs Bottom-Up, Wilayah Pembangunan Indonesia, dan Ketimpangan",
+        ringkasan: "Menganalisis tahapan perencanaan tata ruang, sinkronisasi kebijakan RPJMN-RTRWN, pembagian wilayah pengembangan utama Indonesia, serta strategi mengatasi ketimpangan wilayah.",
+        kontenHTML: `
+          <div class="materi-section-block" style="border-top:none; padding-top:0; margin-top:0;">
+            <h3>1. Tahapan Perencanaan Tata Ruang</h3>
+            <p>Perencanaan wilayah merupakan proses perumusan kebijakan pemanfaatan sumber daya ruang agar tercapai pertumbuhan ekonomi sekaligus kelestarian lingkungan. Tahapan utamanya meliputi:</p>
+            <ol>
+              <li><strong>Identifikasi &amp; Inventarisasi Data:</strong> Pengumpulan data potensi fisik (topografi, hidrologi, rawan bencana) dan data sosial-ekonomi (demografi, PDRB, infrastruktur).</li>
+              <li><strong>Analisis Potensi &amp; Masalah Wilayah:</strong> Menggunakan analisis SWOT, Location Quotient (LQ) untuk sektor unggulan, dan analisis daya dukung ruang.</li>
+              <li><strong>Perumusan Rencana &amp; Penetapan Kebijakan:</strong> Penyusunan dokumen rencana (RTRW, RPJMN/RPJMD) serta penetapan zona prioritas.</li>
+              <li><strong>Pelaksanaan (Implementasi) &amp; Pengendalian:</strong> Penerapan aturan zonasi, perizinan pemanfaatan ruang, serta pengawasan dan penertiban pelanggaran tata ruang.</li>
+            </ol>
+          </div>
+
+          <div class="materi-section-block">
+            <h3>2. Pendekatan Pembangunan: Top-Down vs Bottom-Up</h3>
+            <ul>
+              <li><strong>Pendekatan dari Atas (Top-Down Approach):</strong> Perencanaan pembangunan dirumuskan oleh pemerintah pusat lalu diturunkan ke daerah. Keunggulannya adalah keselarasan proyek strategis nasional dan efisiensi anggaran skala besar, namun berisiko kurang sesuai dengan kebutuhan lokal spesifik.</li>
+              <li><strong>Pendekatan dari Bawah (Bottom-Up Approach):</strong> Perencanaan dimulai dari aspirasi masyarakat di tingkat desa/kelurahan melalui forum <strong>Musrenbang (Musyawarah Perencanaan Pembangunan)</strong> secara berjenjang hingga tingkat nasional. Keunggulannya adalah tingginya partisipasi dan ketepatan sasaran lokal.</li>
+            </ul>
+          </div>
+
+          <div class="materi-section-block">
+            <h3>3. Kebijakan Wilayah Pembangunan &amp; Ketimpangan Regional di Indonesia</h3>
+            <p>Untuk memeratakan pembangunan agar tidak terpusat di Pulau Jawa saja, pemerintah Indonesia mengembangkan konsep <strong>Wilayah Pengembangan Utama (WPU)</strong> serta pengembangan <strong>Kawasan Ekonomi Khusus (KEK)</strong>, kawasan industri luar Jawa, dan pembangunan ibu kota baru (IKN Nusantara) sebagai pusat pertumbuhan baru di kawasan tengah Indonesia.</p>
+            <p><strong>Faktor Penyebab Ketimpangan Wilayah:</strong></p>
+            <ul>
+              <li>Perbedaan ketersediaan sumber daya alam dan aksesibilitas geografis.</li>
+              <li>Konsentrasi investasi, industri, dan infrastruktur yang historis terpusat di wilayah tertentu.</li>
+              <li>Kualitas sumber daya manusia (pendidikan dan kesehatan) yang belum merata.</li>
+              <li>Terjadinya <em>backwash effect</em> (aliran modal dan tenaga ahli dari daerah tertinggal ke pusat pertumbuhan).</li>
+            </ul>
+            <div class="case-study-box">
+              <h4>&#128161; Strategi Mengatasi Ketimpangan Wilayah</h4>
+              <p style="margin-bottom:0;">Pembangunan konektivitas tol laut dan jaringan jalan trans-pulau (Trans-Sumatra, Trans-Kalimantan, Trans-Papua), hilirisasi industri berbasis potensi lokal luar Jawa, serta penguatan dana desa dan otonomi daerah.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        kode: "Bab 4",
+        judul: "Pembangunan Wilayah Berkelanjutan",
+        subjudul: "Tiga Pilar SDGs, Daya Dukung & Tampung Lingkungan, Mitigasi Bencana, dan Kota Hijau",
+        ringkasan: "Memahami keseimbangan pilar ekonomi-sosial-lingkungan, konsep DDL dan DTL, integrasi mitigasi bencana dalam RTRW, serta penerapan konsep Green City dan Smart City.",
+        kontenHTML: `
+          <div class="materi-section-block" style="border-top:none; padding-top:0; margin-top:0;">
+            <h3>1. Konsep Pembangunan Berkelanjutan (Sustainable Development)</h3>
+            <p>Menurut Komisi Brundtland (WCED, 1987), <strong>pembangunan berkelanjutan</strong> adalah pembangunan yang memenuhi kebutuhan generasi masa kini tanpa mengorbankan kemampuan generasi mendatang dalam memenuhi kebutuhannya sendiri. Prinsip ini diwujudkan melalui keseimbangan <strong>Tiga Pilar Utama</strong>:</p>
+            <ul>
+              <li><strong>Pilar Ekonomi:</strong> Pertumbuhan ekonomi yang inklusif, efisiensi sumber daya, inovasi hijau, dan penciptaan lapangan kerja layak.</li>
+              <li><strong>Pilar Sosial:</strong> Pemerataan akses pendidikan, kesehatan, pengentasan kemiskinan, kesetaraan gender, dan pelestarian kearifan lokal.</li>
+              <li><strong>Pilar Lingkungan:</strong> Perlindungan ekosistem, keanekaragaman hayati, pengendalian pencemaran, dan mitigasi perubahan iklim.</li>
+            </ul>
+
+            <div class="svg-diagram-container">
+              <svg width="520" height="225" viewBox="0 0 520 225" xmlns="http://www.w3.org/2000/svg" aria-label="Diagram Tiga Pilar Pembangunan Berkelanjutan">
+                <rect x="0" y="0" width="520" height="225" rx="12" fill="#f8fafc"/>
+                <!-- Lingkaran Lingkungan -->
+                <circle cx="260" cy="78" r="56" fill="rgba(15, 118, 110, 0.25)" stroke="#0f766e" stroke-width="2.2"/>
+                <text x="260" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="#064e3b">LINGKUNGAN</text>
+                <text x="260" y="66" text-anchor="middle" font-size="9.5" fill="#065f46">(Ekologis)</text>
+
+                <!-- Lingkaran Sosial -->
+                <circle cx="215" cy="145" r="56" fill="rgba(3, 105, 161, 0.25)" stroke="#0369a1" stroke-width="2.2"/>
+                <text x="182" y="160" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c4a6e">SOSIAL</text>
+                <text x="182" y="174" text-anchor="middle" font-size="9.5" fill="#075985">(Keadilan)</text>
+
+                <!-- Lingkaran Ekonomi -->
+                <circle cx="305" cy="145" r="56" fill="rgba(217, 119, 6, 0.25)" stroke="#d97706" stroke-width="2.2"/>
+                <text x="338" y="160" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">EKONOMI</text>
+                <text x="338" y="174" text-anchor="middle" font-size="9.5" fill="#92400e">(Kesejahteraan)</text>
+
+                <!-- Titik Tengah -->
+                <circle cx="260" cy="122" r="24" fill="#0f172a"/>
+                <text x="260" y="119" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">BERKELAN-</text>
+                <text x="260" y="129" text-anchor="middle" font-size="8" font-weight="bold" fill="#fde047">JUTAN</text>
+              </svg>
+              <div class="svg-caption">Irisan Tiga Pilar Pembangunan Berkelanjutan (SDGs Goal 11: Kota dan Permukiman yang Berkelanjutan).</div>
+            </div>
+          </div>
+
+          <div class="materi-section-block">
+            <h3>2. Daya Dukung dan Daya Tampung Lingkungan Hidup (DDL &amp; DTL)</h3>
+            <ul>
+              <li><strong>Daya Dukung Lingkungan Hidup (DDL):</strong> Kemampuan lingkungan hidup untuk mendukung perikehidupan manusia, makhluk hidup lain, dan keseimbangan antarkeduanya (misalnya ketersediaan air bersih dan lahan pangan bagi jumlah penduduk tertentu).</li>
+              <li><strong>Daya Tampung Lingkungan Hidup (DTL):</strong> Kemampuan lingkungan hidup untuk menyerap zat, energi, dan/atau komponen lain yang masuk atau dimasukkan ke dalamnya (misalnya kapasitas sungai menampung limbah domestik tanpa tercemar berat).</li>
+            </ul>
+          </div>
+
+          <div class="materi-section-block">
+            <h3>3. Mitigasi Bencana dalam Tata Ruang serta Konsep Green City &amp; Smart City</h3>
+            <ul>
+              <li><strong>Tata Ruang Berbasis Mitigasi Bencana:</strong> Indonesia berada di pertemuan lempeng tektonik (Ring of Fire). Oleh karena itu, RTRW wajib memetakan <strong>Kawasan Rawan Bencana (KRB)</strong>, menetapkan sempadan pantai/sungai, serta melarang permukiman padat tepat di atas jalur sesar aktif.</li>
+              <li><strong>Kota Hijau (Green City):</strong> Kota yang dirancang ramah lingkungan dengan penyediaan <strong>Ruang Terbuka Hijau (RTH) minimal 30%</strong> dari luas wilayah kota (20% RTH publik dan 10% RTH privat), pengelolaan sampah terpadu, dan transportasi rendah emisi.</li>
+              <li><strong>Kota Cerdas (Smart City):</strong> Pemanfaatan teknologi informasi dan komunikasi (IoT, sensor lalu lintas, sistem peringatan dini bencana, layanan publik digital) untuk meningkatkan efisiensi tata kelola kota dan kualitas hidup warga.</li>
+            </ul>
+          </div>
+        `
+      }
+    ];
+
+    /* ========================================================================
+       2. DATA CONTOH SOAL & PEMBAHASAN BERTAHAP (8 SOAL MENDALAM)
+       ======================================================================== */
+    const CONTOH_SOAL_DATA = [
+      {
+        id: "ex1",
+        bab: 1,
+        babLabel: "Bab 1: Wilayah & Tata Ruang",
+        tipe: "Analisis Konsep Wilayah",
+        soal: "Kawasan Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi) menunjukkan arus mobilitas jutaan penglaju (commuter) setiap pagi menuju Jakarta dan kembali ke kota penyangga pada sore hari, didukung jaringan KRL dan jalan tol. Berdasarkan karakteristik geografisnya, mengapa Jabodetabek dikategorikan sebagai wilayah fungsional (nodal), bukan wilayah formal?",
+        langkah: [
+          {
+            judul: "Langkah 1: Identifikasi Ciri Utama pada Kasus",
+            isi: "Kata kunci pada soal adalah: <em>arus mobilitas penglaju, berpusat menuju Jakarta, dan didukung jaringan transportasi (KRL & jalan tol)</em>. Wilayah-wilayah penyangga memiliki kondisi fisik dan administratif yang berbeda-beda, namun terhubung oleh aktivitas harian."
+          },
+          {
+            judul: "Langkah 2: Bandingkan Konsep Wilayah Formal vs Fungsional",
+            isi: "<strong>Wilayah formal</strong> bersifat statis dan didasarkan pada kesamaan/homogenitas fisik atau sosial (misalnya kesamaan jenis tanah atau iklim). Sebaliknya, <strong>wilayah fungsional (nodal)</strong> bersifat dinamis, menekankan pada hubungan ketergantungan (interaksi) dan pergerakan yang berpusat pada suatu titik inti (<em>node</em>)."
+          },
+          {
+            judul: "Langkah 3: Kesimpulan Jawaban",
+            isi: "Jabodetabek adalah <strong>wilayah fungsional (nodal)</strong> karena terbentuk oleh pola interaksi keruangan dan arus pergerakan penduduk, barang, serta jasa yang berpusat pada Jakarta sebagai kota inti (<em>core</em>)."
+          }
+        ]
+      },
+      {
+        id: "ex2",
+        bab: 1,
+        babLabel: "Bab 1: Wilayah & Tata Ruang",
+        tipe: "Teori Tempat Sentral Christaller",
+        soal: "Sebuah pemerintah kabupaten merencanakan pembangunan pusat pemerintahan dan pelayanan administrasi terpadu yang harus melayani seluruh wilayah kecamatan di sekitarnya secara utuh tanpa terbagi ke kabupaten lain. Menurut Teori Tempat Sentral Walter Christaller, hierarki tempat sentral manakah yang paling sesuai diterapkan?",
+        langkah: [
+          {
+            judul: "Langkah 1: Identifikasi Fungsi Pelayanan yang Diminta",
+            isi: "Fungsi yang direncanakan adalah <strong>pusat pemerintahan dan pelayanan administrasi terpadu</strong> yang mencakup seluruh wilayah di bawahnya secara utuh."
+          },
+          {
+            judul: "Langkah 2: Analisis Hierarki Nilai K Christaller",
+            isi: "Christaller membagi tiga hierarki heksagonal:<br/>&bull; <strong>K = 3 (Asas Pasar):</strong> Optimal untuk penyediaan barang kebutuhan sehari-hari.<br/>&bull; <strong>K = 4 (Asas Lalu Lintas/Transportasi):</strong> Optimal untuk jalur transportasi terpendek yang menghubungkan kota-kota.<br/>&bull; <strong>K = 7 (Asas Administrasi):</strong> Seluruh wilayah heksagonal di bawahnya masuk secara utuh ke dalam pengaruh pusat pemerintahan utama tanpa terpotong batas."
+          },
+          {
+            judul: "Langkah 3: Kesimpulan Jawaban",
+            isi: "Hierarki yang paling tepat diterapkan adalah <strong>Tempat Sentral Berhierarki K = 7 (Asas Administrasi)</strong> karena menjamin keutuhan cakupan wilayah administratif pemerintahan."
+          }
+        ]
+      },
+      {
+        id: "ex3",
+        bab: 2,
+        babLabel: "Bab 2: Desa & Kota",
+        tipe: "Hitungan Titik Henti (Breaking Point)",
+        soal: "Kota A memiliki jumlah penduduk sebanyak 450.000 jiwa, sedangkan Kota B memiliki jumlah penduduk sebanyak 50.000 jiwa. Jarak antara Kota A dan Kota B adalah 40 km. Pemerintah daerah berencana membangun fasilitas rumah sakit rujukan regional di lokasi titik henti antara kedua kota tersebut. Di manakah lokasi ideal pembangunan rumah sakit tersebut?",
+        langkah: [
+          {
+            judul: "Langkah 1: Identifikasi Variabel Diketahui",
+            isi: "&bull; Jumlah penduduk kota lebih besar (P<sub>A</sub>) = 450.000 jiwa<br/>&bull; Jumlah penduduk kota lebih kecil (P<sub>B</sub>) = 50.000 jiwa<br/>&bull; Jarak antara Kota A dan Kota B (d<sub>AB</sub>) = 40 km"
+          },
+          {
+            judul: "Langkah 2: Masukkan ke Rumus Teori Titik Henti",
+            isi: "Rumus: <code>D<sub>AB</sub> = d<sub>AB</sub> / (1 + &radic;(P<sub>A</sub> / P<sub>B</sub>))</code><br/>D<sub>AB</sub> = 40 / (1 + &radic;(450.000 / 50.000))<br/>D<sub>AB</sub> = 40 / (1 + &radic;9)<br/>D<sub>AB</sub> = 40 / (1 + 3) = 40 / 4 = <strong>10 km</strong>"
+          },
+          {
+            judul: "Langkah 3: Kesimpulan Arah Pengukuran",
+            isi: "Ingat aturan baku Teori Titik Henti: jarak selalu diukur dari kota yang jumlah penduduknya <strong>lebih kecil</strong>. Jadi, lokasi ideal rumah sakit adalah <strong>10 km dari Kota B</strong> (atau 30 km dari Kota A)."
+          }
+        ]
+      },
+      {
+        id: "ex4",
+        bab: 2,
+        babLabel: "Bab 2: Desa & Kota",
+        tipe: "Hitungan Indeks Konektivitas Kansky",
+        soal: "Wilayah X memiliki 6 kota kecamatan (simpul) yang dihubungkan oleh 9 ruas jalan aspal antar-kecamatan. Sementara itu, Wilayah Y memiliki 5 kota kecamatan yang dihubungkan oleh 10 ruas jalan aspal. Wilayah manakah yang memiliki tingkat konektivitas jaringan transportasi lebih tinggi?",
+        langkah: [
+          {
+            judul: "Langkah 1: Identifikasi Jumlah Simpul (v) dan Ruas Jalan (e)",
+            isi: "&bull; <strong>Wilayah X:</strong> v = 6 kota, e = 9 ruas jalan<br/>&bull; <strong>Wilayah Y:</strong> v = 5 kota, e = 10 ruas jalan"
+          },
+          {
+            judul: "Langkah 2: Hitung Indeks Konektivitas (&beta; = e / v)",
+            isi: "&bull; Indeks Konektivitas Wilayah X (&beta;<sub>X</sub>) = 9 / 6 = <strong>1,5</strong><br/>&bull; Indeks Konektivitas Wilayah Y (&beta;<sub>Y</sub>) = 10 / 5 = <strong>2,0</strong>"
+          },
+          {
+            judul: "Langkah 3: Kesimpulan Analisis",
+            isi: "<strong>Wilayah Y memiliki konektivitas lebih tinggi (&beta; = 2,0)</strong> dibandingkan Wilayah X (&beta; = 1,5), sehingga aksesibilitas dan mobilitas barang/penduduk antar-kota di Wilayah Y lebih lancar."
+          }
+        ]
+      },
+      {
+        id: "ex5",
+        bab: 3,
+        babLabel: "Bab 3: Perencanaan Wilayah",
+        tipe: "Analisis Pendekatan Perencanaan",
+        soal: "Dalam penyusunan rencana pembangunan desa wisata berbasis kearifan lokal, pemerintah kabupaten mengundang kepala desa, tokoh adat, karang taruna, dan pelaku UMKM setempat untuk mengusulkan kebutuhan infrastruktur serta zona konservasi adat melalui forum Musrenbang. Pendekatan perencanaan pembangunan apakah yang diterapkan pada kasus tersebut?",
+        langkah: [
+          {
+            judul: "Langkah 1: Identifikasi Aktor dan Alur Perencanaan",
+            isi: "Usulan perencanaan berasal dari warga lokal (kepala desa, tokoh adat, pemuda, UMKM) melalui forum Musrenbang untuk kemudian diakomodasi ke tingkat kabupaten."
+          },
+          {
+            judul: "Langkah 2: Analisis Konsep Pendekatan Perencanaan",
+            isi: "Perencanaan yang menempatkan masyarakat akar rumput sebagai subjek utama pengusul program disebut <strong>pendekatan dari bawah (Bottom-Up Approach)</strong>. Sebaliknya, jika program ditetapkan langsung dari pemerintah pusat tanpa usulan lokal disebut <em>Top-Down</em>."
+          },
+          {
+            judul: "Langkah 3: Kesimpulan Jawaban",
+            isi: "Kasus tersebut menerapkan <strong>Pendekatan Bottom-Up (Perencanaan dari Bawah)</strong> yang mendorong partisipasi aktif masyarakat sehingga program sesuai dengan karakteristik dan kebutuhan lokal."
+          }
+        ]
+      },
+      {
+        id: "ex6",
+        bab: 3,
+        babLabel: "Bab 3: Perencanaan Wilayah",
+        tipe: "Ketimpangan Wilayah & Backwash Effect",
+        soal: "Pembangunan kawasan industri modern di Kota M ternyata menyebabkan banyaknya pemuda produktif dan modal usaha dari desa-desa agraris di sekitarnya berpindah ke Kota M, sehingga sektor pertanian di desa mengalami kekurangan tenaga kerja. Fenomena apakah yang terjadi menurut teori kutub pertumbuhan?",
+        langkah: [
+          {
+            judul: "Langkah 1: Identifikasi Dampak Interaksi Pusat-Pinggiran",
+            isi: "Terjadi perpindahan sumber daya produktif (tenaga kerja muda dan modal) dari wilayah pinggiran (desa) menuju pusat pertumbuhan (Kota M) yang merugikan wilayah pinggiran."
+          },
+          {
+            judul: "Langkah 2: Bedakan Spread Effect vs Backwash Effect",
+            isi: "&bull; <strong>Spread Effect (Trickling Down):</strong> Dampak positif berupa meluasnya lapangan kerja, alih teknologi, dan peningkatan pendapatan ke wilayah sekitar.<br/>&bull; <strong>Backwash Effect (Polarization):</strong> Dampak negatif berupa tersedotnya sumber daya manusia terampil, bahan mentah, dan modal dari daerah pinggiran ke pusat pertumbuhan."
+          },
+          {
+            judul: "Langkah 3: Kesimpulan Jawaban",
+            isi: "Fenomena tersebut merupakan <strong>Backwash Effect (Efek Pengurasan / Polarisasi)</strong> yang dapat memperlebar ketimpangan antara kota dan desa jika tidak diimbangi investasi penguatan ekonomi desa."
+          }
+        ]
+      },
+      {
+        id: "ex7",
+        bab: 4,
+        babLabel: "Bab 4: Pembangunan Berkelanjutan",
+        tipe: "Daya Dukung & Daya Tampung Lingkungan",
+        soal: "Sebuah kawasan pariwisata bahari membatasi jumlah kunjungan wisatawan maksimal 500 orang per hari dan mewajibkan setiap resor memiliki instalasi pengolahan air limbah (IPAL) sebelum dibuang ke laut agar terumbu karang tidak rusak. Upaya ini berkaitan langsung dengan konsep apa dalam pembangunan berkelanjutan?",
+        langkah: [
+          {
+            judul: "Langkah 1: Identifikasi Dua Kebijakan Lingkungan pada Kasus",
+            isi: "1) Pembatasan jumlah wisatawan maksimal 500 orang/hari.<br/>2) Kewajiban IPAL agar limbah tidak melampaui kemampuan alam menyerap polutan."
+          },
+          {
+            judul: "Langkah 2: Hubungkan dengan Konsep DDL dan DTL",
+            isi: "Pembatasan jumlah pengunjung menjaga agar pemanfaatan ruang tidak melampaui <strong>Daya Dukung Lingkungan (DDL)</strong>, sedangkan pengolahan limbah melalui IPAL menjaga agar beban pencemaran tidak melampaui <strong>Daya Tampung Lingkungan (DTL)</strong> ekosistem pesisir."
+          },
+          {
+            judul: "Langkah 3: Kesimpulan Jawaban",
+            isi: "Kebijakan tersebut merupakan penerapan prinsip <strong>pengendalian pemanfaatan ruang sesuai Daya Dukung dan Daya Tampung Lingkungan Hidup (DDL dan DTL)</strong> untuk menjamin kelestarian ekosistem jangka panjang."
+          }
+        ]
+      },
+      {
+        id: "ex8",
+        bab: 4,
+        babLabel: "Bab 4: Pembangunan Berkelanjutan",
+        tipe: "Mitigasi Bencana dalam Tata Ruang",
+        soal: "Setelah pemetaan geologi menemukan adanya jalur sesar aktif yang melintasi bagian barat sebuah kota, pemerintah kota merevisi RDTR dengan mengubah zona jalur sesar tersebut menjadi Ruang Terbuka Hijau (RTH) dan taman kota, serta melarang pendirian bangunan bertingkat di atasnya. Mengapa langkah ini strategis?",
+        langkah: [
+          {
+            judul: "Langkah 1: Identifikasi Bahaya Geologis dan Perubahan Zonasi",
+            isi: "Bahaya geologis berupa <strong>jalur sesar aktif</strong> (potensi gempa bumi dan pergeseran permukaan tanah). Perubahan zonasi dilakukan dari kawasan terbangun menjadi RTH."
+          },
+          {
+            judul: "Langkah 2: Analisis Fungsi RTH dalam Mitigasi Struktural & Non-Struktural",
+            isi: "Dengan mengosongkan jalur sesar dari gedung bertingkat dan menjadikannya RTH, risiko korban jiwa akibat runtuhan bangunan dapat ditekan drastis. Selain itu, RTH berfungsi sebagai ruang terbuka aman untuk <strong>titik evakuasi sementara</strong> saat gempa terjadi sekaligus memenuhi target RTH kota hijau."
+          },
+          {
+            judul: "Langkah 3: Kesimpulan Jawaban",
+            isi: "Langkah tersebut merupakan bentuk <strong>mitigasi bencana berbasis penataan ruang (spatial mitigation)</strong> yang memadukan pengurangan risiko bencana gempa dengan penyediaan Ruang Terbuka Hijau berkelanjutan."
+          }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       3. BANK SOAL EVALUASI CBT (32 SOAL LENGKAP: 8 SOAL PER BAB)
+       ======================================================================== */
+    const BANK_SOAL = [
+      // ==================== BAB 1 (8 SOAL) ====================
+      {
+        id: "Q01",
+        bab: 1,
+        babName: "Bab 1: Wilayah & Tata Ruang",
+        question: "Perhatikan pernyataan berikut:\n1) Kawasan pegunungan kapur (karst) di Gunungkidul\n2) Wilayah metropolitan Gerbangkertosusila\n3) Zona iklim tropis basah di Kalimantan\n4) Koridor ekonomi jalur pantura Jawa\n\nYang termasuk contoh wilayah formal (uniform region) ditunjukkan oleh nomor ....",
+        options: [
+          "1 dan 3",
+          "1 dan 2",
+          "2 dan 3",
+          "2 dan 4",
+          "3 dan 4"
+        ],
+        answerIndex: 0,
+        explanation: "Wilayah formal dicirikan oleh keseragaman (homogenitas) karakteristik fisik maupun sosial yang statis, seperti kawasan karst (1) dan zona iklim tropis (3). Sementara Gerbangkertosusila (2) dan koridor Pantura (4) merupakan wilayah fungsional karena dicirikan oleh arus interaksi dan jaringan transportasi."
+      },
+      {
+        id: "Q02",
+        bab: 1,
+        babName: "Bab 1: Wilayah & Tata Ruang",
+        question: "Dalam Teori Tempat Sentral (Central Place Theory) yang dikemukakan oleh Walter Christaller, istilah 'Threshold' merujuk pada ....",
+        options: [
+          "Jumlah penduduk minimal yang diperlukan untuk menjamin kelangsungan suplai barang atau jasa",
+          "Jarak terjauh yang bersedia ditempuh penduduk untuk mendapatkan suatu jenis barang",
+          "Batas administratif antara dua wilayah kabupaten yang saling berbatasan",
+          "Kecepatan aliran modal dari pusat pertumbuhan menuju wilayah pinggiran",
+          "Luas kawasan lindung yang tidak boleh dialihfungsikan menjadi permukiman"
+        ],
+        answerIndex: 0,
+        explanation: "Christaller memperkenalkan dua konsep utama: Threshold (ambang batas jumlah penduduk minimal agar unit usaha/pelayanan tetap menguntungkan) dan Range (jangkauan jarak maksimum yang rela ditempuh konsumen)."
+      },
+      {
+        id: "Q03",
+        bab: 1,
+        babName: "Bab 1: Wilayah & Tata Ruang",
+        question: "Sebuah jaringan jalan arteri primer dibangun untuk menghubungkan dua kota pusat kegiatan secara lurus dan efisien sehingga titik-titik pelayanan baru tumbuh di sepanjang titik tengah jalur transportasi tersebut. Menurut Christaller, kondisi ini mencerminkan hierarki tempat sentral ....",
+        options: [
+          "K = 4 (Asas Lalu Lintas / Transportasi)",
+          "K = 3 (Asas Pasar Optimal)",
+          "K = 7 (Asas Administrasi)",
+          "K = 1 (Asas Polarisasi)",
+          "K = 9 (Asas Aglomerasi Industri)"
+        ],
+        answerIndex: 0,
+        explanation: "Hierarki K = 4 merupakan asas transportasi (lalu lintas), di mana pusat-pusat pelayanan terletak di sepanjang jalur transportasi utama yang menghubungkan dua kota besar sehingga biaya angkut menjadi paling efisien."
+      },
+      {
+        id: "Q04",
+        bab: 1,
+        babName: "Bab 1: Wilayah & Tata Ruang",
+        question: "Menurut François Perroux, pembangunan ekonomi tidak terjadi di semua tempat secara bersamaan, melainkan muncul pada titik-titik tertentu yang memiliki industri unggulan. Dampak positif berupa meluasnya kesempatan kerja, investasi, dan alih teknologi dari pusat pertumbuhan ke wilayah belakangnya (hinterland) disebut ....",
+        options: [
+          "Spread effect",
+          "Backwash effect",
+          "Polarization effect",
+          "Intervening opportunity",
+          "Spatial segregation"
+        ],
+        answerIndex: 0,
+        explanation: "Spread effect (atau trickling down effect) adalah dampak positif menyebarnya kemajuan ekonomi, lapangan kerja, dan inovasi dari pusat pertumbuhan ke daerah sekitarnya. Sebaliknya, dampak negatif tersedotnya sumber daya desa ke kota disebut backwash effect."
+      },
+      {
+        id: "Q05",
+        bab: 1,
+        babName: "Bab 1: Wilayah & Tata Ruang",
+        question: "Dalam sistem penataan ruang di Indonesia berdasarkan UU No. 26 Tahun 2007, pembagian wilayah ke dalam kawasan lindung dan kawasan budi daya termasuk ke dalam komponen ....",
+        options: [
+          "Pola ruang",
+          "Struktur ruang",
+          "Hierarki pusat pelayanan",
+          "Jaringan prasarana wilayah",
+          "Konektivitas nodal"
+        ],
+        answerIndex: 0,
+        explanation: "Tata ruang terdiri atas struktur ruang (susunan pusat permukiman dan sistem jaringan prasarana) dan pola ruang (distribusi peruntukan ruang dalam suatu wilayah yang meliputi peruntukan fungsi lindung dan fungsi budi daya)."
+      },
+      {
+        id: "Q06",
+        bab: 1,
+        babName: "Bab 1: Wilayah & Tata Ruang",
+        question: "Dokumen perencanaan tata ruang yang bersifat operasional di tingkat kabupaten/kota dan dilengkapi dengan peraturan zonasi (zoning regulation) sebagai dasar pemberian izin pemanfaatan ruang adalah ....",
+        options: [
+          "Rencana Detail Tata Ruang (RDTR)",
+          "Rencana Tata Ruang Wilayah Nasional (RTRWN)",
+          "Rencana Pembangunan Jangka Panjang Nasional (RPJPN)",
+          "Rencana Tata Ruang Pulau/Kepulauan",
+          "Kebijakan Satu Peta Nasional"
+        ],
+        answerIndex: 0,
+        explanation: "Rencana Detail Tata Ruang (RDTR) merupakan rencana rinci dari RTRW Kabupaten/Kota yang dilengkapi peraturan zonasi (zoning regulation) sebagai acuan langsung penerbitan Kesesuaian Kegiatan Pemanfaatan Ruang (KKPR) / izin mendirikan bangunan."
+      },
+      {
+        id: "Q07",
+        bab: 1,
+        babName: "Bab 1: Wilayah & Tata Ruang",
+        question: "Upaya mengelompokkan permukaan bumi dengan cara menghilangkan faktor-faktor detail yang kurang relevan sehingga menonjolkan karakteristik umum tertentu (misalnya pembuatan peta zona iklim matahari) disebut metode pewilayahan ....",
+        options: [
+          "Generalisasi wilayah (region generalization)",
+          "Klasifikasi wilayah (region classification)",
+          "Delimitasi kualitatif",
+          "Polarisasi fungsional",
+          "Sentralisasi administrasi"
+        ],
+        answerIndex: 0,
+        explanation: "Generalisasi wilayah dilakukan dengan menyederhanakan dan menghilangkan perbedaan kecil untuk menonjolkan karakter dominan suatu wilayah secara menyeluruh."
+      },
+      {
+        id: "Q08",
+        bab: 1,
+        babName: "Bab 1: Wilayah & Tata Ruang",
+        question: "Suatu kawasan hulu daerah aliran sungai (DAS) ditetapkan dalam RTRW sebagai kawasan lindung resapan air. Namun, dalam praktiknya banyak terjadi alih fungsi hutan menjadi permukiman padat dan kawasan wisata tanpa izin. Dampak keruangan langsung bagi wilayah hilir adalah ....",
+        options: [
+          "Meningkatnya koefisien limpasan permukaan yang memicu banjir saat hujan lebat dan kekeringan saat kemarau",
+          "Meningkatnya kesuburan tanah aluvial di muara sungai secara permanen",
+          "Berkurangnya laju sedimentasi di waduk dan saluran irigasi hilir",
+          "Terjadinya penurunan muka air laut di kawasan pesisir hilir",
+          "Meningkatnya daya dukung air tanah dangkal di wilayah perkotaan hilir"
+        ],
+        answerIndex: 0,
+        explanation: "Alih fungsi kawasan resapan air di hulu mengurangi kemampuan infiltrasi tanah, sehingga air hujan langsung menjadi aliran permukaan (run-off) yang memicu banjir bandang di hilir saat musim hujan dan krisis air saat kemarau."
+      },
+
+      // ==================== BAB 2 (8 SOAL) ====================
+      {
+        id: "Q09",
+        bab: 2,
+        babName: "Bab 2: Desa & Kota",
+        question: "Desa Sukamaju telah memiliki akses jalan beraspal yang menghubungkannya dengan ibu kota kabupaten, lembaga ekonomi seperti koperasi dan BUMDes berjalan aktif, mata pencaharian penduduk beragam di sektor jasa dan perdagangan, serta pola pikir masyarakatnya rasional. Berdasarkan tingkat perkembangannya, Desa Sukamaju termasuk ....",
+        options: [
+          "Desa swasembada",
+          "Desa swakarya",
+          "Desa swadaya",
+          "Desa tradisional",
+          "Desa tertinggal"
+        ],
+        answerIndex: 0,
+        explanation: "Desa swasembada adalah tahap perkembangan desa tertinggi yang ditandai oleh sarana-prasarana lengkap, aksesibilitas tinggi, mata pencaharian non-agraris berkembang, dan kelembagaan desa berjalan mandiri."
+      },
+      {
+        id: "Q10",
+        bab: 2,
+        babName: "Bab 2: Desa & Kota",
+        question: "Perhatikan ciri-ciri struktur keruangan kota berikut:\n1) Kota berkembang membentuk lingkaran-lingkaran berlapis dari pusat ke pinggiran.\n2) Zona 1 merupakan Central Business District (CBD).\n3) Zona 2 merupakan zona peralihan (transisi) yang sering dijumpai kawasan industri ringan dan permukiman kumuh.\n\nModel struktur keruangan kota tersebut dikemukakan oleh ....",
+        options: [
+          "Ernest W. Burgess (Teori Konsentris)",
+          "Homer Hoyt (Teori Sektoral)",
+          "Harris dan Ullman (Teori Inti Ganda)",
+          "Walter Christaller (Teori Tempat Sentral)",
+          "Edward Ullman (Teori Interaksi Wilayah)"
+        ],
+        answerIndex: 0,
+        explanation: "Ernest W. Burgess (1925) mengemukakan Teori Konsentris berdasarkan studi di Kota Chicago, yang membagi kota menjadi 5 zona melingkar konsentris mulai dari CBD hingga zona penglaju."
+      },
+      {
+        id: "Q11",
+        bab: 2,
+        babName: "Bab 2: Desa & Kota",
+        question: "Menurut Homer Hoyt dalam Teori Sektoral, perkembangan penggunaan lahan kota tidak membentuk lingkaran penuh, melainkan memanjang membentuk sektor-sektor tertentu karena dipengaruhi oleh ....",
+        options: [
+          "Jalur transportasi utama (jalan raya/rel kereta) dan kondisi relief/topografi",
+          "Keseragaman tingkat pendapatan seluruh penduduk kota",
+          "Pembagian batas kecamatan yang berbentuk persegi",
+          "Larangan pembangunan permukiman di pinggiran kota",
+          "Jarak yang sama persis dari pusat kota ke segala arah"
+        ],
+        answerIndex: 0,
+        explanation: "Homer Hoyt menjelaskan bahwa penggunaan lahan kota berkembang mengikuti jalur transportasi utama (seperti jalan raya, rel kereta api, atau sungai) serta kondisi fisik lahan sehingga membentuk pola sektoral."
+      },
+      {
+        id: "Q12",
+        bab: 2,
+        babName: "Bab 2: Desa & Kota",
+        question: "Jumlah penduduk Kota P adalah 320.000 jiwa, sedangkan jumlah penduduk Kota Q adalah 20.000 jiwa. Jarak antara Kota P dan Kota Q adalah 35 km. Lokasi titik henti (breaking point) yang ideal untuk mendirikan pusat perdagangan di antara kedua kota tersebut berada pada ....",
+        options: [
+          "7 km dari Kota Q",
+          "7 km dari Kota P",
+          "17,5 km dari Kota Q",
+          "28 km dari Kota Q",
+          "5 km dari Kota P"
+        ],
+        answerIndex: 0,
+        explanation: "Rumus Titik Henti: DAB = d / (1 + akar(PA/PB)) = 35 / (1 + akar(320.000/20.000)) = 35 / (1 + akar(16)) = 35 / (1 + 4) = 35 / 5 = 7 km. Jarak titik henti selalu diukur dari kota yang penduduknya lebih kecil (Kota Q)."
+      },
+      {
+        id: "Q13",
+        bab: 2,
+        babName: "Bab 2: Desa & Kota",
+        question: "Kabupaten M memiliki 8 kecamatan yang dihubungkan oleh 12 ruas jalan utama, sedangkan Kabupaten N memiliki 6 kecamatan yang dihubungkan oleh 12 ruas jalan utama. Berdasarkan indeks konektivitas K.J. Kansky, pernyataan yang tepat adalah ....",
+        options: [
+          "Indeks konektivitas Kabupaten N (2,0) lebih tinggi daripada Kabupaten M (1,5) sehingga mobilitas di Kabupaten N lebih lancar",
+          "Indeks konektivitas Kabupaten M (2,0) lebih tinggi daripada Kabupaten N (1,5)",
+          "Kedua kabupaten memiliki indeks konektivitas yang sama karena jumlah ruas jalannya sama",
+          "Indeks konektivitas Kabupaten M lebih tinggi karena jumlah kecamatannya lebih banyak",
+          "Kabupaten N memiliki aksesibilitas lebih rendah karena nilai indeksnya lebih besar dari 1"
+        ],
+        answerIndex: 0,
+        explanation: "Indeks Konektivitas (beta = e / v). Untuk Kabupaten M: beta = 12 / 8 = 1,5. Untuk Kabupaten N: beta = 12 / 6 = 2,0. Semakin besar nilai beta, semakin tinggi tingkat konektivitas dan kelancaran jaringan transportasinya."
+      },
+      {
+        id: "Q14",
+        bab: 2,
+        babName: "Bab 2: Desa & Kota",
+        question: "Wilayah A merupakan sentra penghasil sayuran dataran tinggi, sedangkan Wilayah B merupakan kawasan pesisir penghasil ikan laut. Awalnya kedua wilayah berinteraksi kuat, namun sejak dibangunnya pasar grosir terpadu di Wilayah C yang berjarak lebih dekat dari Wilayah A, interaksi antara A dan B menurun drastis. Menurut Edward Ullman, faktor yang memengaruhi perubahan ini adalah ....",
+        options: [
+          "Intervening opportunity (kesempatan berintervensi)",
+          "Regional complementarity (wilayah saling melengkapi)",
+          "Spatial transferability (kemudahan pemindahan ruang)",
+          "Backwash effect (efek pengurasan modal)",
+          "Urban sprawl (pemekaran kota tak terkendali)"
+        ],
+        answerIndex: 0,
+        explanation: "Intervening opportunity adalah munculnya wilayah ketiga (Wilayah C) yang menawarkan alternatif sumber daya atau pasar yang lebih dekat dan efisien sehingga melemahkan interaksi antara dua wilayah sebelumnya."
+      },
+      {
+        id: "Q15",
+        bab: 2,
+        babName: "Bab 2: Desa & Kota",
+        question: "Perluasan fisik kawasan perkotaan ke wilayah pinggiran desa (peri-urban) secara acak dan tidak terencana dengan baik sehingga mengubah lahan pertanian subur menjadi perumahan dan kawasan komersial disebut ....",
+        options: [
+          "Urban sprawl",
+          "Gentrifikasi",
+          "Reklamasi",
+          "Aglomerasi vertikal",
+          "Suburbanisasi terpadu"
+        ],
+        answerIndex: 0,
+        explanation: "Urban sprawl adalah perembetan kenampakan fisik kota ke arah luar/pinggiran secara menyebar dan tidak terencana yang sering mengorbankan lahan pertanian produktif dan zona resapan air."
+      },
+      {
+        id: "Q16",
+        bab: 2,
+        babName: "Bab 2: Desa & Kota",
+        question: "Dampak positif interaksi desa dan kota bagi masyarakat desa di bidang sosial-ekonomi adalah ....",
+        options: [
+          "Meningkatnya wawasan teknologi pertanian, terbukanya pasar komoditas desa, dan bertambahnya lapangan kerja non-agraris",
+          "Berkurangnya tenaga kerja muda produktif di sektor pertanian pedesaan",
+          "Meningkatnya alih fungsi lahan sawah irigasi menjadi permukiman mewah",
+          "Lunturnya nilai gotong royong dan kearifan lokal masyarakat desa",
+          "Munculnya permukiman kumuh (slum area) di sepanjang bantaran sungai desa"
+        ],
+        answerIndex: 0,
+        explanation: "Interaksi desa-kota membawa dampak positif bagi desa berupa transfer ilmu pengetahuan/teknologi, perluasan pasar hasil bumi desa, dan diversifikasi mata pencaharian penduduk desa."
+      },
+
+      // ==================== BAB 3 (8 SOAL) ====================
+      {
+        id: "Q17",
+        bab: 3,
+        babName: "Bab 3: Perencanaan Wilayah",
+        question: "Tahapan paling awal yang harus dilakukan oleh tim perencana sebelum merumuskan kebijakan zonasi dan program pembangunan suatu wilayah adalah ....",
+        options: [
+          "Inventarisasi dan pengumpulan data potensi fisik serta kondisi sosial-ekonomi wilayah",
+          "Penerbitan izin mendirikan bangunan dan sanksi pelanggaran ruang",
+          "Evaluasi dampak lingkungan pasca-pembangunan infrastruktur",
+          "Penetapan peraturan daerah tentang pajak bumi dan bangunan",
+          "Pembangunan kawasan industri berteknologi tinggi"
+        ],
+        answerIndex: 0,
+        explanation: "Tahap pertama perencanaan wilayah adalah pengumpulan/inventarisasi data dasar (fisik, demografi, ekonomi, dan kerawanan bencana) sebagai landasan analisis potensi dan masalah."
+      },
+      {
+        id: "Q18",
+        bab: 3,
+        babName: "Bab 3: Perencanaan Wilayah",
+        question: "Perencanaan pembangunan yang dirumuskan oleh pemerintah pusat dan langsung diturunkan kepada pemerintah daerah untuk dilaksanakan memiliki keunggulan dalam hal keselarasan proyek strategis nasional, namun memiliki kelemahan yaitu ....",
+        options: [
+          "Kurang mengakomodasi kebutuhan spesifik dan kearifan lokal masyarakat setempat",
+          "Membutuhkan waktu musyawarah yang terlalu lama di tingkat rukun warga",
+          "Sulit menyelaraskan pembangunan infrastruktur lintas provinsi",
+          "Tidak memiliki dukungan anggaran dari Anggaran Pendapatan dan Belanja Negara",
+          "Terlalu bergantung pada usulan kelompok swadaya masyarakat desa"
+        ],
+        answerIndex: 0,
+        explanation: "Pendekatan Top-Down unggul dalam efisiensi dan keselarasan makro nasional, tetapi kelemahannya sering kali kurang peka terhadap aspirasi dan karakteristik unik masyarakat lokal di daerah."
+      },
+      {
+        id: "Q19",
+        bab: 3,
+        babName: "Bab 3: Perencanaan Wilayah",
+        question: "Penyelenggaraan Musyawarah Perencanaan Pembangunan (Musrenbang) mulai dari tingkat desa/kelurahan, kecamatan, kabupaten/kota, hingga nasional merupakan wujud nyata penerapan pendekatan perencanaan ....",
+        options: [
+          "Bottom-up approach (perencanaan dari bawah)",
+          "Top-down approach (perencanaan dari atas)",
+          "Sentralisasi otoritatif",
+          "Polarisasi industri berat",
+          "Eksklusi spasial"
+        ],
+        answerIndex: 0,
+        explanation: "Musrenbang adalah mekanisme perencanaan partisipatif yang menjaring aspirasi pembangunan dari tingkat paling bawah (desa/kelurahan) untuk diselaraskan dengan prioritas daerah dan nasional (Bottom-Up)."
+      },
+      {
+        id: "Q20",
+        bab: 3,
+        babName: "Bab 3: Perencanaan Wilayah",
+        question: "Salah satu tujuan utama kebijakan pengembangan Kawasan Ekonomi Khusus (KEK) dan pembangunan infrastruktur tol laut di luar Pulau Jawa adalah ....",
+        options: [
+          "Mengurangi ketimpangan pembangunan antarwilayah dan menciptakan pusat-pusat pertumbuhan baru",
+          "Memusatkan seluruh industri manufaktur nasional di pesisir utara Pulau Jawa",
+          "Mendorong perpindahan penduduk secara besar-besaran dari luar Jawa ke Jabodetabek",
+          "Menghentikan kegiatan ekspor komoditas unggulan daerah ke luar negeri",
+          "Menghapus kewenangan pemerintah daerah dalam mengelola tata ruang wilayahnya"
+        ],
+        answerIndex: 0,
+        explanation: "KEK luar Jawa dan tol laut dirancang untuk menekan biaya logistik, menarik investasi ke wilayah timur dan tengah Indonesia, serta memeratakan pusat pertumbuhan ekonomi."
+      },
+      {
+        id: "Q21",
+        bab: 3,
+        babName: "Bab 3: Perencanaan Wilayah",
+        question: "Faktor geografis utama yang menyebabkan terjadinya ketimpangan pembangunan antara wilayah Indonesia bagian barat dan wilayah Indonesia bagian timur secara historis adalah ....",
+        options: [
+          "Perbedaan aksesibilitas jaringan transportasi, konsentrasi infrastruktur, dan sebaran penduduk",
+          "Wilayah Indonesia bagian timur tidak memiliki sumber daya alam mineral maupun kelautan",
+          "Wilayah Indonesia bagian barat memiliki iklim subtropis yang lebih sejuk",
+          "Tidak adanya pelabuhan alami di seluruh kepulauan Maluku dan Papua",
+          "Wilayah Indonesia bagian timur bebas dari seluruh potensi bencana geologis"
+        ],
+        answerIndex: 0,
+        explanation: "Ketimpangan terjadi bukan karena ketiadaan SDA di timur, melainkan karena historis konsentrasi infrastruktur, konektivitas transportasi, dan aglomerasi penduduk serta investasi yang terpusat di wilayah barat (khususnya Jawa)."
+      },
+      {
+        id: "Q22",
+        bab: 3,
+        babName: "Bab 3: Perencanaan Wilayah",
+        question: "Dalam analisis potensi ekonomi wilayah untuk menentukan sektor unggulan daerah, metode kuantitatif yang membandingkan peranan suatu sektor ekonomi di tingkat daerah terhadap peranan sektor yang sama di tingkat nasional disebut ....",
+        options: [
+          "Location Quotient (LQ)",
+          "Indeks Konektivitas Kansky",
+          "Teori Titik Henti Reilly",
+          "Analisis Jejak Karbon",
+          "Indeks Pembangunan Manusia"
+        ],
+        answerIndex: 0,
+        explanation: "Location Quotient (LQ) digunakan dalam perencanaan wilayah untuk mengidentifikasi sektor basis (unggulan, nilai LQ > 1) dan sektor non-basis (LQ < 1) di suatu wilayah."
+      },
+      {
+        id: "Q23",
+        bab: 3,
+        babName: "Bab 3: Perencanaan Wilayah",
+        question: "Kebijakan pemindahan Ibu Kota Negara (IKN Nusantara) ke sebagian wilayah Kabupaten Penajam Paser Utara dan Kutai Kartanegara di Kalimantan Timur secara geografis didasarkan pada pertimbangan ....",
+        options: [
+          "Posisi strategis di tengah wilayah Indonesia dan upaya mendorong pemerataan pembangunan luar Jawa",
+          "Ketersediaan lahan gambut dalam yang luas untuk perluasan perkebunan sawit",
+          "Kedekatan langsung dengan jalur tumbukan lempeng megathrust samudra",
+          "Kepadatan penduduk Kalimantan Timur yang sudah melampaui Pulau Jawa",
+          "Menghilangkan fungsi Jakarta sebagai pusat perdagangan dan jasa keuangan"
+        ],
+        answerIndex: 0,
+        explanation: "Pemilihan lokasi di Kalimantan Timur didasarkan pada posisi geografis yang berada di tengah kepulauan Indonesia, risiko bencana geologis yang relatif rendah, serta sebagai katalis pemerataan pertumbuhan ekonomi di luar Jawa."
+      },
+      {
+        id: "Q24",
+        bab: 3,
+        babName: "Bab 3: Perencanaan Wilayah",
+        question: "Apabila suatu daerah tertinggal memiliki potensi besar di sektor perikanan tangkap dan pariwisata bahari, kebijakan pengembangan wilayah yang paling tepat dan berkelanjutan adalah ....",
+        options: [
+          "Membangun infrastruktur pelabuhan perikanan, industri pengolahan hasil laut (hilirisasi), dan pelatihan SDM lokal",
+          "Menjual seluruh hasil tangkapan ikan dalam bentuk mentah tanpa pengolahan ke luar negeri",
+          "Menutup akses transportasi laut agar ekosistem pesisir tidak tersentuh aktivitas ekonomi",
+          "Mengubah seluruh kawasan pesisir menjadi kawasan industri pertambangan batu bara",
+          "Memindahkan seluruh nelayan lokal untuk bekerja di sektor perkantoran kota besar"
+        ],
+        answerIndex: 0,
+        explanation: "Hilirisasi hasil perikanan yang didukung pelabuhan dingin (cold storage) dan peningkatan kapasitas SDM lokal akan memberikan nilai tambah ekonomi tinggi bagi daerah tersebut."
+      },
+
+      // ==================== BAB 4 (8 SOAL) ====================
+      {
+        id: "Q25",
+        bab: 4,
+        babName: "Bab 4: Pembangunan Berkelanjutan",
+        question: "Inti dari definisi pembangunan berkelanjutan (sustainable development) menurut Komisi Brundtland adalah ....",
+        options: [
+          "Memenuhi kebutuhan generasi sekarang tanpa mengorbankan kemampuan generasi mendatang untuk memenuhi kebutuhannya",
+          "Memaksimalkan eksploitasi sumber daya alam saat ini demi mengejar pertumbuhan ekonomi tertinggi",
+          "Menghentikan seluruh kegiatan pembangunan industri dan infrastruktur demi menjaga keutuhan alam",
+          "Mengutamakan pembangunan sektor ekonomi terlebih dahulu baru memperbaiki kerusakan lingkungan kemudian",
+          "Memusatkan seluruh penduduk perkotaan ke kawasan pedesaan agar polusi udara hilang"
+        ],
+        answerIndex: 0,
+        explanation: "Pembangunan berkelanjutan menekankan keadilan antargenerasi dengan menyeimbangkan pertumbuhan ekonomi, pemerataan sosial, dan pelestarian daya dukung lingkungan."
+      },
+      {
+        id: "Q26",
+        bab: 4,
+        babName: "Bab 4: Pembangunan Berkelanjutan",
+        question: "Sebuah perusahaan pertambangan melakukan reklamasi lahan bekas tambang menjadi kawasan ekowisata dan kebun buah yang dikelola bersama koperasi masyarakat sekitar sehingga warga memperoleh penghasilan baru sekaligus ekosistem pulih. Kegiatan ini mencerminkan sinergi tiga pilar pembangunan berkelanjutan yaitu ....",
+        options: [
+          "Lingkungan, sosial, dan ekonomi",
+          "Politik, pertahanan, dan keamanan",
+          "Urbanisasi, industrialisasi, dan aglomerasi",
+          "Sentralisasi, dekonsentrasi, dan tugas pembantuan",
+          "Homogenitas, polarisasi, dan segregasi"
+        ],
+        answerIndex: 0,
+        explanation: "Reklamasi memulihkan pilar lingkungan, pengelolaan bersama koperasi memperkuat pilar sosial, dan pendapatan baru dari ekowisata mendukung pilar ekonomi."
+      },
+      {
+        id: "Q27",
+        bab: 4,
+        babName: "Bab 4: Pembangunan Berkelanjutan",
+        question: "Kemampuan lingkungan hidup untuk menyerap zat, energi, dan/atau komponen lain (seperti limbah cair industri atau emisi gas) yang masuk ke dalamnya tanpa menimbulkan pencemaran yang merusak keseimbangan ekosistem disebut ....",
+        options: [
+          "Daya tampung lingkungan hidup",
+          "Daya dukung lahan pertanian",
+          "Kapasitas produksi industri",
+          "Indeks konektivitas ruang",
+          "Koefisien dasar bangunan"
+        ],
+        answerIndex: 0,
+        explanation: "Daya tampung lingkungan hidup (assimilative capacity) adalah kemampuan lingkungan menyerap limbah/zat yang masuk. Sedangkan daya dukung lingkungan adalah kemampuan mendukung perikehidupan manusia dan makhluk hidup."
+      },
+      {
+        id: "Q28",
+        bab: 4,
+        babName: "Bab 4: Pembangunan Berkelanjutan",
+        question: "Berdasarkan Undang-Undang Penataan Ruang di Indonesia, proporsi minimal Ruang Terbuka Hijau (RTH) pada wilayah perkotaan untuk menjamin keseimbangan ekologis dan mikroklimat kota adalah ....",
+        options: [
+          "30% dari luas wilayah kota (20% RTH publik dan 10% RTH privat)",
+          "10% dari luas wilayah kota (5% RTH publik dan 5% RTH privat)",
+          "50% dari luas wilayah kota (40% RTH publik dan 10% RTH privat)",
+          "15% dari luas wilayah kota khusus untuk kawasan taman bermain",
+          "5% dari luas wilayah kota yang terletak di pusat perdagangan"
+        ],
+        answerIndex: 0,
+        explanation: "UU No. 26 Tahun 2007 mewajibkan proporsi RTH wilayah kota paling sedikit 30% dari luas wilayah kota, yang terdiri atas minimal 20% RTH publik dan 10% RTH privat."
+      },
+      {
+        id: "Q29",
+        bab: 4,
+        babName: "Bab 4: Pembangunan Berkelanjutan",
+        question: "Wilayah pesisir selatan Pulau Jawa memiliki kerentanan tinggi terhadap ancaman tsunami akibat aktivitas subduksi lempeng. Penerapan prinsip mitigasi bencana dalam penataan ruang pesisir yang paling tepat adalah ....",
+        options: [
+          "Menetapkan sempadan pantai sebagai sabuk hijau (green belt) mangrove dan membangun jalur serta bukit evakuasi vertikal",
+          "Membangun hotel dan permukiman padat tepat di bibir pantai untuk memaksimalkan pendapatan wisata",
+          "Menebang hutan mangrove di muara sungai untuk memperluas area tambak intensif",
+          "Mengarahkan seluruh jalan utama sejajar garis pantai tanpa akses jalan tegak lurus menuju dataran tinggi",
+          "Menghapus zona rawan bencana dari dokumen RTRW kabupaten agar investor tertarik masuk"
+        ],
+        answerIndex: 0,
+        explanation: "Sabuk hijau pesisir (hutan mangrove/cemara laut) berfungsi meredam energi gelombang tsunami, sementara jalur evakuasi tegak lurus pantai menuju dataran tinggi/shelter vertikal menyelamatkan warga."
+      },
+      {
+        id: "Q30",
+        bab: 4,
+        babName: "Bab 4: Pembangunan Berkelanjutan",
+        question: "Penerapan sistem sensor pintar (Internet of Things) untuk memantau debit air sungai secara real-time, mengurai kemacetan melalui lampu lalu lintas adaptif, serta menyediakan layanan perizinan daring terpadu merupakan ciri utama pengembangan ....",
+        options: [
+          "Kota Cerdas (Smart City)",
+          "Kota Satelit Konsentris",
+          "Kawasan Berikat Industri",
+          "Wilayah Homogen Agraris",
+          "Zona Transisi Kumuh"
+        ],
+        answerIndex: 0,
+        explanation: "Smart City mengintegrasikan teknologi informasi dan komunikasi (TIK/IoT) ke dalam tata kelola kota untuk meningkatkan efisiensi pelayanan publik, transportasi, dan mitigasi risiko."
+      },
+      {
+        id: "Q31",
+        bab: 4,
+        babName: "Bab 4: Pembangunan Berkelanjutan",
+        question: "Dalam Tujuan Pembangunan Berkelanjutan (SDGs), tujuan ke-11 (Sustainable Cities and Communities) menargetkan terwujudnya kota dan permukiman yang inklusif, aman, tangguh, dan berkelanjutan. Langkah konkret pemerintah kota yang sejalan dengan SDGs 11 adalah ....",
+        options: [
+          "Mengembangkan transportasi umum massal terintegrasi rendah emisi dan menyediakan hunian layak terjangkau",
+          "Memprioritaskan pembangunan jalan layang khusus mobil pribadi di seluruh sudut kota",
+          "Menggusur seluruh ruang terbuka hijau untuk dijadikan pusat perbelanjaan modern",
+          "Membuang sampah perkotaan ke lahan terbuka tanpa pemilahan dan pengolahan",
+          "Membatasi akses transportasi publik hanya bagi warga berpendapatan tinggi"
+        ],
+        answerIndex: 0,
+        explanation: "SDGs 11 berfokus pada akses perumahan layak, sistem transportasi publik massal yang aman dan ramah lingkungan, perluasan RTH inklusif, serta pengurangan dampak lingkungan perkotaan."
+      },
+      {
+        id: "Q32",
+        bab: 4,
+        babName: "Bab 4: Pembangunan Berkelanjutan",
+        question: "Sebuah kota mengalami penurunan muka tanah (land subsidence) akibat pengambilan air tanah dalam secara berlebihan oleh gedung komersial dan industri. Kebijakan penataan ruang berkelanjutan yang paling efektif untuk mengatasi masalah ini adalah ....",
+        options: [
+          "Membatasi izin pengeboran air tanah dalam, membangun jaringan air bersih perpipaan, dan mewajibkan sumur resapan/biopori",
+          "Meninggikan tanggul laut setiap tahun tanpa mengendalikan pengambilan air tanah",
+          "Memperluas area perkerasan beton dan aspal di seluruh kawasan permukiman",
+          "Mewajibkan setiap gedung baru membuat sumur bor dalam mandiri",
+          "Memindahkan seluruh kawasan industri ke wilayah hulu daerah aliran sungai"
+        ],
+        answerIndex: 0,
+        explanation: "Pengendalian pengambilan air tanah dalam yang diimbangi penyediaan suplai air baku permukaan serta kewajiban sumur resapan/biopori (zero run-off) adalah solusi struktural untuk menghentikan penurunan muka tanah."
+      }
+    ];
+
+    /* ========================================================================
+       4. MANAJEMEN STATE & PENYIMPANAN LOKAL (LOCALSTORAGE)
+       ======================================================================== */
+    const STORAGE_KEY = "ruang_belajar_geografi_xi_v1";
+
+    let appState = {
+      completedBab: [],        // Array ID bab yang ditandai selesai [1, 2, ...]
+      wrongQuestionIds: [],    // Array ID soal yang terakhir dijawab salah ["Q02", ...]
+      quizHistory: []          // Array objek riwayat evaluasi
+    };
+
+    // State sesi CBT yang sedang berjalan
+    let currentExam = {
+      active: false,
+      mode: "normal",          // "normal" atau "retry"
+      questions: [],           // Soal yang sudah diacak beserta opsi yang sudah diacak
+      currentIndex: 0,
+      userAnswers: {},         // { indexSoal: indexOpsiTerpilih }
+      flagged: {},             // { indexSoal: true/false }
+      secondsElapsed: 0,
+      timerInterval: null
+    };
+
+    let lastExamResult = null;
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.completedBab = Array.isArray(parsed.completedBab) ? parsed.completedBab : [];
+          appState.wrongQuestionIds = Array.isArray(parsed.wrongQuestionIds) ? parsed.wrongQuestionIds : [];
+          appState.quizHistory = Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [];
+        }
+      } catch (err) {
+        console.warn("Gagal membaca localStorage:", err);
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn("Gagal menyimpan ke localStorage:", err);
+      }
+    }
+
+    /* ========================================================================
+       5. UTILITAS UI: NAVIGASI TAB, MODAL KONFIRMASI, TOAST, UNDUH HTML
+       ======================================================================== */
+    function switchTab(targetId) {
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const isTarget = btn.getAttribute("data-target") === targetId;
+        btn.classList.toggle("active", isTarget);
+        btn.setAttribute("aria-selected", isTarget ? "true" : "false");
+      });
+
+      document.querySelectorAll(".view-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === targetId);
+      });
+
+      if (targetId === "view-beranda") {
+        renderDashboard();
+      } else if (targetId === "view-cbt") {
+        updateCbtSetupUI();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        switchTab(tab.getAttribute("data-target"));
+      });
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById("toastBox");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    // Modal Konfirmasi Custom (Pengganti window.confirm / alert)
+    let modalConfirmCallback = null;
+    const modalEl = document.getElementById("customModal");
+
+    function openConfirmModal(title, message, onConfirm, confirmText = "Ya, Lanjutkan") {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+      confirmBtn.textContent = confirmText;
+      modalConfirmCallback = onConfirm;
+      modalEl.classList.add("open");
+    }
+
+    function closeConfirmModal() {
+      modalEl.classList.remove("open");
+      modalConfirmCallback = null;
+    }
+
+    document.getElementById("modalCancelBtn").addEventListener("click", closeConfirmModal);
+    document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+      if (typeof modalConfirmCallback === "function") {
+        modalConfirmCallback();
+      }
+      closeConfirmModal();
+    });
+
+    // Fitur Unduh File Tunggal index.html (Siap GitHub Pages)
+    function downloadSelfHtml() {
+      try {
+        const doctype = "<!DOCTYPE html>\n";
+        const htmlContent = doctype + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Berhasil mengunduh index.html siap upload ke GitHub Pages!");
+      } catch (e) {
+        showToast("Terjadi kendala saat mengunduh file.");
+      }
+    }
+
+    document.getElementById("btnDownloadHeader").addEventListener("click", downloadSelfHtml);
+    document.getElementById("btnDownloadFooter").addEventListener("click", downloadSelfHtml);
+
+    /* ========================================================================
+       6. RENDER HALAMAN BERANDA & PROGRES
+       ======================================================================== */
+    function renderDashboard() {
+      const totalBab = MATERI_DATA.length;
+      const doneBab = appState.completedBab.length;
+      const percent = Math.round((doneBab / totalBab) * 100);
+
+      document.getElementById("heroMateriCount").textContent = `${doneBab} / ${totalBab} Bab`;
+      document.getElementById("heroProgressBar").style.width = `${percent}%`;
+
+      document.getElementById("statMateriPercent").textContent = `${percent}%`;
+      document.getElementById("statMateriBar").style.width = `${percent}%`;
+      document.getElementById("statMateriDetail").textContent = `${doneBab} dari ${totalBab} bab ditandai selesai`;
+
+      // Statistik Nilai Evaluasi
+      if (appState.quizHistory.length > 0) {
+        const scores = appState.quizHistory.map(h => h.score);
+        const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+        const max = Math.max(...scores);
+        document.getElementById("statAvgScore").textContent = avg;
+        document.getElementById("statQuizCount").textContent = `Dari ${appState.quizHistory.length} sesi evaluasi selesai`;
+        document.getElementById("statHighScore").textContent = max;
+      } else {
+        document.getElementById("statAvgScore").textContent = "-";
+        document.getElementById("statQuizCount").textContent = "Belum ada riwayat evaluasi CBT";
+        document.getElementById("statHighScore").textContent = "-";
+      }
+
+      // Statistik Soal Salah untuk Diulang
+      const wrongCount = appState.wrongQuestionIds.length;
+      document.getElementById("statWrongCount").textContent = `${wrongCount} Soal`;
+      const btnRetryHome = document.getElementById("btnQuickRetryHome");
+      const lblNoWrong = document.getElementById("lblNoWrongHome");
+      if (wrongCount > 0) {
+        btnRetryHome.style.display = "inline-flex";
+        lblNoWrong.style.display = "none";
+      } else {
+        btnRetryHome.style.display = "none";
+        lblNoWrong.style.display = "inline";
+      }
+
+      // Render Kartu Peta 4 Bab
+      const babGrid = document.getElementById("homeBabGrid");
+      babGrid.innerHTML = MATERI_DATA.map(bab => {
+        const isDone = appState.completedBab.includes(bab.id);
+        return `
+          <div class="bab-mini-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                <span class="badge badge-blue">${bab.kode}</span>
+                ${isDone
+                  ? '<span class="badge badge-success">&#10004; Selesai</span>'
+                  : '<span class="badge badge-amber">Belum Selesai</span>'}
+              </div>
+              <h4 style="font-size:1rem; margin-bottom:0.35rem; color:var(--text-main);">${bab.judul}</h4>
+              <p style="font-size:0.84rem; color:var(--text-muted);">${bab.ringkasan}</p>
+            </div>
+            <button type="button" class="btn btn-outline" style="width:100%; font-size:0.84rem;" onclick="openMateriBab(${bab.id})">
+              Buka Materi ${bab.kode} &#8594;
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      // Render Riwayat Evaluasi
+      const historyBadge = document.getElementById("historyCountBadge");
+      const historyContainer = document.getElementById("historyContainer");
+      historyBadge.textContent = `${appState.quizHistory.length} Sesi`;
+
+      if (appState.quizHistory.length === 0) {
+        historyContainer.innerHTML = `<p style="color: var(--text-muted); font-size: 0.92rem;">Belum ada riwayat pengerjaan evaluasi. Silakan buka tab <strong>Latihan &amp; Evaluasi (CBT)</strong> untuk memulai.</p>`;
+      } else {
+        const recent = [...appState.quizHistory].reverse().slice(0, 6);
+        historyContainer.innerHTML = `
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:0.75rem;">
+            ${recent.map(item => `
+              <div style="border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:0.85rem; background:var(--bg-subtle);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+                  <strong style="font-size:0.9rem;">${item.topicLabel}</strong>
+                  <span class="badge ${item.score >= 75 ? 'badge-success' : 'badge-amber'}">Nilai: ${item.score}</span>
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">
+                  Benar ${item.correct} dari ${item.total} soal &bull; ${item.date}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function openMateriBab(babId) {
+      activeMateriBabId = babId;
+      renderMateriView();
+      switchTab("view-materi");
+    }
+
+    function confirmResetProgress() {
+      openConfirmModal(
+        "Reset Semua Progres Belajar?",
+        "Tindakan ini akan menghapus status bab yang selesai dibaca, riwayat nilai evaluasi, dan daftar soal salah di perangkat ini.",
+        () => {
+          appState = { completedBab: [], wrongQuestionIds: [], quizHistory: [] };
+          saveAppState();
+          renderDashboard();
+          renderMateriView();
+          updateCbtSetupUI();
+          showToast("Seluruh progres belajar berhasil direset.");
+        },
+        "Ya, Reset Progres"
+      );
+    }
+
+    /* ========================================================================
+       7. RENDER HALAMAN MATERI BELAJAR
+       ======================================================================== */
+    let activeMateriBabId = 1;
+
+    function renderMateriView() {
+      const sidebar = document.getElementById("materiSidebarList");
+      sidebar.innerHTML = MATERI_DATA.map(bab => {
+        const isActive = bab.id === activeMateriBabId;
+        const isDone = appState.completedBab.includes(bab.id);
+        return `
+          <button type="button" class="bab-nav-btn ${isActive ? 'active' : ''}" onclick="selectMateriBab(${bab.id})">
+            <div>
+              <div style="font-size:0.78rem; opacity:0.8;">${bab.kode}</div>
+              <div style="font-size:0.88rem; line-height:1.3;">${bab.judul}</div>
+            </div>
+            <span title="${isDone ? 'Selesai dipelajari' : 'Belum selesai'}" style="font-size:0.95rem;">
+              ${isDone ? '&#9989;' : '&#9711;'}
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      const bab = MATERI_DATA.find(b => b.id === activeMateriBabId) || MATERI_DATA[0];
+      const isDone = appState.completedBab.includes(bab.id);
+      const prevBab = MATERI_DATA.find(b => b.id === bab.id - 1);
+      const nextBab = MATERI_DATA.find(b => b.id === bab.id + 1);
+
+      const article = document.getElementById("materiArticleContainer");
+      article.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+          <span class="badge badge-emerald">${bab.kode} &bull; Kurikulum Merdeka Fase F</span>
+          ${isDone
+            ? '<span class="badge badge-success">&#10004; Telah Selesai Dipelajari</span>'
+            : '<span class="badge badge-amber">Sedang Dipelajari</span>'}
+        </div>
+        <h2>${bab.judul}</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1.15rem;">${bab.subjudul}</p>
+
+        ${bab.kontenHTML}
+
+        <div style="margin-top:1.75rem; padding-top:1.15rem; border-top:1px solid var(--border-color); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+          <button type="button" class="btn ${isDone ? 'btn-outline' : 'btn-primary'}" onclick="toggleBabComplete(${bab.id})">
+            ${isDone ? '&#10004; Tandai Belum Selesai' : '&#9989; Tandai Selesai Dipelajari'}
+          </button>
+
+          <div style="display:flex; gap:0.5rem;">
+            ${prevBab ? `<button type="button" class="btn btn-outline" onclick="selectMateriBab(${prevBab.id})">&#8592; ${prevBab.kode}</button>` : ''}
+            ${nextBab ? `<button type="button" class="btn btn-secondary" onclick="selectMateriBab(${nextBab.id})">${nextBab.kode} &#8594;</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMateriBab(babId) {
+      activeMateriBabId = babId;
+      renderMateriView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleBabComplete(babId) {
+      const idx = appState.completedBab.indexOf(babId);
+      if (idx === -1) {
+        appState.completedBab.push(babId);
+        showToast(`Bab ${babId} ditandai selesai dipelajari!`);
+      } else {
+        appState.completedBab.splice(idx, 1);
+        showToast(`Status selesai Bab ${babId} dibatalkan.`);
+      }
+      saveAppState();
+      renderMateriView();
+    }
+
+    /* ========================================================================
+       8. RENDER HALAMAN CONTOH SOAL & PEMBAHASAN BERTAHAP
+       ======================================================================== */
+    let activeExampleFilter = "all";
+
+    function renderExamples() {
+      const container = document.getElementById("examplesContainer");
+      const filtered = activeExampleFilter === "all"
+        ? CONTOH_SOAL_DATA
+        : CONTOH_SOAL_DATA.filter(item => String(item.bab) === String(activeExampleFilter));
+
+      container.innerHTML = filtered.map((item, idx) => `
+        <div class="example-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge badge-blue">${item.babLabel}</span>
+            <span class="badge badge-amber">${item.tipe}</span>
+          </div>
+          <div class="example-question">Contoh ${idx + 1}. ${item.soal}</div>
+
+          <div class="steps-container">
+            ${item.langkah.map((st, sIdx) => `
+              <div class="step-item">
+                <button type="button" class="step-header" onclick="toggleSingleStep(this)">
+                  <span>${st.judul}</span>
+                  <span>&#9662;</span>
+                </button>
+                <div class="step-body ${sIdx === 0 ? 'open' : ''}">
+                  ${st.isi}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleSingleStep(btn) {
+      const body = btn.nextElementSibling;
+      body.classList.toggle("open");
+    }
+
+    function toggleAllExampleSteps(openAll) {
+      document.querySelectorAll("#examplesContainer .step-body").forEach(el => {
+        if (openAll) el.classList.add("open");
+        else el.classList.remove("open");
+      });
+    }
+
+    document.querySelectorAll("#exampleFilterPills .pill-btn").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#exampleFilterPills .pill-btn").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeExampleFilter = pill.getAttribute("data-bab");
+        renderExamples();
+      });
+    });
+
+    /* ========================================================================
+       9. SISTEM EVALUASI (CBT): PENGACAKAN FISHER-YATES, TIMER, KOREKSI & RETRY
+       ======================================================================== */
+    // Algoritma Pengacakan Fisher-Yates
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Mengacak urutan soal DAN urutan pilihan jawaban (A-E) pada setiap soal
+    function prepareShuffledQuestions(rawQuestions) {
+      const shuffledQs = shuffleArray(rawQuestions);
+      return shuffledQs.map(q => {
+        const indexedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answerIndex
+        }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        const newCorrectIndex = shuffledOptions.findIndex(opt => opt.isCorrect);
+        return {
+          ...q,
+          shuffledOptions: shuffledOptions.map(o => o.text),
+          shuffledCorrectIndex: newCorrectIndex
+        };
+      });
+    }
+
+    function updateCbtSetupUI() {
+      const wrongCount = appState.wrongQuestionIds.length;
+      const btnRetry = document.getElementById("btnRetryWrongSetup");
+      if (wrongCount > 0) {
+        btnRetry.style.display = "inline-flex";
+        document.getElementById("retrySetupCount").textContent = wrongCount;
+      } else {
+        btnRetry.style.display = "none";
+      }
+    }
+
+    function startRetryWrongFromHome() {
+      switchTab("view-cbt");
+      startQuizSession("retry");
+    }
+
+    function startQuizSession(mode) {
+      let pool = [];
+      let topicLabel = "";
+
+      if (mode === "retry") {
+        pool = BANK_SOAL.filter(q => appState.wrongQuestionIds.includes(q.id));
+        if (pool.length === 0) {
+          showToast("Tidak ada soal salah yang tersimpan untuk diulang.");
+          return;
+        }
+        topicLabel = "Ulangi Soal yang Salah";
+      } else {
+        const topic = document.getElementById("selectTopic").value;
+        const count = parseInt(document.getElementById("selectCount").value, 10);
+
+        if (topic === "all") {
+          pool = [...BANK_SOAL];
+          topicLabel = "Semua Bab (Bab 1–4)";
+        } else {
+          pool = BANK_SOAL.filter(q => String(q.bab) === String(topic));
+          topicLabel = `Bab ${topic}`;
+        }
+
+        pool = shuffleArray(pool).slice(0, count);
+      }
+
+      const prepared = prepareShuffledQuestions(pool);
+
+      currentExam = {
+        active: true,
+        mode: mode,
+        topicLabel: topicLabel,
+        questions: prepared,
+        currentIndex: 0,
+        userAnswers: {},
+        flagged: {},
+        secondsElapsed: 0,
+        timerInterval: null
+      };
+
+      // Ganti tampilan CBT ke layar pengerjaan
+      document.getElementById("cbt-setup-view").style.display = "none";
+      document.getElementById("cbt-result-view").style.display = "none";
+      document.getElementById("cbt-exam-view").style.display = "block";
+
+      startExamTimer();
+      renderCurrentQuestion();
+    }
+
+    function startExamTimer() {
+      if (currentExam.timerInterval) clearInterval(currentExam.timerInterval);
+      updateTimerDisplay();
+      currentExam.timerInterval = setInterval(() => {
+        currentExam.secondsElapsed++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(currentExam.secondsElapsed / 60)).padStart(2, "0");
+      const secs = String(currentExam.secondsElapsed % 60).padStart(2, "0");
+      document.getElementById("examTimer").textContent = `\u23F1 ${mins}:${secs}`;
+    }
+
+    function renderCurrentQuestion() {
+      const idx = currentExam.currentIndex;
+      const total = currentExam.questions.length;
+      const q = currentExam.questions[idx];
+
+      document.getElementById("examQuestionBadge").textContent = `Soal ${idx + 1} dari ${total}`;
+      document.getElementById("examBabBadge").textContent = q.babName;
+      document.getElementById("examQuestionText").innerHTML = q.question.replace(/\n/g, "<br/>");
+
+      const letters = ["A", "B", "C", "D", "E"];
+      const selectedOpt = currentExam.userAnswers[idx];
+
+      const optionsContainer = document.getElementById("examOptionsList");
+      optionsContainer.innerHTML = q.shuffledOptions.map((optText, optIdx) => {
+        const isSelected = selectedOpt === optIdx;
+        return `
+          <button type="button" class="option-btn ${isSelected ? 'selected' : ''}" onclick="selectOption(${optIdx})">
+            <span class="option-letter">${letters[optIdx]}</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Update tombol navigasi
+      document.getElementById("btnPrevQ").disabled = idx === 0;
+      document.getElementById("btnNextQ").disabled = idx === total - 1;
+
+      const flagBtn = document.getElementById("btnFlagQ");
+      if (currentExam.flagged[idx]) {
+        flagBtn.style.background = "var(--warning-bg)";
+        flagBtn.style.borderColor = "#f59e0b";
+      } else {
+        flagBtn.style.background = "#ffffff";
+        flagBtn.style.borderColor = "var(--border-color)";
+      }
+
+      renderQuestionNumberGrid();
+    }
+
+    function selectOption(optIdx) {
+      currentExam.userAnswers[currentExam.currentIndex] = optIdx;
+      renderCurrentQuestion();
+    }
+
+    function navigateQuestion(step) {
+      const nextIdx = currentExam.currentIndex + step;
+      if (nextIdx >= 0 && nextIdx < currentExam.questions.length) {
+        currentExam.currentIndex = nextIdx;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentExam.currentIndex = idx;
+      renderCurrentQuestion();
+    }
+
+    function toggleFlagQuestion() {
+      const idx = currentExam.currentIndex;
+      currentExam.flagged[idx] = !currentExam.flagged[idx];
+      renderCurrentQuestion();
+    }
+
+    function renderQuestionNumberGrid() {
+      const total = currentExam.questions.length;
+      const answeredCount = Object.keys(currentExam.userAnswers).length;
+      document.getElementById("examAnsweredCounter").textContent = `Terjawab: ${answeredCount} / ${total}`;
+
+      const grid = document.getElementById("examNumberGrid");
+      grid.innerHTML = currentExam.questions.map((_, idx) => {
+        const isCurrent = idx === currentExam.currentIndex;
+        const isAnswered = currentExam.userAnswers[idx] !== undefined;
+        const isFlagged = Boolean(currentExam.flagged[idx]);
+
+        let classes = "num-btn";
+        if (isCurrent) classes += " current";
+        if (isFlagged) classes += " flagged";
+        else if (isAnswered) classes += " answered";
+
+        return `<button type="button" class="${classes}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+      }).join("");
+    }
+
+    function confirmFinishExam() {
+      const total = currentExam.questions.length;
+      const answered = Object.keys(currentExam.userAnswers).length;
+      const unanswered = total - answered;
+
+      const msg = unanswered > 0
+        ? `Masih ada ${unanswered} soal yang belum dijawab. Apakah Anda yakin ingin mengakhiri evaluasi dan melihat nilai sekarang?`
+        : "Seluruh soal telah terjawab. Akhiri sesi evaluasi dan tampilkan hasil koreksi sekarang?";
+
+      openConfirmModal("Selesaikan Evaluasi?", msg, finishAndGradeExam, "Ya, Koreksi Sekarang");
+    }
+
+    function finishAndGradeExam() {
+      if (currentExam.timerInterval) {
+        clearInterval(currentExam.timerInterval);
+        currentExam.timerInterval = null;
+      }
+      currentExam.active = false;
+
+      let correctCount = 0;
+      const wrongIdsThisSession = [];
+      const correctIdsThisSession = [];
+      const babStats = {
+        1: { name: "Bab 1: Wilayah & Tata Ruang", total: 0, correct: 0 },
+        2: { name: "Bab 2: Desa & Kota", total: 0, correct: 0 },
+        3: { name: "Bab 3: Perencanaan Wilayah", total: 0, correct: 0 },
+        4: { name: "Bab 4: Pembangunan Berkelanjutan", total: 0, correct: 0 }
+      };
+
+      const detailedReviews = currentExam.questions.map((q, idx) => {
+        const userAnsIdx = currentExam.userAnswers[idx];
+        const isCorrect = userAnsIdx === q.shuffledCorrectIndex;
+
+        babStats[q.bab].total++;
+        if (isCorrect) {
+          correctCount++;
+          babStats[q.bab].correct++;
+          correctIdsThisSession.push(q.id);
+        } else {
+          wrongIdsThisSession.push(q.id);
+        }
+
+        return {
+          number: idx + 1,
+          questionObj: q,
+          userAnsIdx,
+          isCorrect
+        };
+      });
+
+      const total = currentExam.questions.length;
+      const score = Math.round((correctCount / total) * 100);
+
+      // Perbarui daftar soal salah di localStorage:
+      // Hapus soal yang kini berhasil dijawab benar, tambahkan soal yang dijawab salah
+      const updatedWrongSet = new Set(appState.wrongQuestionIds);
+      correctIdsThisSession.forEach(id => updatedWrongSet.delete(id));
+      wrongIdsThisSession.forEach(id => updatedWrongSet.add(id));
+      appState.wrongQuestionIds = Array.from(updatedWrongSet);
+
+      // Simpan riwayat sesi ke localStorage
+      const nowStr = new Date().toLocaleDateString("id-ID", {
+        day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+      appState.quizHistory.push({
+        date: nowStr,
+        topicLabel: currentExam.topicLabel,
+        score: score,
+        correct: correctCount,
+        total: total
+      });
+      saveAppState();
+
+      lastExamResult = {
+        score,
+        correctCount,
+        total,
+        wrongIdsThisSession,
+        babStats,
+        detailedReviews
+      };
+
+      renderResultView();
+    }
+
+    function renderResultView() {
+      document.getElementById("cbt-exam-view").style.display = "none";
+      document.getElementById("cbt-setup-view").style.display = "none";
+      document.getElementById("cbt-result-view").style.display = "block";
+
+      const { score, correctCount, total, wrongIdsThisSession, babStats } = lastExamResult;
+      document.getElementById("resScoreNum").textContent = score;
+
+      let predicate = "";
+      if (score >= 90) predicate = "Sangat Memuaskan (Penguasaan Komprehensif)";
+      else if (score >= 75) predicate = "Tuntas / Baik (Melampaui Kriteria Ketercapaian)";
+      else if (score >= 60) predicate = "Cukup (Perlu Pendalaman Beberapa Konsep)";
+      else predicate = "Perlu Belajar Ulang (Manfaatkan Fitur Ulangi Soal Salah)";
+
+      document.getElementById("resPredicate").textContent = predicate;
+      document.getElementById("resSummaryText").textContent =
+        `Kamu menjawab benar ${correctCount} dari ${total} soal (${wrongIdsThisSession.length} soal salah) dalam waktu ${Math.floor(currentExam.secondsElapsed / 60)} menit ${currentExam.secondsElapsed % 60} detik.`;
+
+      const btnRetryRes = document.getElementById("btnRetryWrongResult");
+      if (wrongIdsThisSession.length > 0) {
+        btnRetryRes.style.display = "inline-flex";
+        document.getElementById("resWrongCount").textContent = wrongIdsThisSession.length;
+      } else {
+        btnRetryRes.style.display = "none";
+      }
+
+      // Render Breakdown Per Bab
+      const breakdownEl = document.getElementById("resBabBreakdown");
+      breakdownEl.innerHTML = Object.values(babStats)
+        .filter(b => b.total > 0)
+        .map(b => {
+          const pct = Math.round((b.correct / b.total) * 100);
+          return `
+            <div class="stat-card">
+              <div class="stat-label">${b.name}</div>
+              <div class="stat-value" style="font-size:1.3rem;">${b.correct} / ${b.total} Benar (${pct}%)</div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      renderReviewList("all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList(filterMode) {
+      const letters = ["A", "B", "C", "D", "E"];
+      const container = document.getElementById("resReviewList");
+      const items = lastExamResult.detailedReviews.filter(item => {
+        if (filterMode === "wrong") return !item.isCorrect;
+        if (filterMode === "correct") return item.isCorrect;
+        return true;
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); padding:1rem 0;">Tidak ada soal pada kategori filter ini.</p>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const q = item.questionObj;
+        const userText = item.userAnsIdx !== undefined
+          ? `${letters[item.userAnsIdx]}. ${q.shuffledOptions[item.userAnsIdx]}`
+          : "<em>Tidak dijawab</em>";
+        const correctText = `${letters[q.shuffledCorrectIndex]}. ${q.shuffledOptions[q.shuffledCorrectIndex]}`;
+
+        return `
+          <div class="review-item ${item.isCorrect ? 'correct' : 'wrong'}">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <div>
+                <strong>Soal #${item.number}</strong> &bull;
+                <span class="badge badge-blue">${q.babName}</span>
+              </div>
+              ${item.isCorrect
+                ? '<span class="badge badge-success">&#10004; Jawaban Benar</span>'
+                : '<span class="badge badge-danger">&#10008; Jawaban Salah</span>'}
+            </div>
+
+            <div style="font-weight:600; margin-bottom:0.75rem;">${q.question.replace(/\n/g, "<br/>")}</div>
+
+            <div style="font-size:0.9rem; margin-bottom:0.35rem;">
+              <strong>Jawaban Kamu:</strong>
+              <span style="color:${item.isCorrect ? 'var(--success)' : 'var(--danger)'}; font-weight:600;">${userText}</span>
+            </div>
+            ${!item.isCorrect ? `
+              <div style="font-size:0.9rem; margin-bottom:0.35rem;">
+                <strong>Kunci Jawaban Benar:</strong>
+                <span style="color:var(--success); font-weight:700;">${correctText}</span>
+              </div>
+            ` : ''}
+
+            <div class="explanation-box">
+              <strong>&#128161; Pembahasan Geografis:</strong><br/>
+              ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll("#resultFilterPills .pill-btn").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#resultFilterPills .pill-btn").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderReviewList(pill.getAttribute("data-filter"));
+      });
+    });
+
+    function retryWrongFromCurrentResult() {
+      if (!lastExamResult || lastExamResult.wrongIdsThisSession.length === 0) return;
+      const pool = BANK_SOAL.filter(q => lastExamResult.wrongIdsThisSession.includes(q.id));
+      const prepared = prepareShuffledQuestions(pool);
+
+      currentExam = {
+        active: true,
+        mode: "retry",
+        topicLabel: "Ulangi Soal Salah Sesi Sebelumnya",
+        questions: prepared,
+        currentIndex: 0,
+        userAnswers: {},
+        flagged: {},
+        secondsElapsed: 0,
+        timerInterval: null
+      };
+
+      document.getElementById("cbt-result-view").style.display = "none";
+      document.getElementById("cbt-exam-view").style.display = "block";
+      startExamTimer();
+      renderCurrentQuestion();
+      showToast(`Memulai sesi ulangan untuk ${prepared.length} soal yang salah.`);
+    }
+
+    function resetCbtToSetup() {
+      document.getElementById("cbt-result-view").style.display = "none";
+      document.getElementById("cbt-exam-view").style.display = "none";
+      document.getElementById("cbt-setup-view").style.display = "block";
+      updateCbtSetupUI();
+    }
+
+    /* ========================================================================
+       10. INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+       ======================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAppState();
+      renderDashboard();
+      renderMateriView();
+      renderExamples();
+      updateCbtSetupUI();
+    });
+  </script>
+
+</body></html>
