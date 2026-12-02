@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Belajar Bahasa Indonesia — Kelas 10 (Fase E)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            lilac: {
+              50: '#faf7ff',
+              100: '#f3edff',
+              200: '#e8dcff',
+              300: '#d5c0ff',
+              400: '#bc96ff',
+              500: '#9e66ff',
+              600: '#8540f5',
+              700: '#722ce0',
+              800: '#5e24b8',
+              900: '#4e2096',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar & Smooth Transitions */
+    body {
+      background-color: #faf7ff;
+      color: #1e1b2e;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(213, 192, 255, 0.55);
+    }
+    .reading-prose p {
+      margin-bottom: 0.9rem;
+      line-height: 1.8;
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-lilac-200 selection:text-lilac-900">
+
+  <!-- Toast / Custom Notification Box (Pengganti alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Custom Confirmation Modal (Pengganti confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-lilac-200 fade-in">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <h3 id="confirm-title" class="font-display font-bold text-lg text-slate-800">Konfirmasi Tindakan</h3>
+      </div>
+      <p id="confirm-message" class="text-slate-600 text-sm leading-relaxed mb-6">Apakah Anda yakin?</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-lilac-600 hover:bg-lilac-700 transition shadow-sm">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-lilac-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand -->
+        <button onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 md:w-11 md:h-11 rounded-2xl bg-gradient-to-br from-lilac-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-lilac-500/20 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-display font-extrabold text-base md:text-lg text-slate-900 leading-tight">Ruang Belajar</span>
+            <span class="block text-xs font-semibold text-lilac-700">Bahasa Indonesia • Kelas 10</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1.5 bg-lilac-100/70 p-1.5 rounded-2xl border border-lilac-200/70">
+          <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition">Beranda</button>
+          <button data-nav="materi" onclick="navigateTo('materi')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition">Modul Materi</button>
+          <button data-nav="contoh" onclick="navigateTo('contoh')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition">Contoh & Langkah</button>
+          <button data-nav="kuis" onclick="navigateTo('kuis')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+            <span>Evaluasi Mandiri</span>
+            <span id="nav-wrong-badge" class="hidden px-1.5 py-0.5 text-[11px] font-bold bg-rose-500 text-white rounded-full">0</span>
+          </button>
+        </nav>
+
+        <!-- Action Button: Download HTML for GitHub Pages -->
+        <div class="hidden lg:flex items-center gap-2">
+          <button onclick="downloadStandaloneHTML()" title="Unduh file index.html siap unggah ke GitHub Pages" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-lilac-800 bg-lilac-100 hover:bg-lilac-200 border border-lilac-300/70 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Unduh index.html</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-toggle" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-lilac-100 text-lilac-800 hover:bg-lilac-200 transition" aria-label="Menu Navigasi">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-lilac-100 px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
+      <button data-nav="beranda" onclick="navigateTo('beranda'); toggleMobileMenu(false)" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold">Beranda & Progres</button>
+      <button data-nav="materi" onclick="navigateTo('materi'); toggleMobileMenu(false)" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold">Modul Materi (4 Bab)</button>
+      <button data-nav="contoh" onclick="navigateTo('contoh'); toggleMobileMenu(false)" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold">Contoh Soal & Pembahasan Bertahap</button>
+      <button data-nav="kuis" onclick="navigateTo('kuis'); toggleMobileMenu(false)" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-between">
+        <span>Bank Soal & Evaluasi Mandiri</span>
+        <span id="mobile-wrong-badge" class="hidden px-2 py-0.5 text-xs font-bold bg-rose-500 text-white rounded-full">0</span>
+      </button>
+      <div class="pt-2 border-t border-lilac-100">
+        <button onclick="downloadStandaloneHTML(); toggleMobileMenu(false)" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-lilac-800 bg-lilac-100 hover:bg-lilac-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Unduh index.html (GitHub Pages)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+
+    <!-- ==================== VIEW 1: BERANDA / DASHBOARD ==================== -->
+    <section id="view-beranda" class="view-section space-y-8 fade-in">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-lilac-800 via-lilac-700 to-indigo-800 text-white p-6 sm:p-10 shadow-xl shadow-lilac-900/15">
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-semibold tracking-wide uppercase mb-4">
+            Kurikulum Merdeka • Fase E (Kelas X SMA/SMK)
+          </span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight mb-3">
+            Belajar Bahasa Indonesia Lebih Terarah, Mandiri, dan Interaktif
+          </h1>
+          <p class="text-lilac-100 text-sm sm:text-base leading-relaxed mb-6">
+            Kuasai empat teks utama kelas 10—<strong>Laporan Hasil Observasi, Anekdot, Hikayat, dan Eksposisi</strong>—lengkap dengan bedah struktur, kaidah kebahasaan, contoh soal bertahap, serta bank soal acak otomatis.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="navigateTo('materi')" class="px-5 py-3 rounded-2xl bg-white text-lilac-900 font-bold text-sm hover:bg-lilac-50 transition shadow-md">
+              Mulai Belajar Materi
+            </button>
+            <button onclick="navigateTo('kuis')" class="px-5 py-3 rounded-2xl bg-lilac-600/70 hover:bg-lilac-600 text-white border border-white/25 font-bold text-sm transition">
+              Uji Kemampuan (Bank Soal)
+            </button>
+          </div>
+        </div>
+        <!-- Decorative SVG Circles -->
+        <div class="hidden md:block absolute -right-12 -bottom-12 w-72 h-72 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+        <div class="hidden md:block absolute right-24 -top-16 w-48 h-48 rounded-full bg-indigo-400/20 blur-lg pointer-events-none"></div>
+      </div>
+
+      <!-- Statistik Progres Belajar (LocalStorage) -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-display font-bold text-xl text-slate-900">Ringkasan Progres Belajar Anda</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Data tersimpan otomatis di peramban perangkat ini.</p>
+          </div>
+          <button onclick="confirmResetProgress()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            <span>Reset Progres Belajar</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Card 1: Materi Selesai -->
+          <div class="glass-card rounded-2xl p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-lilac-700">Materi Dipelajari</span>
+              <span class="w-9 h-9 rounded-xl bg-lilac-100 text-lilac-700 flex items-center justify-center font-bold">📚</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="stat-materi-count" class="font-display font-extrabold text-3xl text-slate-900">0</span>
+              <span class="text-sm font-semibold text-slate-500">/ 4 Bab</span>
+            </div>
+            <div class="w-full bg-lilac-100 h-2 rounded-full mt-3 overflow-hidden">
+              <div id="stat-materi-bar" class="bg-lilac-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Card 2: Rata-rata Nilai -->
+          <div class="glass-card rounded-2xl p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Rata-Rata Nilai</span>
+              <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">🏆</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="stat-avg-score" class="font-display font-extrabold text-3xl text-slate-900">-</span>
+              <span class="text-sm font-semibold text-slate-500">poin</span>
+            </div>
+            <p id="stat-quiz-attempts" class="text-xs text-slate-500 mt-3">Belum ada riwayat evaluasi</p>
+          </div>
+
+          <!-- Card 3: Total Bank Soal -->
+          <div class="glass-card rounded-2xl p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Bank Soal Tersedia</span>
+              <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">📝</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="stat-total-bank" class="font-display font-extrabold text-3xl text-slate-900">32</span>
+              <span class="text-sm font-semibold text-slate-500">butir HOTS</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">8 soal per materi (acak tiap sesi)</p>
+          </div>
+
+          <!-- Card 4: Soal Salah Tersimpan -->
+          <div class="glass-card rounded-2xl p-5 shadow-xs border-rose-200/80">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Perlu Diulang</span>
+              <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold">🎯</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="stat-wrong-count" class="font-display font-extrabold text-3xl text-rose-600">0</span>
+              <span class="text-sm font-semibold text-slate-500">soal salah</span>
+            </div>
+            <button id="btn-dashboard-retry-wrong" onclick="startWrongQuestionsQuiz()" class="mt-2.5 w-full py-1.5 px-3 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+              Latih Ulang Soal Salah
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Kartu Akses Cepat Bab Materi -->
+      <div>
+        <h2 class="font-display font-bold text-xl text-slate-900 mb-4">Peta Materi Kelas 10 (Fase E)</h2>
+        <div id="dashboard-materi-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Riwayat Evaluasi Terakhir -->
+      <div class="glass-card rounded-3xl p-6">
+        <h3 class="font-display font-bold text-lg text-slate-900 mb-4">Riwayat Evaluasi Terakhir</h3>
+        <div id="quiz-history-container" class="overflow-x-auto">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MODUL MATERI LENGKAP ==================== -->
+    <section id="view-materi" class="view-section hidden space-y-6 fade-in">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-lilac-700">Modul Pembelajaran Mandiri</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Materi Bahasa Indonesia Kelas 10</h2>
+        </div>
+        <!-- Tab Selector 4 Materi -->
+        <div id="materi-tabs" class="flex flex-wrap gap-2">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Konten Materi Aktif -->
+      <div id="materi-content-area" class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sm">
+        <!-- Diisi via JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: CONTOH SOAL & PEMBAHASAN BERTAHAP ==================== -->
+    <section id="view-contoh" class="view-section hidden space-y-6 fade-in">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-lilac-700">Bedah Soal Langkah demi Langkah</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Contoh Soal & Pembahasan Bertahap</h2>
+          <p class="text-sm text-slate-600 mt-1">Pelajari cara menganalisis teks sebelum menjawab soal evaluasi.</p>
+        </div>
+        <!-- Filter Topik Contoh Soal -->
+        <div class="flex flex-wrap gap-2" id="contoh-filter-tabs">
+          <button onclick="renderContohSoal('all')" data-contoh-filter="all" class="contoh-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-lilac-600 text-white">Semua (8)</button>
+          <button onclick="renderContohSoal('lho')" data-contoh-filter="lho" class="contoh-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-lilac-200">Teks LHO</button>
+          <button onclick="renderContohSoal('anekdot')" data-contoh-filter="anekdot" class="contoh-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-lilac-200">Teks Anekdot</button>
+          <button onclick="renderContohSoal('hikayat')" data-contoh-filter="hikayat" class="contoh-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-lilac-200">Teks Hikayat</button>
+          <button onclick="renderContohSoal('eksposisi')" data-contoh-filter="eksposisi" class="contoh-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-lilac-200">Teks Eksposisi</button>
+        </div>
+      </div>
+
+      <div id="contoh-soal-list" class="space-y-6">
+        <!-- Diisi via JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: BANK SOAL & EVALUASI MANDIRI ==================== -->
+    <section id="view-kuis" class="view-section hidden space-y-6 fade-in">
+      <!-- SUB-VIEW 4A: PENGATURAN KUIS -->
+      <div id="quiz-setup-panel" class="max-w-3xl mx-auto glass-card rounded-3xl p-6 sm:p-10 shadow-md">
+        <div class="text-center mb-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-lilac-100 text-lilac-800 text-xs font-bold uppercase tracking-wider mb-2">Evaluasi Mandiri Otomatis</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Pengaturan Sesi Latihan Soal</h2>
+          <p class="text-sm text-slate-600 mt-2">Urutan soal dan posisi pilihan jawaban (A–E) akan diacak secara otomatis di setiap sesi.</p>
+        </div>
+
+        <!-- Banner Mengulang Soal Salah jika ada -->
+        <div id="setup-wrong-banner" class="hidden mb-6 p-4 sm:p-5 rounded-2xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-rose-900 text-sm sm:text-base flex items-center gap-2">
+              <span>🎯</span>
+              <span>Anda memiliki <span id="setup-wrong-count" class="underline">0</span> soal yang perlu diperbaiki!</span>
+            </h3>
+            <p class="text-xs text-rose-700 mt-1">Kerjakan ulang soal-soal yang pernah salah untuk menuntaskan pemahaman Anda.</p>
+          </div>
+          <button onclick="startWrongQuestionsQuiz()" class="shrink-0 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition">
+            Mulai Ulang Soal Salah
+          </button>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Pilih Materi -->
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-2.5">1. Pilih Fokus Materi</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quiz-topic-options">
+              <label class="cursor-pointer">
+                <input type="radio" name="quizTopic" value="all" class="peer sr-only" checked onchange="updateAvailableCountInfo()" />
+                <div class="p-4 rounded-2xl border-2 border-lilac-200 peer-checked:border-lilac-600 peer-checked:bg-lilac-50/80 transition">
+                  <div class="font-bold text-slate-900 text-sm">Semua Materi (Campuran)</div>
+                  <div class="text-xs text-slate-500 mt-0.5">32 soal lengkap (LHO, Anekdot, Hikayat, Eksposisi)</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quizTopic" value="lho" class="peer sr-only" onchange="updateAvailableCountInfo()" />
+                <div class="p-4 rounded-2xl border-2 border-lilac-200 peer-checked:border-lilac-600 peer-checked:bg-lilac-50/80 transition">
+                  <div class="font-bold text-slate-900 text-sm">Teks Laporan Hasil Observasi</div>
+                  <div class="text-xs text-slate-500 mt-0.5">8 soal khusus Bab 1</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quizTopic" value="anekdot" class="peer sr-only" onchange="updateAvailableCountInfo()" />
+                <div class="p-4 rounded-2xl border-2 border-lilac-200 peer-checked:border-lilac-600 peer-checked:bg-lilac-50/80 transition">
+                  <div class="font-bold text-slate-900 text-sm">Teks Anekdot</div>
+                  <div class="text-xs text-slate-500 mt-0.5">8 soal khusus Bab 2</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quizTopic" value="hikayat" class="peer sr-only" onchange="updateAvailableCountInfo()" />
+                <div class="p-4 rounded-2xl border-2 border-lilac-200 peer-checked:border-lilac-600 peer-checked:bg-lilac-50/80 transition">
+                  <div class="font-bold text-slate-900 text-sm">Teks Hikayat</div>
+                  <div class="text-xs text-slate-500 mt-0.5">8 soal khusus Bab 3</div>
+                </div>
+              </label>
+              <label class="cursor-pointer sm:col-span-2">
+                <input type="radio" name="quizTopic" value="eksposisi" class="peer sr-only" onchange="updateAvailableCountInfo()" />
+                <div class="p-4 rounded-2xl border-2 border-lilac-200 peer-checked:border-lilac-600 peer-checked:bg-lilac-50/80 transition">
+                  <div class="font-bold text-slate-900 text-sm">Teks Eksposisi</div>
+                  <div class="text-xs text-slate-500 mt-0.5">8 soal khusus Bab 4</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pilih Jumlah Soal: 10, 20, atau 30 -->
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-2.5">2. Pilih Jumlah Soal Evaluasi</label>
+            <div class="grid grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="quizCount" value="10" class="peer sr-only" checked onchange="updateAvailableCountInfo()" />
+                <div class="p-4 rounded-2xl border-2 border-lilac-200 text-center peer-checked:border-lilac-600 peer-checked:bg-lilac-600 peer-checked:text-white transition">
+                  <div class="font-display font-extrabold text-xl">10 Soal</div>
+                  <div class="text-[11px] opacity-80 mt-0.5">Latihan Cepat</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quizCount" value="20" class="peer sr-only" onchange="updateAvailableCountInfo()" />
+                <div class="p-4 rounded-2xl border-2 border-lilac-200 text-center peer-checked:border-lilac-600 peer-checked:bg-lilac-600 peer-checked:text-white transition">
+                  <div class="font-display font-extrabold text-xl">20 Soal</div>
+                  <div class="text-[11px] opacity-80 mt-0.5">Ujian Menengah</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quizCount" value="30" class="peer sr-only" onchange="updateAvailableCountInfo()" />
+                <div class="p-4 rounded-2xl border-2 border-lilac-200 text-center peer-checked:border-lilac-600 peer-checked:bg-lilac-600 peer-checked:text-white transition">
+                  <div class="font-display font-extrabold text-xl">30 Soal</div>
+                  <div class="text-[11px] opacity-80 mt-0.5">Simulasi Lengkap</div>
+                </div>
+              </label>
+            </div>
+            <p id="quiz-count-note" class="text-xs text-slate-500 mt-2">
+              Catatan: Jika memilih fokus satu bab (8 soal), sistem otomatis menyesuaikan jumlah soal maksimal bab tersebut.
+            </p>
+          </div>
+
+          <button onclick="startQuiz()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-lilac-600 to-indigo-600 hover:from-lilac-700 hover:to-indigo-700 text-white font-display font-bold text-base shadow-lg shadow-lilac-600/25 transition">
+            Mulai Kerjakan Evaluasi Sekarang →
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 4B: AREA PENGERJAAN KUIS AKTIF -->
+      <div id="quiz-active-panel" class="hidden space-y-6">
+        <!-- Top Status Bar -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span id="quiz-mode-badge" class="inline-block px-3 py-0.5 rounded-full bg-lilac-100 text-lilac-800 text-xs font-bold mb-1">Mode Evaluasi</span>
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">
+              Soal <span id="quiz-current-num">1</span> dari <span id="quiz-total-num">10</span>
+            </h3>
+          </div>
+          <div class="flex-grow max-w-md">
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+              <span>Progres Terjawab</span>
+              <span id="quiz-answered-text">0 / 10 soal</span>
+            </div>
+            <div class="w-full h-2.5 bg-lilac-100 rounded-full overflow-hidden">
+              <div id="quiz-progress-bar" class="h-full bg-lilac-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <button onclick="confirmAbortQuiz()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+            Keluar Kuis
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Kolom Soal & Pilihan -->
+          <div class="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span id="question-topic-tag" class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">Materi</span>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+                <input type="checkbox" id="doubt-checkbox" onchange="toggleDoubtCurrent()" class="rounded text-amber-600 focus:ring-amber-500" />
+                <span>Tandai Ragu-Ragu</span>
+              </label>
+            </div>
+
+            <!-- Kutipan / Stimulus Soal jika ada -->
+            <div id="question-stimulus-box" class="hidden mb-5 p-4 sm:p-5 rounded-2xl bg-lilac-50/90 border-l-4 border-lilac-600 text-slate-800 text-sm sm:text-[15px] leading-relaxed italic"></div>
+
+            <!-- Pertanyaan -->
+            <p id="question-text" class="font-semibold text-slate-900 text-base sm:text-lg leading-relaxed mb-6"></p>
+
+            <!-- Daftar Pilihan Jawaban (A-E) -->
+            <div id="question-options-list" class="space-y-3"></div>
+
+            <!-- Navigasi Sebelumnya / Selanjutnya -->
+            <div class="flex items-center justify-between gap-3 mt-8 pt-6 border-t border-lilac-100">
+              <button id="btn-prev-question" onclick="prevQuestion()" class="px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 transition">
+                ← Sebelumnya
+              </button>
+              <button id="btn-next-question" onclick="nextQuestion()" class="px-5 sm:px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-lilac-600 hover:bg-lilac-700 transition">
+                Selanjutnya →
+              </button>
+              <button id="btn-finish-quiz" onclick="confirmFinishQuiz()" class="hidden px-5 sm:px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/20 transition">
+                Selesai & Koreksi ✓
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Peta Nomor Soal -->
+          <div class="lg:col-span-4 glass-card rounded-3xl p-5 sm:p-6">
+            <h4 class="font-display font-bold text-sm text-slate-900 mb-3">Navigasi Nomor Soal</h4>
+            <div id="question-number-grid" class="grid grid-cols-5 gap-2 mb-5"></div>
+            <div class="space-y-1.5 text-xs text-slate-600 border-t border-lilac-100 pt-4">
+              <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-lilac-600 inline-block"></span> Sudah dijawab</div>
+              <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Ditandai ragu-ragu</div>
+              <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block"></span> Belum dijawab</div>
+            </div>
+            <button onclick="confirmFinishQuiz()" class="mt-5 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
+              Kumpulkan & Lihat Nilai
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 4C: HASIL EVALUASI & PEMBAHASAN LENGKAP -->
+      <div id="quiz-result-panel" class="hidden space-y-8 fade-in">
+        <!-- Kartu Skor Utama -->
+        <div class="glass-card rounded-3xl p-6 sm:p-10 text-center max-w-3xl mx-auto shadow-md">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-lilac-100 text-lilac-800 text-xs font-bold uppercase tracking-wider mb-3">Hasil Evaluasi Otomatis</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-2">Nilai Akhir Anda</h2>
+          <div id="result-score-display" class="font-display font-extrabold text-6xl sm:text-7xl text-lilac-600 my-4">100</div>
+          <p id="result-predicate-text" class="text-base sm:text-lg font-bold text-slate-800 mb-6">Sangat Baik!</p>
+
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-8">
+            <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs font-semibold text-emerald-700">Benar</div>
+              <div id="result-correct-count" class="font-display font-extrabold text-2xl text-emerald-700">0</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+              <div class="text-xs font-semibold text-rose-700">Salah</div>
+              <div id="result-wrong-count" class="font-display font-extrabold text-2xl text-rose-700">0</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-lilac-50 border border-lilac-200">
+              <div class="text-xs font-semibold text-lilac-700">Total Soal</div>
+              <div id="result-total-count" class="font-display font-extrabold text-2xl text-lilac-700">0</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="btn-result-retry-wrong" onclick="startWrongQuestionsQuiz()" class="hidden px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md transition">
+              🎯 Ulangi Soal yang Salah (<span id="result-stored-wrong-count">0</span>)
+            </button>
+            <button onclick="resetQuizToSetup()" class="px-5 py-3 rounded-2xl bg-lilac-600 hover:bg-lilac-700 text-white font-bold text-sm transition">
+              Latihan Baru
+            </button>
+            <button onclick="navigateTo('beranda')" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+              Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Pembahasan Setiap Soal -->
+        <div class="max-w-4xl mx-auto space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-xl text-slate-900">Pembahasan Lengkap Evaluasi</h3>
+            <span class="text-xs font-semibold text-slate-500">Koreksi otomatis beserta kunci jawaban</span>
+          </div>
+          <div id="result-review-list" class="space-y-5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-lilac-200/70 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-700">Ruang Belajar Bahasa Indonesia</strong> — Media Pembelajaran Mandiri Siswa Kelas 10 (Fase E).
+      </div>
+      <div class="flex items-center gap-4">
+        <span>100% Offline-Ready & GitHub Pages Compatible</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT DATA & APPLICATION LOGIC ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. BASIS DATA MATERI LENGKAP (4 BAB KELAS 10 - FASE E)
+     *************************************************************************/
+    const MATERI_DATA = [
+      {
+        id: 'lho',
+        bab: 'Bab 1',
+        title: 'Teks Laporan Hasil Observasi (LHO)',
+        shortTitle: 'Teks LHO',
+        icon: '🔬',
+        summary: 'Teks yang menyajikan informasi faktual dan objektif mengenai suatu objek, fenomena, atau keadaan berdasarkan pengamatan langsung.',
+        sections: [
+          {
+            heading: '1. Pengertian & Tujuan Teks LHO',
+            content: `
+              <p><strong>Teks Laporan Hasil Observasi (LHO)</strong> adalah teks yang memberikan informasi secara umum, rinci, dan objektif mengenai suatu objek (seperti tumbuhan, hewan, ekosistem, fenomena alam, maupun benda budaya) berdasarkan fakta dari hasil pengamatan langsung.</p>
+              <p><strong>Tujuan utama Teks LHO</strong> adalah menyampaikan informasi hasil pengamatan secara sistematis kepada pembaca sebagai dasar pengambilan keputusan, pemecahan masalah, maupun sumber pengetahuan ilmiah yang dapat dipertanggungjawabkan.</p>
+            `
+          },
+          {
+            heading: '2. Ciri-Ciri Teks LHO',
+            content: `
+              <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                <li><strong>Objektif:</strong> Disusun berdasarkan fakta yang benar-benar terjadi tanpa memihak atau dipengaruhi opini pribadi penulis.</li>
+                <li><strong>Universal (Umum):</strong> Informasi berlaku secara umum dan dapat diterima oleh siapa saja.</li>
+                <li><strong>Faktual:</strong> Mengandung data, angka, atau bukti empiris hasil pengamatan nyata.</li>
+                <li><strong>Sistematis:</strong> Disusun secara berurutan dari klasifikasi umum menuju bagian-bagian khusus.</li>
+                <li><strong>Komunikatif & Baku:</strong> Menggunakan bahasa Indonesia ragam ilmiah/baku dan istilah teknis sesuai bidang objek yang diamati.</li>
+              </ul>
+            `
+          },
+          {
+            heading: '3. Struktur Teks LHO',
+            content: `
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-3">
+                <div class="p-4 rounded-2xl bg-lilac-50 border border-lilac-200">
+                  <div class="font-bold text-lilac-900 mb-1">a. Pernyataan Umum / Klasifikasi</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Berisi pembuka atau pengantar mengenai objek yang diamati, termasuk definisi umum, nama ilmiah, serta pengelompokan (klasifikasi) objek secara garis besar.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                  <div class="font-bold text-indigo-900 mb-1">b. Deskripsi Bagian</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Berisi perincian bagian-bagian objek secara mendalam (misalnya ciri fisik, habitat, perilaku, bagian tubuh, atau proses kerja objek yang diamati).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                  <div class="font-bold text-emerald-900 mb-1">c. Deskripsi Manfaat / Simpulan</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Menjelaskan kegunaan, fungsi, atau manfaat objek bagi manusia maupun lingkungan sekitar sebagai penutup laporan.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            heading: '4. Kaidah Kebahasaan Teks LHO',
+            content: `
+              <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                <li><strong>Kata Benda (Nomina) & Frasa Nomina:</strong> Merujuk pada objek utama dan bagiannya (contoh: <em>ekosistem mangrove, pohon bakau, akar tunjang</em>).</li>
+                <li><strong>Frasa Verba (Kata Kerja):</strong> Menjelaskan perilaku atau keadaan objek (contoh: <em>tumbuh subur, hidup berkelompok, memiliki kemampuan</em>).</li>
+                <li><strong>Istilah Teknis / Ilmiah:</strong> Kosakata khusus bidang keilmuan tertentu (contoh: <em>fotosintesis, abrasi, herbivora, habitat, simbiosis</em>).</li>
+                <li><strong>Kalimat Definisi:</strong> Kalimat yang menjelaskan makna suatu istilah, umumnya ditandai kopula <em>adalah, ialah, merupakan, yaitu</em>.</li>
+                <li><strong>Kalimat Deskripsi:</strong> Kalimat yang menggambarkan sifat atau ciri fisik objek secara rinci (ukuran, warna, bentuk, jumlah).</li>
+              </ul>
+            `
+          },
+          {
+            heading: '5. Contoh Singkat Teks LHO',
+            content: `
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-sm space-y-3">
+                <p><strong>[Pernyataan Umum]</strong> Hutan mangrove <em>merupakan</em> tipe hutan tropika yang tumbuh di sepanjang pantai atau muara sungai yang dipengaruhi oleh pasang surut air laut.</p>
+                <p><strong>[Deskripsi Bagian]</strong> Tumbuhan utama penyusun ekosistem ini adalah pohon bakau (<em>Rhizophora sp.</em>) yang memiliki akar tunjang kokoh untuk menopang batang di atas lumpur lunak. Selain flora, kawasan ini menjadi habitat bagi kepiting bakau, ikan gelodok, serta berbagai jenis burung air.</p>
+                <p><strong>[Deskripsi Manfaat]</strong> Secara ekologis, hutan mangrove bermanfaat untuk mencegah abrasi pantai, menyerap emisi karbon, serta menjadi tempat pemijahan alami biota laut.</p>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'anekdot',
+        bab: 'Bab 2',
+        title: 'Teks Anekdot',
+        shortTitle: 'Teks Anekdot',
+        icon: '🎭',
+        summary: 'Cerita singkat yang menarik karena lucu dan mengesankan, umumnya mengangkat tokoh publik atau persoalan layanan publik sebagai sarana kritik sosial.',
+        sections: [
+          {
+            heading: '1. Pengertian & Fungsi Sosial Teks Anekdot',
+            content: `
+              <p><strong>Teks Anekdot</strong> adalah cerita singkat yang menarik karena lucu dan mengesankan, biasanya mengenai orang penting atau terkenal dan berdasarkan kejadian yang sebenarnya maupun rekaan yang menyerupai kenyataan.</p>
+              <p><strong>Fungsi Sosial:</strong> Menyampaikan <strong>kritik atau sindiran sosial</strong> secara halus, cerdas, dan menghibur terhadap fenomena ketimpangan sosial, pelayanan publik, hukum, politik, maupun perilaku masyarakat.</p>
+            `
+          },
+          {
+            heading: '2. Perbedaan Teks Anekdot vs Humor Biasa',
+            content: `
+              <div class="overflow-x-auto my-3">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-lilac-100 text-lilac-900">
+                      <th class="p-3 rounded-tl-xl font-bold">Aspek Pembeda</th>
+                      <th class="p-3 font-bold">Teks Anekdot</th>
+                      <th class="p-3 rounded-tr-xl font-bold">Teks Humor Biasa</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-lilac-100 bg-white">
+                    <tr>
+                      <td class="p-3 font-semibold">Tujuan Utama</td>
+                      <td class="p-3">Menyampaikan kritik/sindiran dibalut kelucuan.</td>
+                      <td class="p-3">Semata-mata untuk menghibur atau membuat tertawa.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-semibold">Tokoh & Latar</td>
+                      <td class="p-3">Sering mengangkat tokoh publik/instansi pelayanan umum.</td>
+                      <td class="p-3">Tokoh bebas/rekaan keseharian tanpa muatan isu publik.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-semibold">Makna Tersirat</td>
+                      <td class="p-3">Memiliki pesan moral atau kritik sosial mendalam.</td>
+                      <td class="p-3">Tidak menuntut adanya pesan kritik sosial.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            heading: '3. Struktur Teks Anekdot (5 Bagian)',
+            content: `
+              <ol class="list-decimal pl-5 space-y-2 text-slate-700">
+                <li><strong>Abstraksi:</strong> Bagian awal paragraf yang berfungsi memberi gambaran tentang isi teks secara umum agar pembaca tertarik.</li>
+                <li><strong>Orientasi:</strong> Bagian yang menunjukkan awal kejadian cerita atau latar belakang peristiwa (tokoh, waktu, dan tempat).</li>
+                <li><strong>Krisis:</strong> Bagian terjadinya hal atau masalah yang unik, janggal, atau tidak biasa yang menimpa tokoh (inti sindiran muncul di sini).</li>
+                <li><strong>Reaksi:</strong> Bagian bagaimana tokoh menyelesaikan masalah yang timbul pada bagian krisis (tanggapan cerdas/menggelitik).</li>
+                <li><strong>Koda:</strong> Bagian akhir cerita yang berisi simpulan, penutup, atau perubahan sikap tokoh setelah kejadian tersebut.</li>
+              </ol>
+            `
+          },
+          {
+            heading: '4. Kaidah Kebahasaan Teks Anekdot',
+            content: `
+              <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                <li><strong>Kalimat yang Menyatakan Peristiwa Masa Lalu:</strong> Menggunakan keterangan waktu lampau (<em>pada suatu hari, kemarin, suatu ketika</em>).</li>
+                <li><strong>Kalimat Retoris:</strong> Kalimat pertanyaan yang tidak memerlukan jawaban karena jawabannya sudah jelas atau dimaksudkan untuk menyindir (contoh: <em>"Apakah keadilan sekarang bisa dibeli dengan uang?"</em>).</li>
+                <li><strong>Konjungsi Temporal (Waktu):</strong> Kata penghubung urutan waktu (<em>kemudian, lalu, setelah itu, akhirnya</em>).</li>
+                <li><strong>Kata Kerja Aksi (Verba Material):</strong> Kata kerja yang menunjukkan tindakan fisik (<em>menulis, berjalan, mengetuk, menyerahkan</em>).</li>
+                <li><strong>Kalimat Seru & Kalimat Perintah:</strong> Menunjukkan ekspresi kejutan atau instruksi dalam dialog.</li>
+              </ul>
+            `
+          },
+          {
+            heading: '5. Contoh Singkat Teks Anekdot',
+            content: `
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-sm space-y-2.5">
+                <p><strong>[Abstraksi]</strong> Suatu pagi, antrean di sebuah kantor pelayanan publik tampak mengular panjang.</p>
+                <p><strong>[Orientasi]</strong> Pak Budi sudah menunggu sejak pukul tujuh pagi demi mengurus surat keterangan usaha.</p>
+                <p><strong>[Krisis]</strong> Saat gilirannya tiba pukul sebelas, petugas berkata, "Maaf Pak, sistem kami sedang gangguan, silakan kembali besok." Namun, lima menit kemudian seorang pria berjas masuk dan berkasnya langsung selesai dicetak.</p>
+                <p><strong>[Reaksi]</strong> Pak Budi menghampiri loket dan bertanya sopan, "Permisi Bu, boleh saya tahu merek 'jaringan internet' khusus yang dipakai bapak tadi? Kelihatannya sinyalnya anti gangguan."</p>
+                <p><strong>[Koda]</strong> Petugas itu tersipu malu dan segera memproses berkas Pak Budi saat itu juga.</p>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'hikayat',
+        bab: 'Bab 3',
+        title: 'Teks Hikayat',
+        shortTitle: 'Teks Hikayat',
+        icon: '👑',
+        summary: 'Karya sastra lama berbentuk prosa berbahasa Melayu klasik yang mengisahkan kehebatan, kemustahilan, dan kesaktian tokoh istana.',
+        sections: [
+          {
+            heading: '1. Pengertian Teks Hikayat',
+            content: `
+              <p><strong>Teks Hikayat</strong> adalah salah satu bentuk karya sastra lama berwujud prosa (cerita) yang ditulis dalam bahasa Melayu klasik, berisi kisah kehidupan keluarga istana, kaum bangsawan, atau tokoh-tokoh sakti yang penuh keajaiban dan teladan moral.</p>
+            `
+          },
+          {
+            heading: '2. Karakteristik Utama Hikayat',
+            content: `
+              <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                <li><strong>Kemustahilan:</strong> Terdapat peristiwa yang tidak logis atau tidak mungkin terjadi di dunia nyata (contoh: bayi lahir disertai pedang dan panah, putri keluar dari buluh bambu).</li>
+                <li><strong>Kesaktian Tokoh:</strong> Tokoh utama memiliki kekuatan supranatural yang luar biasa untuk mengalahkan raksasa atau musuh kerajaan.</li>
+                <li><strong>Anonim:</strong> Nama pengarang tidak diketahui karena disebarkan secara lisan dari mulut ke mulut secara turun-temurun.</li>
+                <li><strong>Istanasentris:</strong> Latar tempat berpusat di lingkungan kerajaan/istana dan tokohnya adalah raja, permaisuri, pangeran, atau putri raja.</li>
+                <li><strong>Alur Berbingkai (Cerita Berbingkai):</strong> Di dalam sebuah cerita terdapat cerita lain yang dituturkan oleh tokohnya.</li>
+                <li><strong>Bahasa Melayu Klasik & Kata Arkais:</strong> Banyak menggunakan kata-kata kuno yang jarang dipakai saat ini (seperti <em>hatta, syahdan, arkian, titah, mahligai, upeti</em>).</li>
+              </ul>
+            `
+          },
+          {
+            heading: '3. Nilai-Nilai Kehidupan dalam Hikayat',
+            content: `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-3">
+                <div class="p-4 rounded-2xl bg-lilac-50 border border-lilac-200">
+                  <div class="font-bold text-lilac-900 text-sm">1. Nilai Religius</div>
+                  <p class="text-xs text-slate-600 mt-1">Berkaitan dengan keyakinan kepada Tuhan, doa, tawakal, dan keikhlasan menerima takdir.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                  <div class="font-bold text-indigo-900 text-sm">2. Nilai Moral</div>
+                  <p class="text-xs text-slate-600 mt-1">Berkaitan dengan akhlak, budi pekerti, kejujuran, kesetiaan, dan tidak berbuat curang.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                  <div class="font-bold text-emerald-900 text-sm">3. Nilai Sosial</div>
+                  <p class="text-xs text-slate-600 mt-1">Berkaitan dengan hubungan antarmanusia, tolong-menolong, dan kepedulian terhadap rakyat.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                  <div class="font-bold text-amber-900 text-sm">4. Nilai Budaya</div>
+                  <p class="text-xs text-slate-600 mt-1">Berkaitan dengan adat istiadat kerajaan, tradisi musyawarah, maupun tata krama istana.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                  <div class="font-bold text-rose-900 text-sm">5. Nilai Edukasi</div>
+                  <p class="text-xs text-slate-600 mt-1">Berkaitan dengan pentingnya menuntut ilmu, belajar keterampilan, dan kebijaksanaan.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            heading: '4. Perbandingan Hikayat dengan Cerpen',
+            content: `
+              <p>Hikayat dan cerpen sama-sama merupakan teks narasi fiksi. Namun, <strong>hikayat</strong> bersifat komunal (anonim), istanasentris, statis, penuh kemustahilan, dan menggunakan kata arkais; sedangkan <strong>cerpen</strong> bersifat individual (nama pengarang jelas), mengangkat realitas masyarakat modern, logis, dan menggunakan bahasa Indonesia masa kini.</p>
+            `
+          }
+        ]
+      },
+      {
+        id: 'eksposisi',
+        bab: 'Bab 4',
+        title: 'Teks Eksposisi',
+        shortTitle: 'Teks Eksposisi',
+        icon: '📊',
+        summary: 'Teks nonfiksi yang memaparkan informasi, gagasan, dan argumentasi secara logis serta objektif untuk memperluas wawasan pembaca.',
+        sections: [
+          {
+            heading: '1. Pengertian & Tujuan Teks Eksposisi',
+            content: `
+              <p><strong>Teks Eksposisi</strong> adalah karangan nonfiksi yang memuat sejumlah informasi dan pengetahuan yang disajikan secara singkat, padat, akurat, serta disertai argumen pendukung yang logis.</p>
+              <p><strong>Tujuan Teks Eksposisi:</strong> Menjelaskan, memaparkan, atau meyakinkan pembaca mengenai suatu gagasan/permasalahan berdasarkan fakta tanpa memaksa pembaca untuk berpihak.</p>
+            `
+          },
+          {
+            heading: '2. Jenis-Jenis Pengembangan Teks Eksposisi',
+            content: `
+              <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                <li><strong>Eksposisi Definisi:</strong> Menjelaskan batasan pengertian suatu istilah atau konsep secara mendalam.</li>
+                <li><strong>Eksposisi Proses:</strong> Memaparkan tahapan atau langkah-langkah terjadinya sesuatu secara berurutan.</li>
+                <li><strong>Eksposisi Ilustrasi:</strong> Menggunakan gambaran sederhana atau contoh konkret untuk menjelaskan gagasan umum.</li>
+                <li><strong>Eksposisi Laporan:</strong> Menyampaikan hasil penelitian atau laporan sistematis atas suatu peristiwa/data.</li>
+                <li><strong>Eksposisi Perbandingan:</strong> Menjelaskan ide dengan membandingkan kesamaan dua hal atau lebih.</li>
+                <li><strong>Eksposisi Pertentangan:</strong> Memaparkan perbedaan atau kontras antara dua konsep/keadaan.</li>
+              </ul>
+            `
+          },
+          {
+            heading: '3. Struktur Teks Eksposisi (3 Bagian)',
+            content: `
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-3">
+                <div class="p-4 rounded-2xl bg-lilac-50 border border-lilac-200">
+                  <div class="font-bold text-lilac-900 mb-1">a. Tesis (Pernyataan Pendapat)</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Bagian pembuka yang berisi sudut pandang atau gagasan utama penulis terhadap topik permasalahan yang dibahas.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                  <div class="font-bold text-indigo-900 mb-1">b. Argumentasi</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Berisi alasan logis, bukti empiris, data statistik, maupun pendapat para ahli untuk memperkuat tesis yang dikemukakan.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                  <div class="font-bold text-emerald-900 mb-1">c. Penegasan Ulang (Reiterasi)</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Bagian penutup yang menegaskan kembali tesis awal dengan bahasa yang berbeda serta memuat simpulan atau rekomendasi.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            heading: '4. Kaidah Kebahasaan Teks Eksposisi',
+            content: `
+              <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                <li><strong>Pronomina (Kata Ganti):</strong> Menggunakan pronomina persona (<em>kita, penulis, masyarakat</em>) dan pronomina penunjuk (<em>ini, itu, tersebut</em>).</li>
+                <li><strong>Konjungsi Kausalitas (Sebab-Akibat):</strong> Kata hubung yang menyatakan hubungan sebab akibat untuk memperkuat argumen (<em>sebab, karena, oleh karena itu, akibatnya, sehingga</em>).</li>
+                <li><strong>Konjungsi Kronologis / Urutan Argumen:</strong> Menandai urutan gagasan (<em>pertama, selain itu, di samping itu, pada akhirnya</em>).</li>
+                <li><strong>Kata Leksikal (Nomina, Verba, Adjektiva, Adverbia):</strong> Banyak menggunakan nomina abstrak (<em>pengelolaan, peningkatan, kesadaran</em>) serta adjektiva (<em>krusial, efektif, signifikan</em>).</li>
+                <li><strong>Istilah Ilmiah / Teknis:</strong> Kosakata bidang tertentu sesuai topik (contoh: <em>literasi digital, emisi karbon, inflasi, ketahanan pangan</em>).</li>
+              </ul>
+            `
+          }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 2. CONTOH SOAL & PEMBAHASAN BERTAHAP (8 SOAL — 2 PER MATERI)
+     *************************************************************************/
+    const CONTOH_SOAL_DATA = [
+      {
+        id: 'cs-1',
+        topic: 'lho',
+        topicLabel: 'Teks LHO',
+        stimulus: 'Kunang-kunang adalah sejenis serangga yang dapat mengeluarkan cahaya yang jelas terlihat saat malam hari. Cahaya ini dihasilkan oleh "sinar dingin" yang tidak mengandung ultraviolet maupun inframerah. Terdapat lebih dari 2.000 spesies kunang-kunang yang tersebar di daerah empat musim dan tropis di seluruh dunia.',
+        question: 'Berdasarkan struktur teks laporan hasil observasi, kutipan paragraf tersebut termasuk ke dalam bagian ....',
+        options: [
+          'A. Deskripsi manfaat',
+          'B. Pernyataan umum atau klasifikasi',
+          'C. Deskripsi bagian perilaku',
+          'D. Argumentasi pendukung',
+          'E. Simpulan observasi'
+        ],
+        correctAnswer: 'B. Pernyataan umum atau klasifikasi',
+        steps: [
+          {
+            title: 'Langkah 1: Identifikasi Teks & Kata Kunci Pertanyaan',
+            detail: 'Pertanyaan menanyakan letak kutipan dalam struktur Teks LHO. Perhatikan kalimat pertama: "Kunang-kunang adalah sejenis serangga..." yang menggunakan kopula definisi "adalah".'
+          },
+          {
+            title: 'Langkah 2: Analisis Struktur Teks LHO',
+            detail: 'Struktur LHO terdiri atas Pernyataan Umum/Klasifikasi, Deskripsi Bagian, dan Deskripsi Manfaat. Paragraf ini memperkenalkan definisi umum kunang-kunang sebagai serangga serta informasi klasifikasi global ("terdapat lebih dari 2.000 spesies").'
+          },
+          {
+            title: 'Langkah 3: Eliminasi Pengecoh & Simpulan',
+            detail: 'Paragraf belum merinci organ tubuh secara detail (bukan deskripsi bagian) dan tidak membahas kegunaan kunang-kunang bagi manusia (bukan deskripsi manfaat). Jadi, jawaban paling tepat adalah B (Pernyataan umum atau klasifikasi).'
+          }
+        ]
+      },
+      {
+        id: 'cs-2',
+        topic: 'lho',
+        topicLabel: 'Teks LHO',
+        stimulus: '(1) Terumbu karang merupakan ekosistem bawah laut yang dibangun oleh zat kapur yang dihasilkan oleh karang. (2) Ekosistem ini memiliki warna beragam mulai dari merah muda, jingga, hingga ungu cerah. (3) Karang hidup bersimbiosis dengan alga mikroskopis bernama zooxanthellae. (4) Keberadaan terumbu karang sangat vital sebagai pemecah gelombang alami.',
+        question: 'Kalimat definisi dan istilah teknis pada kutipan teks LHO di atas ditunjukkan oleh nomor ....',
+        options: [
+          'A. Kalimat (1) dan istilah "zooxanthellae"',
+          'B. Kalimat (2) dan kata "warna beragam"',
+          'C. Kalimat (4) dan kata "gelombang alami"',
+          'D. Kalimat (2) dan kalimat (4)',
+          'E. Kalimat (3) dan kata "sangat vital"'
+        ],
+        correctAnswer: 'A. Kalimat (1) dan istilah "zooxanthellae"',
+        steps: [
+          {
+            title: 'Langkah 1: Pahami Konsep Kaidah Kebahasaan LHO',
+            detail: 'Kalimat definisi ditandai dengan kata kerja kopula seperti "adalah", "ialah", "merupakan", atau "yaitu". Istilah teknis adalah kata khusus bidang biologi/kelautan.'
+          },
+          {
+            title: 'Langkah 2: Telusuri Setiap Kalimat dalam Kutipan',
+            detail: 'Kalimat (1) menggunakan kata "merupakan" untuk mendefinisikan terumbu karang. Kalimat (2) adalah kalimat deskripsi warna. Kalimat (3) memuat istilah teknis biologi kelautan yakni "zooxanthellae".'
+          },
+          {
+            title: 'Langkah 3: Kesimpulan Jawaban',
+            detail: 'Dengan demikian, kombinasi yang paling tepat adalah opsi A: Kalimat (1) sebagai kalimat definisi dan istilah teknis "zooxanthellae".'
+          }
+        ]
+      },
+      {
+        id: 'cs-3',
+        topic: 'anekdot',
+        topicLabel: 'Teks Anekdot',
+        stimulus: 'Seorang mahasiswa bertanya kepada dosennya, "Pak, mengapa hukuman bagi pencuri sandal jepit bisa jauh lebih cepat diproses dibandingkan koruptor triliunan rupiah?" Dosen itu tersenyum tipis lalu menjawab, "Sederhana saja, Nak. Sandal jepit tidak punya biaya untuk menyewa pengacara mahal dan tidak bisa pura-pura sakit saat dipanggil sidang."',
+        question: 'Kritik sosial yang disampaikan melalui teks anekdot tersebut adalah ....',
+        options: [
+          'A. Mahasiswa yang sering kehilangan sandal jepit di kampus',
+          'B. Ketimpangan penegakan hukum antara rakyat kecil dan pelaku korupsi besar',
+          'C. Tingginya biaya kuliah di fakultas hukum',
+          'D. Dosen yang enggan menjawab pertanyaan mahasiswanya secara serius',
+          'E. Kualitas sandal jepit yang mudah dicuri'
+        ],
+        correctAnswer: 'B. Ketimpangan penegakan hukum antara rakyat kecil dan pelaku korupsi besar',
+        steps: [
+          {
+            title: 'Langkah 1: Temukan Bagian Krisis dan Reaksi',
+            detail: 'Krisis muncul pada pertanyaan mahasiswa yang membandingkan kecepatan proses hukum pencuri sandal jepit dan koruptor. Reaksi dosen menyindir alasan di balik perbedaan perlakuan tersebut.'
+          },
+          {
+            title: 'Langkah 2: Tafsirkan Makna Tersirat (Sindiran)',
+            detail: 'Ungkapan "tidak punya biaya menyewa pengacara mahal dan tidak bisa pura-pura sakit" merupakan sindiran halus terhadap praktik peradilan yang tajam ke bawah namun tumpul ke atas.'
+          },
+          {
+            title: 'Langkah 3: Simpulan Jawaban',
+            detail: 'Opsi A, C, D, dan E hanya memaknai cerita secara harfiah. Kritik sosial utamanya adalah ketimpangan penegakan hukum (Opsi B).'
+          }
+        ]
+      },
+      {
+        id: 'cs-4',
+        topic: 'anekdot',
+        topicLabel: 'Teks Anekdot',
+        stimulus: '(1) Pada suatu siang yang terik, dua warga desa melintas di jalan utama yang dipenuhi lubang besar seperti kubangan. (2) Salah seorang warga berseru, "Wah, pemerintah daerah kita sungguh kreatif membuat kolam ikan gratis di tengah jalan raya!" (3) Warga lainnya menimpali, "Betul, bahkan tanpa perlu membeli tiket masuk." (4) Mereka pun tertawa sambil memperlambat laju sepeda motornya agar tidak terperosok.',
+        question: 'Kalimat yang menunjukkan bagian reaksi sekaligus mengandung sindiran dalam struktur teks anekdot di atas adalah ....',
+        options: [
+          'A. Kalimat (1)',
+          'B. Kalimat (2) dan (3)',
+          'C. Kalimat (4) saja',
+          'D. Kalimat (1) dan (4)',
+          'E. Tidak ada kalimat sindiran'
+        ],
+        correctAnswer: 'B. Kalimat (2) dan (3)',
+        steps: [
+          {
+            title: 'Langkah 1: Petakan Struktur pada Tiap Kalimat',
+            detail: 'Kalimat (1) merupakan Orientasi sekaligus memunculkan Krisis (jalan utama berlubang besar). Kalimat (4) merupakan Koda (penutup cerita).'
+          },
+          {
+            title: 'Langkah 2: Analisis Tanggapan Tokoh (Reaksi)',
+            detail: 'Pada kalimat (2) dan (3), tokoh merespons kondisi jalan rusak dengan pujian ironis ("sungguh kreatif membuat kolam ikan gratis"). Ini adalah ciri khas Reaksi dalam anekdot.'
+          },
+          {
+            title: 'Langkah 3: Simpulan Jawaban',
+            detail: 'Jadi, bagian reaksi yang sarat sindiran ditunjukkan oleh kalimat (2) dan (3) pada opsi B.'
+          }
+        ]
+      },
+      {
+        id: 'cs-5',
+        topic: 'hikayat',
+        topicLabel: 'Teks Hikayat',
+        stimulus: 'Hatta beberapa lamanya, maka istri Khojah Maimun pun berpamitan hendak pergi menjenguk orang tuanya yang sedang gering. Sebelum melangkah keluar mahligai, burung bayan yang bijaksana itu pun bertutur, "Wahai Tuan Putri, dengarlah dahulu sebuah kisah tentang kesetiaan seekor unggas sebelum Tuan berangkat." Maka berceritalah bayan itu hingga fajar menyingsing sehingga niat Tuan Putri pun urung.',
+        question: 'Karakteristik hikayat yang paling menonjol berdasarkan kutipan tersebut adalah ....',
+        options: [
+          'A. Menggunakan latar kehidupan masyarakat modern',
+          'B. Menggunakan bahasa arkais dan alur berbingkai (cerita di dalam cerita)',
+          'C. Nama pengarang dicantumkan secara jelas pada awal paragraf',
+          'D. Mengisahkan perjuangan rakyat jelata melawan penjajah',
+          'E. Semua peristiwa berlangsung secara logis dan realistis'
+        ],
+        correctAnswer: 'B. Menggunakan bahasa arkais dan alur berbingkai (cerita di dalam cerita)',
+        steps: [
+          {
+            title: 'Langkah 1: Identifikasi Kosakata Khas Hikayat',
+            detail: 'Perhatikan penggunaan kata-kata arkais Melayu klasik seperti "hatta", "gering", "mahligai", dan "bertutur".'
+          },
+          {
+            title: 'Langkah 2: Analisis Pola Alur Cerita',
+            detail: 'Di dalam kisah Khojah Maimun, tokoh burung bayan menuturkan kisah lain ("berceritalah bayan itu hingga fajar menyingsing"). Pola cerita di dalam cerita disebut alur berbingkai (khas Hikayat Bayan Budiman).'
+          },
+          {
+            title: 'Langkah 3: Eliminasi & Simpulan',
+            detail: 'Opsi A, C, D, dan E bertentangan dengan ciri hikayat. Jawaban yang benar adalah opsi B.'
+          }
+        ]
+      },
+      {
+        id: 'cs-6',
+        topic: 'hikayat',
+        topicLabel: 'Teks Hikayat',
+        stimulus: 'Syahdan, tatkala negeri dilanda paceklik panjang, Raja Indera Bangsawan memerintahkan seluruh lumbung istana dibuka lebar. Baginda turun langsung membagikan gandum kepada fakir miskin dan anak-anak yatim tanpa membeda-bedakan asal-usul rakyatnya.',
+        question: 'Nilai kehidupan yang dominan terkandung dalam kutipan hikayat tersebut adalah ....',
+        options: [
+          'A. Nilai estetika dan keindahan istana',
+          'B. Nilai sosial berupa kepedulian dan kemurahan hati pemimpin kepada rakyat',
+          'C. Nilai kesaktian dan kekuatan supranatural',
+          'D. Nilai pendidikan formal di lingkungan kerajaan',
+          'E. Nilai persaingan kekuasaan antarbangsawan'
+        ],
+        correctAnswer: 'B. Nilai sosial berupa kepedulian dan kemurahan hati pemimpin kepada rakyat',
+        steps: [
+          {
+            title: 'Langkah 1: Fokus pada Perilaku Tokoh Utama',
+            detail: 'Raja Indera Bangsawan membuka lumbung istana saat paceklik dan membagikan makanan langsung kepada fakir miskin serta anak yatim.'
+          },
+          {
+            title: 'Langkah 2: Hubungkan dengan Kategori Nilai Hikayat',
+            detail: 'Tindakan tolong-menolong, empati terhadap sesama, dan keadilan sosial terhadap rakyat kecil termasuk dalam nilai sosial.'
+          },
+          {
+            title: 'Langkah 3: Simpulan Jawaban',
+            detail: 'Oleh karena itu, jawaban yang tepat adalah opsi B.'
+          }
+        ]
+      },
+      {
+        id: 'cs-7',
+        topic: 'eksposisi',
+        topicLabel: 'Teks Eksposisi',
+        stimulus: 'Pengelolaan sampah plastik di kawasan perkotaan memerlukan kolaborasi terpadu antara pemerintah dan masyarakat. Berdasarkan data Kementerian Lingkungan Hidup, timbulan sampah plastik nasional meningkat sebesar 15 persen dalam lima tahun terakhir akibat tingginya konsumsi kemasan sekali pakai. Oleh karena itu, penerapan kebijakan pembatasan kantong plastik dan edukasi daur ulang harus segera diperluas.',
+        question: 'Konjungsi kausalitas dan bagian struktur pada kalimat terakhir kutipan teks eksposisi tersebut secara berturut-turut adalah ....',
+        options: [
+          'A. "dan" — Tesis',
+          'B. "berdasarkan" — Argumentasi',
+          'C. "oleh karena itu" — Penegasan ulang / rekomendasi',
+          'D. "akibat" — Orientasi',
+          'E. "dalam" — Deskripsi manfaat'
+        ],
+        correctAnswer: 'C. "oleh karena itu" — Penegasan ulang / rekomendasi',
+        steps: [
+          {
+            title: 'Langkah 1: Identifikasi Kalimat Terakhir & Konjungsinya',
+            detail: 'Kalimat terakhir berbunyi: "Oleh karena itu, penerapan kebijakan pembatasan kantong plastik dan edukasi daur ulang harus segera diperluas." Konjungsi yang mengawali kalimat ini adalah "Oleh karena itu" (konjungsi kausalitas antarkalimat).'
+          },
+          {
+            title: 'Langkah 2: Tentukan Fungsi Struktur Paragraf',
+            detail: 'Kalimat pertama adalah Tesis (gagasan utama), kalimat kedua adalah Argumentasi (data statistik 15%), dan kalimat ketiga adalah Penegasan Ulang yang memuat rekomendasi tindakan.'
+          },
+          {
+            title: 'Langkah 3: Simpulan Jawaban',
+            detail: 'Pasangan yang tepat adalah "oleh karena itu" dan penegasan ulang/rekomendasi (Opsi C).'
+          }
+        ]
+      },
+      {
+        id: 'cs-8',
+        topic: 'eksposisi',
+        topicLabel: 'Teks Eksposisi',
+        stimulus: 'Literasi keuangan digital menjadi keterampilan esensial bagi generasi muda saat ini. Kemudahan akses layanan pinjaman daring dan investasi instan sering kali menjebak pelajar yang belum memahami manajemen risiko. Tanpa pemahaman yang memadai, kemajuan teknologi finansial justru dapat memicu perilaku konsumtif.',
+        question: 'Gagasan pokok (tesis) yang dikembangkan pada paragraf eksposisi tersebut adalah ....',
+        options: [
+          'A. Pelajar dilarang menggunakan teknologi finansial',
+          'B. Literasi keuangan digital merupakan keterampilan penting bagi generasi muda',
+          'C. Semua layanan investasi daring pasti merugikan masyarakat',
+          'D. Perilaku konsumtif hanya terjadi di kota-kota besar',
+          'E. Teknologi finansial tidak memiliki manfaat bagi pelajar'
+        ],
+        correctAnswer: 'B. Literasi keuangan digital merupakan keterampilan penting bagi generasi muda',
+        steps: [
+          {
+            title: 'Langkah 1: Cari Kalimat Utama Paragraf',
+            detail: 'Paragraf tersebut berpola deduktif dengan kalimat utama terletak di awal paragraf: "Literasi keuangan digital menjadi keterampilan esensial bagi generasi muda saat ini."'
+          },
+          {
+            title: 'Langkah 2: Periksa Kalimat Penjelas',
+            detail: 'Kalimat kedua dan ketiga menjelaskan alasan (argumen) mengapa literasi keuangan digital penting, yakni agar terhindar dari jebakan investasi instan dan perilaku konsumtif.'
+          },
+          {
+            title: 'Langkah 3: Simpulan Jawaban',
+            detail: 'Gagasan pokoknya sesuai dengan pernyataan pada opsi B.'
+          }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 3. BANK SOAL EVALUASI MANDIRI (32 SOAL — 8 PER MATERI)
+     *************************************************************************/
+    const BANK_SOAL = [
+      // ==================== MATERI 1: TEKS LHO (8 SOAL) ====================
+      {
+        id: 'lho-1',
+        topic: 'lho',
+        topicLabel: 'Teks LHO',
+        stimulus: 'Komodo (Varanus komodoensis) adalah spesies kadal terbesar di dunia yang hidup di Pulau Komodo, Rinca, Flores, Gili Motang, dan Gili Dasami di Provinsi Nusa Tenggara Timur.',
+        question: 'Tujuan utama penulisan kutipan teks laporan hasil observasi di atas adalah ....',
+        options: [
+          'Memberikan informasi umum dan faktual mengenai klasifikasi serta habitat asli komodo',
+          'Mengajak wisatawan untuk segera berlibur ke Nusa Tenggara Timur',
+          'Menceritakan pengalaman pribadi penulis saat bertemu komodo',
+          'Menyindir kurangnya fasilitas wisata di Pulau Komodo',
+          'Menjelaskan langkah-langkah cara memelihara kadal besar'
+        ],
+        correctIndex: 0,
+        explanation: 'Teks LHO bertujuan menyampaikan informasi faktual dan objektif. Kutipan tersebut mendefinisikan komodo sebagai spesies kadal terbesar beserta sebaran habitat aslinya.'
+      },
+      {
+        id: 'lho-2',
+        topic: 'lho',
+        topicLabel: 'Teks LHO',
+        stimulus: 'Lidah buaya memiliki daun tebal berdaging dengan tepi bergerigi kecil. Di dalam daunnya terdapat gel bening yang mengandung vitamin, enzim, serta asam amino.',
+        question: 'Berdasarkan struktur teks laporan hasil observasi, paragraf tersebut merupakan bagian ....',
+        options: [
+          'Deskripsi bagian',
+          'Pernyataan umum',
+          'Deskripsi manfaat',
+          'Abstraksi observasi',
+          'Penegasan ulang'
+        ],
+        correctIndex: 0,
+        explanation: 'Paragraf tersebut memerinci ciri fisik spesifik objek (bentuk daun, tepi daun, dan kandungan di dalam daun), sehingga termasuk struktur Deskripsi Bagian.'
+      },
+      {
+        id: 'lho-3',
+        topic: 'lho',
+        topicLabel: 'Teks LHO',
+        stimulus: '(1) Wayang kulit merupakan seni pertunjukan tradisional Indonesia yang berkembang pesat di Pulau Jawa. (2) Wayang ini dibuat dari lembaran kulit kerbau yang ditatah halus dan diberi warna. (3) Pertunjukan wayang biasanya diiringi alunan gamelan dan dipandu oleh seorang dalang. (4) Selain sebagai hiburan, wayang berfungsi sebagai media pendidikan budi pekerti.',
+        question: 'Kalimat yang menyatakan deskripsi manfaat dalam kutipan teks LHO di atas ditunjukkan oleh nomor ....',
+        options: [
+          'Kalimat (4)',
+          'Kalimat (1)',
+          'Kalimat (2)',
+          'Kalimat (3)',
+          'Kalimat (1) dan (2)'
+        ],
+        correctIndex: 0,
+        explanation: 'Kalimat (4) menjelaskan kegunaan atau fungsi objek ("berfungsi sebagai media pendidikan budi pekerti"), yang merupakan ciri utama struktur Deskripsi Manfaat.'
+      },
+      {
+        id: 'lho-4',
+        topic: 'lho',
+        topicLabel: 'Teks LHO',
+        stimulus: 'Bunga raflesia (Rafflesia arnoldii) tidak memiliki akar, batang, maupun daun sejati karena hidup sebagai parasit obligat pada tumbuhan inang dari genus Tetrastigma.',
+        question: 'Istilah teknis bidang biologi yang terdapat dalam kalimat observasi tersebut adalah ....',
+        options: [
+          'Parasit obligat dan genus',
+          'Bunga raflesia dan batang',
+          'Daun sejati dan tumbuhan',
+          'Tidak memiliki dan hidup',
+          'Akar dan tumbuhan inang'
+        ],
+        correctIndex: 0,
+        explanation: 'Istilah teknis adalah kosakata khusus bidang keilmuan tertentu. "Parasit obligat" dan "genus" merupakan istilah teknis dalam ilmu biologi.'
+      },
+      {
+        id: 'lho-5',
+        topic: 'lho',
+        topicLabel: 'Teks LHO',
+        stimulus: 'Perhatikan pernyataan berikut:\n1. Memuat opini subjektif dan perasaan penulis.\n2. Disusun berdasarkan fakta empiris hasil pengamatan.\n3. Menggunakan bahasa baku dan istilah keilmuan.\n4. Bersifat imajinatif dan menghibur pembaca.',
+        question: 'Ciri-ciri teks laporan hasil observasi yang tepat ditunjukkan oleh nomor ....',
+        options: [
+          '2 dan 3',
+          '1 dan 2',
+          '1 dan 4',
+          '2 dan 4',
+          '3 dan 4'
+        ],
+        correctIndex: 0,
+        explanation: 'Teks LHO harus bersifat faktual/empiris (nomor 2) serta menggunakan ragam bahasa baku dan istilah keilmuan (nomor 3). Opini subjektif dan imajinasi bukan ciri LHO.'
+      },
+      {
+        id: 'lho-6',
+        topic: 'lho',
+        topicLabel: 'Teks LHO',
+        stimulus: 'Kelelawar buah memiliki indra penciuman yang sangat tajam untuk menemukan buah matang pada malam hari.',
+        question: 'Frasa verba dan frasa nomina yang terdapat pada kalimat tersebut secara berurutan adalah ....',
+        options: [
+          '"memiliki indra penciuman" dan "kelebihan/kelelawar buah"',
+          '"sangat tajam" dan "pada malam hari"',
+          '"untuk menemukan" dan "sangat tajam"',
+          '"malam hari" dan "sangat tajam"',
+          '"kelebihan buah" dan "sangat tajam"'
+        ],
+        correctIndex: 0,
+        explanation: 'Frasa verba berinti kata kerja ("memiliki indra penciuman"), sedangkan frasa nomina berinti kata benda ("kelelawar buah").'
+      },
+      {
+        id: 'lho-7',
+        topic: 'lho',
+        topicLabel: 'Teks LHO',
+        stimulus: 'Manakah di antara kalimat berikut yang merupakan kalimat definisi yang paling tepat untuk bagian pernyataan umum teks LHO?',
+        question: 'Pilihlah kalimat definisi yang paling tepat!',
+        options: [
+          'Biogas adalah gas yang dihasilkan oleh aktivitas anaerobik atau fermentasi bahan-bahan organik.',
+          'Biogas sebaiknya segera digunakan oleh seluruh warga desa agar hemat biaya.',
+          'Bau biogas yang dihasilkan dari kotoran ternak terkadang kurang sedap.',
+          'Tangki reaktor biogas di desa itu dicat dengan warna hijau cerah.',
+          'Petani merasa sangat senang setelah berhasil membuat instalasi biogas.'
+        ],
+        correctIndex: 0,
+        explanation: 'Kalimat pertama menggunakan kopula "adalah" serta memberikan batasan pengertian ilmiah mengenai biogas secara objektif.'
+      },
+      {
+        id: 'lho-8',
+        topic: 'lho',
+        topicLabel: 'Teks LHO',
+        stimulus: 'Pengamatan terhadap kelelawar menunjukkan bahwa mamalia terbang ini tidur menggantung terbalik pada siang hari dan aktif mencari makan pada malam hari (nokturnal).',
+        question: 'Makna istilah teknis "nokturnal" pada kalimat hasil observasi tersebut adalah ....',
+        options: [
+          'Hewan yang aktif beraktivitas pada malam hari',
+          'Hewan yang hidup di dalam gua gelap',
+          'Hewan yang hanya memakan serangga kecil',
+          'Hewan yang tidur sepanjang musim dingin',
+          'Hewan yang memiliki kemampuan ekolokasi'
+        ],
+        correctIndex: 0,
+        explanation: 'Dalam biologi, nokturnal merujuk pada perilaku hewan yang tidur pada siang hari dan aktif mencari makan atau beraktivitas pada malam hari.'
+      },
+
+      // ==================== MATERI 2: TEKS ANEKDOT (8 SOAL) ====================
+      {
+        id: 'ank-1',
+        topic: 'anekdot',
+        topicLabel: 'Teks Anekdot',
+        stimulus: 'Dalam sebuah rapat RT, seorang warga mengusulkan agar jalan kompleks yang rusak segera diperbaiki. Ketua panitia menjawab dengan bangga, "Tenang Pak, proposal perbaikan jalan sudah kami cetak dengan kertas paling mewah dan dijilid emas, meskipun dananya baru cukup untuk mencetak proposalnya saja!"',
+        question: 'Hal yang menjadikan teks tersebut termasuk teks anekdot dan bukan sekadar humor biasa adalah ....',
+        options: [
+          'Mengandung kritik sosial mengenai pemborosan administrasi dibanding kerja nyata',
+          'Bercerita tentang suasana rapat di lingkungan perumahan',
+          'Memiliki tokoh ketua panitia dan warga kompleks',
+          'Menggunakan kalimat langsung di dalam percakapan',
+          'Membuat pembaca tertawa karena kertas proposal dijilid emas'
+        ],
+        correctIndex: 0,
+        explanation: 'Perbedaan mendasar anekdot dengan humor biasa adalah adanya muatan kritik sosial atau sindiran halus terhadap fenomena sosial/layanan publik.'
+      },
+      {
+        id: 'ank-2',
+        topic: 'anekdot',
+        topicLabel: 'Teks Anekdot',
+        stimulus: 'Struktur teks anekdot terdiri atas lima bagian yang tersusun secara sistematis dari pembuka hingga penutup.',
+        question: 'Urutan struktur teks anekdot yang benar adalah ....',
+        options: [
+          'Abstraksi – Orientasi – Krisis – Reaksi – Koda',
+          'Orientasi – Abstraksi – Reaksi – Krisis – Koda',
+          'Pernyataan Umum – Deskripsi Bagian – Krisis – Koda',
+          'Tesis – Orientasi – Argumentasi – Reaksi – Simpulan',
+          'Abstraksi – Krisis – Orientasi – Koda – Reaksi'
+        ],
+        correctIndex: 0,
+        explanation: 'Struktur baku teks anekdot adalah Abstraksi (gambaran awal), Orientasi (latar peristiwa), Krisis (masalah/kekonyolan inti), Reaksi (tanggapan atas krisis), dan Koda (penutup).'
+      },
+      {
+        id: 'ank-3',
+        topic: 'anekdot',
+        topicLabel: 'Teks Anekdot',
+        stimulus: 'Pada bagian inilah muncul kekonyolan, kejanggalan, atau masalah utama yang menjadi inti sindiran dalam teks anekdot.',
+        question: 'Bagian struktur teks anekdot yang dimaksud pada pernyataan tersebut adalah ....',
+        options: [
+          'Krisis',
+          'Abstraksi',
+          'Orientasi',
+          'Koda',
+          'Reaksi'
+        ],
+        correctIndex: 0,
+        explanation: 'Krisis merupakan puncak atau inti persoalan unik/janggal dalam teks anekdot yang memicu munculnya reaksi dan sindiran.'
+      },
+      {
+        id: 'ank-4',
+        topic: 'anekdot',
+        topicLabel: 'Teks Anekdot',
+        stimulus: '"Apakah kita harus menunggu jembatan ini ambruk terlebih dahulu baru ada anggaran perbaikannya?" tanya seorang warga dalam dialog publik.',
+        question: 'Jenis kalimat yang digunakan oleh warga dalam kutipan anekdot tersebut adalah ....',
+        options: [
+          'Kalimat retoris',
+          'Kalimat definisi',
+          'Kalimat berita positif',
+          'Kalimat majemuk bertingkat',
+          'Kalimat pasif intransitif'
+        ],
+        correctIndex: 0,
+        explanation: 'Kalimat tersebut merupakan kalimat retoris, yaitu pertanyaan yang tidak membutuhkan jawaban harfiah karena bertujuan menyindir kelambanan perbaikan fasilitas umum.'
+      },
+      {
+        id: 'ank-5',
+        topic: 'anekdot',
+        topicLabel: 'Teks Anekdot',
+        stimulus: 'Setelah mendengar jawaban jujur anak kecil itu, sang pejabat terdiam seribu bahasa dan segera membatalkan rencana pesta perayaan proyek yang belum rampung tersebut.',
+        question: 'Dalam struktur teks anekdot, kutipan penutup yang menggambarkan perubahan sikap tokoh tersebut merupakan bagian ....',
+        options: [
+          'Koda',
+          'Abstraksi',
+          'Orientasi',
+          'Krisis',
+          'Tesis'
+        ],
+        correctIndex: 0,
+        explanation: 'Koda adalah bagian penutup cerita anekdot yang menandai berakhirnya peristiwa atau menunjukkan perubahan sikap tokoh setelah mengalami krisis dan reaksi.'
+      },
+      {
+        id: 'ank-6',
+        topic: 'anekdot',
+        topicLabel: 'Teks Anekdot',
+        stimulus: 'Suatu hari, seorang pengendara motor dihentikan polisi karena tidak memakai helm. Pengendara itu beralasan, "Maaf Pak, kepala saya terlalu penuh dengan pikiran cicilan sehingga helmnya tidak muat."',
+        question: 'Kaidah kebahasaan penanda waktu lampau pada kutipan anekdot di atas adalah ....',
+        options: [
+          'Suatu hari',
+          'Karena tidak',
+          'Terlalu penuh',
+          'Sehingga helmnya',
+          'Dihentikan polisi'
+        ],
+        correctIndex: 0,
+        explanation: 'Frasa "Suatu hari" merupakan keterangan waktu yang menyatakan peristiwa terjadi di masa lampau, salah satu ciri kebahasaan teks anekdot.'
+      },
+      {
+        id: 'ank-7',
+        topic: 'anekdot',
+        topicLabel: 'Teks Anekdot',
+        stimulus: 'Seorang pasien mengeluh kepada dokter tentang biaya pengobatan yang mahal. Dokter berkata, "Tenang Pak, setelah melihat tagihan ini, penyakit tekanan darah rendah Bapak pasti langsung sembuh total."',
+        question: 'Maksud sindiran dokter pada teks anekdot tersebut adalah ....',
+        options: [
+          'Biaya layanan kesehatan yang terlalu mahal hingga membuat pasien terkejut',
+          'Pasien tekanan darah rendah tidak perlu meminum obat dari dokter',
+          'Dokter tersebut tidak memiliki keahlian memeriksa tekanan darah',
+          'Tagihan rumah sakit dapat menggantikan fungsi obat-obatan medis',
+          'Pasien sebaiknya tidak pernah memeriksakan kesehatannya'
+        ],
+        correctIndex: 0,
+        explanation: 'Ucapan dokter menyindir mahalnya tarif pengobatan yang dapat membuat pasien kaget (seolah tekanan darahnya langsung naik/sembuh dari darah rendah).'
+      },
+      {
+        id: 'ank-8',
+        topic: 'anekdot',
+        topicLabel: 'Teks Anekdot',
+        stimulus: 'Perhatikan kalimat berikut: "Kemudian, petugas loket itu menyerahkan formulir pendaftaran sambil tersenyum ramah."',
+        question: 'Kata yang termasuk konjungsi temporal dan kata kerja aksi pada kalimat tersebut secara berturut-turut adalah ....',
+        options: [
+          '"kemudian" dan "menyerahkan"',
+          '"petugas" dan "tersenyum"',
+          '"loket" dan "ramah"',
+          '"sambil" dan "formulir"',
+          '"itu" dan "pendaftaran"'
+        ],
+        correctIndex: 0,
+        explanation: '"Kemudian" adalah konjungsi temporal (penghubung urutan waktu), sedangkan "menyerahkan" adalah kata kerja aksi (tindakan fisik).'
+      },
+
+      // ==================== MATERI 3: TEKS HIKAYAT (8 SOAL) ====================
+      {
+        id: 'hik-1',
+        topic: 'hikayat',
+        topicLabel: 'Teks Hikayat',
+        stimulus: 'Tatkala istri Raja Kabayan melahirkan, keluarlah seorang putra yang di tangan kanannya menggenggam sebilah keris emas dan di tangan kirinya memegang panah sakti.',
+        question: 'Karakteristik hikayat yang tampak jelas pada kutipan tersebut adalah ....',
+        options: [
+          'Kemustahilan dan kesaktian tokoh',
+          'Alur mundur dan sudut pandang orang pertama',
+          'Latar kehidupan masyarakat perkotaan modern',
+          'Kejelasan identitas pengarang karya sastra',
+          'Kritik sosial terhadap kebijakan ekonomi modern'
+        ],
+        correctIndex: 0,
+        explanation: 'Bayi lahir langsung menggenggam keris emas dan panah sakti merupakan peristiwa di luar nalar manusia (kemustahilan) yang menandai kesaktian tokoh.'
+      },
+      {
+        id: 'hik-2',
+        topic: 'hikayat',
+        topicLabel: 'Teks Hikayat',
+        stimulus: 'Sebagian besar naskah hikayat Nusantara tidak mencantumkan nama penulisnya karena diwariskan secara lisan dari generasi ke generasi sebagai milik bersama masyarakat.',
+        question: 'Istilah yang tepat untuk menggambarkan karakteristik hikayat tersebut adalah ....',
+        options: [
+          'Anonim',
+          'Istanasentris',
+          'Statis',
+          'Didaktis',
+          'Arkais'
+        ],
+        correctIndex: 0,
+        explanation: 'Anonim berarti tidak diketahui nama pengarangnya, merupakan salah satu ciri utama sastra lama seperti hikayat.'
+      },
+      {
+        id: 'hik-3',
+        topic: 'hikayat',
+        topicLabel: 'Teks Hikayat',
+        stimulus: 'Maka titah Baginda Raja kepada seluruh hulubalang, "Hendaklah kalian menjaga perbatasan negeri dengan penuh tanggung jawab serta jangan sekali-kali mengambil upeti melebihi ketentuan adat."',
+        question: 'Makna kata arkais "titah" dan "upeti" pada kutipan hikayat tersebut secara berurutan adalah ....',
+        options: [
+          'Perintah raja dan pajak/persembahan wajib',
+          'Permohonan rakyat dan hadiah pernikahan',
+          'Sumpah prajurit dan senjata pusaka',
+          'Nasihat ulama dan harta rampasan perang',
+          'Surat perjanjian dan wilayah kekuasaan'
+        ],
+        correctIndex: 0,
+        explanation: 'Dalam bahasa Melayu klasik, "titah" berarti kata atau perintah raja, sedangkan "upeti" berarti uang/persembahan wajib yang dibayarkan kepada raja atau penguasa.'
+      },
+      {
+        id: 'hik-4',
+        topic: 'hikayat',
+        topicLabel: 'Teks Hikayat',
+        stimulus: 'Meskipun difitnah oleh saudara-saudaranya dan diasingkan ke tengah hutan belantara, Si Miskin tetap bersabar, senantiasa berdoa kepada Tuhan Yang Maha Kuasa, serta tidak pernah menaruh dendam sedikit pun.',
+        question: 'Nilai kehidupan yang paling menonjol dalam kutipan hikayat tersebut adalah ....',
+        options: [
+          'Nilai religius dan nilai moral',
+          'Nilai budaya dan nilai estetika',
+          'Nilai ekonomi dan nilai politik',
+          'Nilai kepahlawanan dan nilai sejarah',
+          'Nilai edukasi dan nilai adat istiadat'
+        ],
+        correctIndex: 0,
+        explanation: 'Sikap senantiasa berdoa dan berserah diri kepada Tuhan mencerminkan nilai religius, sedangkan kesabaran serta tidak mendendam mencerminkan nilai moral.'
+      },
+      {
+        id: 'hik-5',
+        topic: 'hikayat',
+        topicLabel: 'Teks Hikayat',
+        stimulus: 'Sejak kecil, Pangeran Jaya Kusuma tekun berguru ilmu tata negara, memanah, serta ilmu pengetahuan kepada para cerdik pandai di balairung istana agar kelak menjadi pemimpin yang bijaksana.',
+        question: 'Nilai yang terkandung dalam penggalan hikayat di atas adalah ....',
+        options: [
+          'Nilai edukasi (pendidikan)',
+          'Nilai kemustahilan',
+          'Nilai mistis',
+          'Nilai humor',
+          'Nilai perdagangan'
+        ],
+        correctIndex: 0,
+        explanation: 'Ketekunan tokoh dalam menuntut ilmu pengetahuan dan keterampilan kepemimpinan menunjukkan nilai edukasi (pendidikan).'
+      },
+      {
+        id: 'hik-6',
+        topic: 'hikayat',
+        topicLabel: 'Teks Hikayat',
+        stimulus: 'Cerita berpusat di lingkungan kerajaan, mengisahkan kehidupan raja, permaisuri, pangeran, dan putri raja di dalam mahligai yang megah.',
+        question: 'Ciri hikayat yang sesuai dengan pernyataan di atas disebut ....',
+        options: [
+          'Istanasentris',
+          'Egosentris',
+          'Alur berbingkai',
+          'Realistis',
+          'Kontemporer'
+        ],
+        correctIndex: 0,
+        explanation: 'Istanasentris berarti pusat cerita berkisar pada kehidupan keluarga istana dan kaum bangsawan kerajaan.'
+      },
+      {
+        id: 'hik-7',
+        topic: 'hikayat',
+        topicLabel: 'Teks Hikayat',
+        stimulus: 'Manakah pernyataan yang paling tepat mengenai perbedaan antara teks hikayat dan cerita pendek (cerpen) modern?',
+        question: 'Pilihlah pernyataan perbandingan yang benar!',
+        options: [
+          'Hikayat bersifat anonim dan sarat kemustahilan, sedangkan cerpen mencantumkan nama pengarang dan berlatar logis/realistis',
+          'Hikayat berbentuk puisi terikat bait, sedangkan cerpen berbentuk prosa bebas',
+          'Hikayat menggunakan bahasa Indonesia modern, sedangkan cerpen menggunakan bahasa Melayu klasik',
+          'Hikayat selalu berakhir menyedihkan, sedangkan cerpen selalu berakhir bahagia',
+          'Hikayat menceritakan kehidupan masyarakat modern, sedangkan cerpen selalu berlatar kerajaan'
+        ],
+        correctIndex: 0,
+        explanation: 'Hikayat dan cerpen sama-sama berbentuk prosa naratif, tetapi hikayat anonim, istanasentris, dan penuh kemustahilan, sedangkan cerpen individual dan realistis.'
+      },
+      {
+        id: 'hik-8',
+        topic: 'hikayat',
+        topicLabel: 'Teks Hikayat',
+        stimulus: 'Hatta, arkian, syahdan, sebermula, alkisah.',
+        question: 'Deretan kata arkais di atas dalam teks hikayat umumnya berfungsi sebagai ....',
+        options: [
+          'Kata penghubung antarkalimat atau penanda awal paragraf/perpindahan peristiwa',
+          'Istilah teknis untuk menyebut senjata pusaka kerajaan',
+          'Kata sifat yang menggambarkan kecantikan putri raja',
+          'Kata kerja perintah dari raja kepada panglima perang',
+          'Kata ganti orang pertama tunggal dalam dialog istana'
+        ],
+        correctIndex: 0,
+        explanation: 'Kata-kata seperti hatta, syahdan, arkian, dan alkisah merupakan konjungsi/penanda wacana Melayu klasik untuk memulai kisah atau menghubungkan perpindahan peristiwa.'
+      },
+
+      // ==================== MATERI 4: TEKS EKSPOSISI (8 SOAL) ====================
+      {
+        id: 'eks-1',
+        topic: 'eksposisi',
+        topicLabel: 'Teks Eksposisi',
+        stimulus: 'Teks eksposisi disusun untuk memaparkan pengetahuan atau gagasan secara objektif berdasarkan fakta dan argumen logis.',
+        question: 'Struktur teks eksposisi yang tepat secara berurutan adalah ....',
+        options: [
+          'Tesis – Argumentasi – Penegasan Ulang',
+          'Orientasi – Komplikasi – Resolusi',
+          'Pernyataan Umum – Deskripsi Bagian – Simpulan',
+          'Abstraksi – Orientasi – Krisis – Reaksi – Koda',
+          'Tesis – Deskripsi Manfaat – Penutup'
+        ],
+        correctIndex: 0,
+        explanation: 'Teks eksposisi memiliki tiga struktur utama: Tesis (pernyataan pendapat), Argumentasi (alasan & bukti pendukung), dan Penegasan Ulang (reiterasi).'
+      },
+      {
+        id: 'eks-2',
+        topic: 'eksposisi',
+        topicLabel: 'Teks Eksposisi',
+        stimulus: 'Pemanfaatan energi surya di kawasan perumahan merupakan solusi strategis untuk menekan emisi karbon rumah tangga. Menurut laporan Badan Energi Terbarukan, pemasangan panel surya atap mampu mengurangi ketergantungan listrik berbahan bakar fosil hingga 40 persen.',
+        question: 'Kalimat kedua pada kutipan teks eksposisi tersebut berfungsi sebagai bagian ....',
+        options: [
+          'Argumentasi berupa data faktual yang memperkuat tesis',
+          'Tesis atau pernyataan pendapat awal penulis',
+          'Penegasan ulang dan rekomendasi akhir',
+          'Orientasi pengenalan tokoh peneliti',
+          'Deskripsi manfaat estetika panel surya'
+        ],
+        correctIndex: 0,
+        explanation: 'Kalimat pertama adalah Tesis, sedangkan kalimat kedua menyajikan bukti statistik dari lembaga resmi untuk memperkuat tesis tersebut (Argumentasi).'
+      },
+      {
+        id: 'eks-3',
+        topic: 'eksposisi',
+        topicLabel: 'Teks Eksposisi',
+        stimulus: 'Pertama, siapkan wadah komposter berlubang untuk sirkulasi udara. Kedua, masukkan sampah organik dapur seperti potongan sayur dan daun kering. Selanjutnya, tambahkan aktivator mikroorganisme dan tutup rapat selama tiga minggu hingga terbentuk pupuk kompos.',
+        question: 'Pola pengembangan paragraf eksposisi tersebut adalah ....',
+        options: [
+          'Eksposisi proses',
+          'Eksposisi pertentangan',
+          'Eksposisi perbandingan',
+          'Eksposisi definisi',
+          'Eksposisi klasifikasi'
+        ],
+        correctIndex: 0,
+        explanation: 'Paragraf tersebut memaparkan tahapan atau langkah-langkah pembuatan pupuk kompos secara berurutan (pertama, kedua, selanjutnya), yang merupakan ciri eksposisi proses.'
+      },
+      {
+        id: 'eks-4',
+        topic: 'eksposisi',
+        topicLabel: 'Teks Eksposisi',
+        stimulus: 'Tingginya curah hujan yang tidak diimbangi dengan ketersediaan daerah resapan air mengakibatkan banjir kerap melanda kawasan hilir. Oleh sebab itu, pembangunan sumur resapan wajib digalakkan.',
+        question: 'Konjungsi kausalitas (sebab-akibat) yang terdapat dalam kutipan teks eksposisi tersebut adalah ....',
+        options: [
+          '"mengakibatkan" dan "oleh sebab itu"',
+          '"yang" dan "dengan"',
+          '"tidak" dan "kerap"',
+          '"wajib" dan "kawasan"',
+          '"tingginya" dan "pembangunan"'
+        ],
+        correctIndex: 0,
+        explanation: 'Kata "mengakibatkan" dan frasa penghubung antarkalimat "oleh sebab itu" menyatakan hubungan sebab-akibat (kausalitas) dalam argumentasi.'
+      },
+      {
+        id: 'eks-5',
+        topic: 'eksposisi',
+        topicLabel: 'Teks Eksposisi',
+        stimulus: 'Berbeda dengan transportasi pribadi yang menyumbang kemacetan dan polusi udara tinggi, transportasi massal terintegrasi justru mampu mengangkut ratusan penumpang sekaligus dengan jejak karbon jauh lebih rendah.',
+        question: 'Jenis pengembangan teks eksposisi yang digunakan pada paragraf tersebut adalah ....',
+        options: [
+          'Eksposisi pertentangan',
+          'Eksposisi definisi',
+          'Eksposisi proses',
+          'Eksposisi ilustrasi',
+          'Eksposisi laporan'
+        ],
+        correctIndex: 0,
+        explanation: 'Paragraf mengontraskan dua hal yang berlawanan (transportasi pribadi vs transportasi massal terintegrasi) dengan penanda "Berbeda dengan... justru...", sehingga disebut eksposisi pertentangan.'
+      },
+      {
+        id: 'eks-6',
+        topic: 'eksposisi',
+        topicLabel: 'Teks Eksposisi',
+        stimulus: 'Kita perlu membiasakan budaya membaca buku nonfiksi sejak bangku sekolah. Kebiasaan ini melatih nalar kritis serta memperluas cakrawala berpikir generasi muda.',
+        question: 'Jenis pronomina (kata ganti) yang digunakan pada kata "kita" dan frasa "kebiasaan ini" secara berturut-turut adalah ....',
+        options: [
+          'Pronomina persona dan pronomina penunjuk',
+          'Pronomina penanya dan pronomina persona',
+          'Pronomina penghubung dan pronomina tak tentu',
+          'Pronomina penunjuk dan pronomina pemilik',
+          'Pronomina persona tunggal dan pronomina penanya'
+        ],
+        correctIndex: 0,
+        explanation: '"Kita" adalah pronomina persona (kata ganti orang pertama jamak), sedangkan "ini" dalam "kebiasaan ini" adalah pronomina penunjuk.'
+      },
+      {
+        id: 'eks-7',
+        topic: 'eksposisi',
+        topicLabel: 'Teks Eksposisi',
+        stimulus: 'Peningkatan kualitas pendidikan vokasi sangat krusial untuk menyiapkan lulusan yang kompeten dan adaptif terhadap perkembangan industri.',
+        question: 'Kata bercetak leksikal adjektiva (kata sifat) pada kalimat eksposisi tersebut adalah ....',
+        options: [
+          'Krusial, kompeten, dan adaptif',
+          'Peningkatan, kualitas, dan pendidikan',
+          'Untuk, terhadap, dan yang',
+          'Menyiapkan, lulusan, dan industri',
+          'Sangat, perkembangan, dan vokasi'
+        ],
+        correctIndex: 0,
+        explanation: 'Krusial (sangat penting), kompeten (cakap/ahli), dan adaptif (mudah menyesuaikan diri) merupakan kata sifat (adjektiva) yang menjelaskan keadaan.'
+      },
+      {
+        id: 'eks-8',
+        topic: 'eksposisi',
+        topicLabel: 'Teks Eksposisi',
+        stimulus: 'Dengan demikian, sinergi antara keluarga, sekolah, dan pemerintah merupakan kunci utama dalam mewujudkan generasi emas yang berkarakter dan melek teknologi.',
+        question: 'Berdasarkan isi dan penanda kebahasaannya ("Dengan demikian"), kalimat tersebut paling tepat ditempatkan pada bagian ....',
+        options: [
+          'Penegasan ulang (reiterasi)',
+          'Tesis awal',
+          'Argumentasi statistik',
+          'Abstraksi cerita',
+          'Deskripsi bagian'
+        ],
+        correctIndex: 0,
+        explanation: 'Konjungsi simpulan "Dengan demikian" yang merangkum kembali gagasan inti menandai bagian Penegasan Ulang pada akhir teks eksposisi.'
+      }
+    ];
+
+    /*************************************************************************
+     * 4. MANAJEMEN STATE & LOCALSTORAGE (PROGRES BELAJAR PERANGKAT SISWA)
+     *************************************************************************/
+    const STORAGE_KEY = 'ruang_belajar_bindo_k10_v1';
+
+    let appState = {
+      completedMateri: [], // array of materi ids: ['lho', 'anekdot', ...]
+      quizHistory: [],     // array of { date, topicLabel, score, correct, total }
+      wrongQuestionIds: [] // array of question ids that student got wrong
+    };
+
+    // Active Quiz Session State
+    let quizSession = {
+      active: false,
+      mode: 'normal', // 'normal' | 'wrong_retry'
+      topicLabel: '',
+      questions: [],  // shuffled questions with shuffled options
+      currentIndex: 0,
+      userAnswers: {}, // { qIndex: selectedOptionText }
+      doubts: {}       // { qIndex: true }
+    };
+
+    let activeMateriId = 'lho';
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState.completedMateri = Array.isArray(parsed.completedMateri) ? parsed.completedMateri : [];
+          appState.quizHistory = Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [];
+          appState.wrongQuestionIds = Array.isArray(parsed.wrongQuestionIds) ? parsed.wrongQuestionIds : [];
+        }
+      } catch (e) {
+        console.error('Gagal memuat progres dari localStorage:', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateAllBadgesAndStats();
+      } catch (e) {
+        console.error('Gagal menyimpan progres ke localStorage:', e);
+      }
+    }
+
+    /*************************************************************************
+     * 5. CUSTOM UI HELPERS (TOAST & MODAL CONFIRM — TANPA ALERT/CONFIRM)
+     *************************************************************************/
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+        warning: 'bg-amber-500 text-white border-amber-400',
+        info: 'bg-lilac-800 text-white border-lilac-700'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 fade-in ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    let confirmCallback = null;
+    function showConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') confirmCallback();
+      closeConfirmModal();
+    });
+
+    /*************************************************************************
+     * 6. NAVIGASI HALAMAN & DASHBOARD
+     *************************************************************************/
+    function navigateTo(viewName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update active nav styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === viewName) {
+          btn.classList.add('bg-white', 'text-lilac-800', 'shadow-xs');
+          btn.classList.remove('text-slate-600', 'hover:text-lilac-800');
+        } else {
+          btn.classList.remove('bg-white', 'text-lilac-800', 'shadow-xs');
+          btn.classList.add('text-slate-600', 'hover:text-lilac-800');
+        }
+      });
+
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        if (btn.dataset.nav === viewName) {
+          btn.classList.add('bg-lilac-100', 'text-lilac-900');
+        } else {
+          btn.classList.remove('bg-lilac-100', 'text-lilac-900');
+        }
+      });
+
+      if (viewName === 'beranda') renderDashboard();
+      if (viewName === 'materi') renderMateriView(activeMateriId);
+      if (viewName === 'contoh') renderContohSoal('all');
+      if (viewName === 'kuis' && !quizSession.active) resetQuizToSetup();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function updateAllBadgesAndStats() {
+      const wrongCount = appState.wrongQuestionIds.length;
+      const navBadge = document.getElementById('nav-wrong-badge');
+      const mobBadge = document.getElementById('mobile-wrong-badge');
+      if (wrongCount > 0) {
+        navBadge.textContent = wrongCount;
+        navBadge.classList.remove('hidden');
+        mobBadge.textContent = wrongCount;
+        mobBadge.classList.remove('hidden');
+      } else {
+        navBadge.classList.add('hidden');
+        mobBadge.classList.add('hidden');
+      }
+
+      // Setup wrong banner
+      const setupWrongBanner = document.getElementById('setup-wrong-banner');
+      if (wrongCount > 0) {
+        document.getElementById('setup-wrong-count').textContent = wrongCount;
+        setupWrongBanner.classList.remove('hidden');
+      } else {
+        setupWrongBanner.classList.add('hidden');
+      }
+    }
+
+    function renderDashboard() {
+      updateAllBadgesAndStats();
+
+      // Stat 1: Materi
+      const completedCount = appState.completedMateri.length;
+      document.getElementById('stat-materi-count').textContent = completedCount;
+      document.getElementById('stat-materi-bar').style.width = `${(completedCount / MATERI_DATA.length) * 100}%`;
+
+      // Stat 2: Rata-rata Nilai
+      const attempts = appState.quizHistory.length;
+      if (attempts > 0) {
+        const sum = appState.quizHistory.reduce((acc, item) => acc + item.score, 0);
+        const avg = Math.round(sum / attempts);
+        document.getElementById('stat-avg-score').textContent = avg;
+        document.getElementById('stat-quiz-attempts').textContent = `Dari ${attempts} sesi evaluasi`;
+      } else {
+        document.getElementById('stat-avg-score').textContent = '-';
+        document.getElementById('stat-quiz-attempts').textContent = 'Belum ada riwayat evaluasi';
+      }
+
+      // Stat 3: Bank Soal
+      document.getElementById('stat-total-bank').textContent = BANK_SOAL.length;
+
+      // Stat 4: Soal Salah
+      const wrongCount = appState.wrongQuestionIds.length;
+      document.getElementById('stat-wrong-count').textContent = wrongCount;
+      const retryBtn = document.getElementById('btn-dashboard-retry-wrong');
+      retryBtn.disabled = wrongCount === 0;
+
+      // Grid 4 Bab Materi
+      const grid = document.getElementById('dashboard-materi-grid');
+      grid.innerHTML = MATERI_DATA.map(m => {
+        const isDone = appState.completedMateri.includes(m.id);
+        return `
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:shadow-md transition border ${isDone ? 'border-emerald-300/80' : 'border-lilac-200'}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lilac-100 text-lilac-800 text-xs font-bold">
+                  <span>${m.icon}</span>
+                  <span>${m.bab}</span>
+                </span>
+                ${isDone
+                  ? '<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✓ Sudah Dipelajari</span>'
+                  : '<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">Belum Selesai</span>'
+                }
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-2">${m.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">${m.summary}</p>
+            </div>
+            <div class="flex items-center gap-2 pt-3 border-t border-lilac-100">
+              <button onclick="openMateriDirect('${m.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-lilac-600 hover:bg-lilac-700 text-white text-xs font-bold transition">
+                Baca Materi
+              </button>
+              <button onclick="startTopicQuizDirect('${m.id}')" class="py-2.5 px-4 rounded-xl bg-lilac-100 hover:bg-lilac-200 text-lilac-900 text-xs font-bold transition">
+                Latihan Bab
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Riwayat Evaluasi
+      const historyContainer = document.getElementById('quiz-history-container');
+      if (appState.quizHistory.length === 0) {
+        historyContainer.innerHTML = `
+          <div class="text-center py-8 text-sm text-slate-500">
+            Belum ada riwayat evaluasi mandiri. Yuk, mulai kerjakan latihan soal di menu <strong>Evaluasi Mandiri</strong>!
+          </div>
+        `;
+      } else {
+        const rows = [...appState.quizHistory].reverse().slice(0, 8).map(h => `
+          <tr class="border-b border-lilac-100 last:border-none">
+            <td class="py-3 px-3 text-xs text-slate-500">${h.date}</td>
+            <td class="py-3 px-3 text-xs sm:text-sm font-semibold text-slate-800">${h.topicLabel}</td>
+            <td class="py-3 px-3 text-xs text-slate-600">${h.correct} / ${h.total} benar</td>
+            <td class="py-3 px-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${h.score >= 75 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${h.score}
+              </span>
+            </td>
+          </tr>
+        `).join('');
+
+        historyContainer.innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-xs font-bold uppercase text-slate-500 border-b border-lilac-200">
+                <th class="py-2.5 px-3">Waktu</th>
+                <th class="py-2.5 px-3">Materi / Mode</th>
+                <th class="py-2.5 px-3">Ketepatan</th>
+                <th class="py-2.5 px-3">Nilai</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+    }
+
+    function confirmResetProgress() {
+      showConfirmModal(
+        'Reset Semua Progres Belajar?',
+        'Seluruh status materi yang sudah dipelajari, riwayat nilai kuis, dan daftar soal salah akan dihapus dari perangkat ini.',
+        () => {
+          appState = { completedMateri: [], quizHistory: [], wrongQuestionIds: [] };
+          saveProgress();
+          renderDashboard();
+          showToast('Progres belajar berhasil diatur ulang.', 'info');
+        }
+      );
+    }
+
+    /*************************************************************************
+     * 7. MODUL MATERI PEMBELAJARAN
+     *************************************************************************/
+    function openMateriDirect(materiId) {
+      activeMateriId = materiId;
+      navigateTo('materi');
+    }
+
+    function renderMateriView(materiId) {
+      activeMateriId = materiId;
+      const tabsContainer = document.getElementById('materi-tabs');
+      tabsContainer.innerHTML = MATERI_DATA.map(m => {
+        const isActive = m.id === materiId;
+        const isDone = appState.completedMateri.includes(m.id);
+        return `
+          <button onclick="renderMateriView('${m.id}')" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
+            isActive
+              ? 'bg-lilac-600 text-white shadow-md shadow-lilac-600/20'
+              : 'bg-white text-slate-700 border border-lilac-200 hover:bg-lilac-50'
+          }">
+            <span>${m.icon}</span>
+            <span>${m.shortTitle}</span>
+            ${isDone ? '<span class="text-xs">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      const materi = MATERI_DATA.find(m => m.id === materiId) || MATERI_DATA[0];
+      const isCompleted = appState.completedMateri.includes(materi.id);
+
+      const contentArea = document.getElementById('materi-content-area');
+      contentArea.innerHTML = `
+        <div class="border-b border-lilac-100 pb-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-lilac-100 text-lilac-800 text-xs font-bold mb-2">${materi.bab} • Kurikulum Merdeka</span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">${materi.title}</h3>
+          </div>
+          <button onclick="toggleMateriCompleted('${materi.id}')" class="self-start sm:self-auto px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
+            isCompleted
+              ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+              : 'bg-lilac-600 hover:bg-lilac-700 text-white shadow-sm'
+          }">
+            <span>${isCompleted ? '✓ Sudah Dipelajari' : 'Tandai Sudah Dipelajari'}</span>
+          </button>
+        </div>
+
+        <div class="space-y-8 reading-prose text-slate-700 text-sm sm:text-[15px]">
+          ${materi.sections.map(sec => `
+            <div>
+              <h4 class="font-display font-bold text-lg sm:text-xl text-lilac-900 mb-3">${sec.heading}</h4>
+              <div>${sec.content}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-lilac-100 flex flex-wrap items-center justify-between gap-4">
+          <button onclick="navigateTo('contoh'); renderContohSoal('${materi.id}')" class="px-5 py-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-xs sm:text-sm transition">
+            Lihat Contoh Soal ${materi.shortTitle} →
+          </button>
+          <button onclick="startTopicQuizDirect('${materi.id}')" class="px-5 py-3 rounded-2xl bg-lilac-600 hover:bg-lilac-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+            Uji Pemahaman Bab Ini (8 Soal) →
+          </button>
+        </div>
+      `;
+    }
+
+    function toggleMateriCompleted(materiId) {
+      const idx = appState.completedMateri.indexOf(materiId);
+      if (idx === -1) {
+        appState.completedMateri.push(materiId);
+        showToast('Hebat! Materi ditandai sudah dipelajari.', 'success');
+      } else {
+        appState.completedMateri.splice(idx, 1);
+        showToast('Status selesai materi dibatalkan.', 'info');
+      }
+      saveProgress();
+      renderMateriView(materiId);
+    }
+
+    /*************************************************************************
+     * 8. CONTOH SOAL & PEMBAHASAN BERTAHAP
+     *************************************************************************/
+    function renderContohSoal(filterTopic = 'all') {
+      document.querySelectorAll('.contoh-filter-btn').forEach(btn => {
+        if (btn.dataset.contohFilter === filterTopic) {
+          btn.className = 'contoh-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-lilac-600 text-white transition';
+        } else {
+          btn.className = 'contoh-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-lilac-200 hover:bg-lilac-50 transition';
+        }
+      });
+
+      const list = filterTopic === 'all'
+        ? CONTOH_SOAL_DATA
+        : CONTOH_SOAL_DATA.filter(item => item.topic === filterTopic);
+
+      const container = document.getElementById('contoh-soal-list');
+      container.innerHTML = list.map((item, idx) => `
+        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-lilac-100 text-lilac-800 text-xs font-bold">Contoh Soal #${idx + 1} • ${item.topicLabel}</span>
+            <button onclick="revealAllSteps('${item.id}')" class="text-xs font-bold text-lilac-700 hover:underline">Buka Semua Langkah</button>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-lilac-50/80 border-l-4 border-lilac-600 text-slate-800 text-sm leading-relaxed italic mb-4">
+            "${item.stimulus}"
+          </div>
+
+          <p class="font-bold text-slate-900 text-sm sm:text-base mb-4">${item.question}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6 text-xs sm:text-sm text-slate-700">
+            ${item.options.map(opt => `<div class="p-3 rounded-xl bg-white border border-slate-200">${opt}</div>`).join('')}
+          </div>
+
+          <!-- Pembahasan Bertahap Interaktif -->
+          <div class="space-y-3 border-t border-lilac-100 pt-5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-2">Pembahasan Bertahap (Klik tiap langkah untuk membuka):</div>
+            ${item.steps.map((st, sIdx) => `
+              <div class="rounded-2xl border border-indigo-100 bg-white overflow-hidden">
+                <button onclick="toggleStep('${item.id}-step-${sIdx}')" class="w-full px-4 py-3 text-left flex items-center justify-between gap-2 bg-indigo-50/60 hover:bg-indigo-50 transition">
+                  <span class="font-bold text-xs sm:text-sm text-indigo-950">${st.title}</span>
+                  <span class="text-xs font-bold text-indigo-600">Lihat ↓</span>
+                </button>
+                <div id="${item.id}-step-${sIdx}" class="hidden px-4 py-3 text-xs sm:text-sm text-slate-700 leading-relaxed bg-white border-t border-indigo-50">
+                  ${st.detail}
+                </div>
+              </div>
+            `).join('')}
+
+            <div id="${item.id}-final-ans" class="hidden mt-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold">
+              ✓ Kunci Jawaban Benar: ${item.correctAnswer}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleStep(stepDomId) {
+      const el = document.getElementById(stepDomId);
+      if (el) el.classList.toggle('hidden');
+      const baseId = stepDomId.split('-step-')[0];
+      const finalAns = document.getElementById(`${baseId}-final-ans`);
+      if (finalAns) finalAns.classList.remove('hidden');
+    }
+
+    function revealAllSteps(itemId) {
+      [0, 1, 2].forEach(i => {
+        const el = document.getElementById(`${itemId}-step-${i}`);
+        if (el) el.classList.remove('hidden');
+      });
+      const finalAns = document.getElementById(`${itemId}-final-ans`);
+      if (finalAns) finalAns.classList.remove('hidden');
+    }
+
+    /*************************************************************************
+     * 9. BANK SOAL, PENGACAKAN FISHER-YATES & MESIN EVALUASI MANDIRI
+     *************************************************************************/
+    // Algoritma Fisher-Yates Shuffle yang akurat
+    function fisherYatesShuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function updateAvailableCountInfo() {
+      const topic = document.querySelector('input[name="quizTopic"]:checked')?.value || 'all';
+      const count = parseInt(document.querySelector('input[name="quizCount"]:checked')?.value || '10', 10);
+      const note = document.getElementById('quiz-count-note');
+      if (topic !== 'all' && count > 8) {
+        note.innerHTML = `<span class="text-amber-700 font-semibold">Info: Fokus satu materi memiliki 8 soal. Sistem akan menampilkan seluruh 8 soal bab tersebut secara acak.</span>`;
+      } else {
+        note.textContent = 'Urutan soal dan posisi pilihan jawaban (A–E) akan diacak secara otomatis di setiap sesi.';
+      }
+    }
+
+    function startTopicQuizDirect(topicId) {
+      navigateTo('kuis');
+      const radio = document.querySelector(`input[name="quizTopic"][value="${topicId}"]`);
+      if (radio) radio.checked = true;
+      startQuiz();
+    }
+
+    function prepareShuffledQuestions(rawQuestions) {
+      // Acak urutan soal
+      const shuffledQs = fisherYatesShuffle(rawQuestions);
+      // Untuk setiap soal, acak juga urutan opsi jawabannya tanpa merusak kunci jawaban
+      return shuffledQs.map(q => {
+        const correctText = q.options[q.correctIndex];
+        const shuffledOptions = fisherYatesShuffle(q.options);
+        return {
+          ...q,
+          shuffledOptions,
+          correctAnswerText: correctText
+        };
+      });
+    }
+
+    function startQuiz() {
+      const topic = document.querySelector('input[name="quizTopic"]:checked')?.value || 'all';
+      const requestedCount = parseInt(document.querySelector('input[name="quizCount"]:checked')?.value || '10', 10);
+
+      let pool = topic === 'all'
+        ? [...BANK_SOAL]
+        : BANK_SOAL.filter(q => q.topic === topic);
+
+      const finalQuestions = prepareShuffledQuestions(pool).slice(0, requestedCount);
+
+      const topicNames = {
+        all: 'Semua Materi (Campuran)',
+        lho: 'Teks Laporan Hasil Observasi',
+        anekdot: 'Teks Anekdot',
+        hikayat: 'Teks Hikayat',
+        eksposisi: 'Teks Eksposisi'
+      };
+
+      quizSession = {
+        active: true,
+        mode: 'normal',
+        topicLabel: `${topicNames[topic]} (${finalQuestions.length} Soal)`,
+        questions: finalQuestions,
+        currentIndex: 0,
+        userAnswers: {},
+        doubts: {}
+      };
+
+      showQuizActiveUI();
+    }
+
+    function startWrongQuestionsQuiz() {
+      if (appState.wrongQuestionIds.length === 0) {
+        showToast('Tidak ada soal salah yang tersimpan. Semua sudah tuntas!', 'success');
+        return;
+      }
+
+      const wrongPool = BANK_SOAL.filter(q => appState.wrongQuestionIds.includes(q.id));
+      if (wrongPool.length === 0) {
+        appState.wrongQuestionIds = [];
+        saveProgress();
+        return;
+      }
+
+      navigateTo('kuis');
+      const finalQuestions = prepareShuffledQuestions(wrongPool);
+
+      quizSession = {
+        active: true,
+        mode: 'wrong_retry',
+        topicLabel: `Latihan Ulang Soal Salah (${finalQuestions.length} Soal)`,
+        questions: finalQuestions,
+        currentIndex: 0,
+        userAnswers: {},
+        doubts: {}
+      };
+
+      showQuizActiveUI();
+    }
+
+    function showQuizActiveUI() {
+      document.getElementById('quiz-setup-panel').classList.add('hidden');
+      document.getElementById('quiz-result-panel').classList.add('hidden');
+      document.getElementById('quiz-active-panel').classList.remove('hidden');
+
+      document.getElementById('quiz-mode-badge').textContent = quizSession.topicLabel;
+      document.getElementById('quiz-total-num').textContent = quizSession.questions.length;
+
+      renderCurrentQuestion();
+      renderQuestionNumberGrid();
+    }
+
+    function renderCurrentQuestion() {
+      const idx = quizSession.currentIndex;
+      const total = quizSession.questions.length;
+      const q = quizSession.questions[idx];
+
+      document.getElementById('quiz-current-num').textContent = idx + 1;
+      document.getElementById('question-topic-tag').textContent = q.topicLabel;
+      document.getElementById('doubt-checkbox').checked = !!quizSession.doubts[idx];
+
+      const stimBox = document.getElementById('question-stimulus-box');
+      if (q.stimulus) {
+        stimBox.textContent = `"${q.stimulus}"`;
+        stimBox.classList.remove('hidden');
+      } else {
+        stimBox.classList.add('hidden');
+      }
+
+      document.getElementById('question-text').textContent = q.question;
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const selectedAnswer = quizSession.userAnswers[idx];
+      const optionsList = document.getElementById('question-options-list');
+
+      optionsList.innerHTML = q.shuffledOptions.map((optText, optIdx) => {
+        const isSelected = selectedAnswer === optText;
+        const safeOptAttr = optText.replace(/"/g, '&quot;');
+        return `
+          <button type="button" onclick="selectOption(${optIdx})" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${
+            isSelected
+              ? 'border-lilac-600 bg-lilac-50 text-lilac-950 shadow-xs'
+              : 'border-slate-200 bg-white hover:border-lilac-300 hover:bg-lilac-50/40 text-slate-800'
+          }">
+            <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold ${
+              isSelected ? 'bg-lilac-600 text-white' : 'bg-slate-100 text-slate-700'
+            }">${letters[optIdx]}</span>
+            <span class="text-sm sm:text-[15px] leading-relaxed pt-0.5">${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Update tombol navigasi bawah
+      document.getElementById('btn-prev-question').disabled = idx === 0;
+      const nextBtn = document.getElementById('btn-next-question');
+      const finishBtn = document.getElementById('btn-finish-quiz');
+
+      if (idx === total - 1) {
+        nextBtn.classList.add('hidden');
+        finishBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        finishBtn.classList.add('hidden');
+      }
+
+      // Update progress bar
+      const answeredCount = Object.keys(quizSession.userAnswers).length;
+      document.getElementById('quiz-answered-text').textContent = `${answeredCount} / ${total} soal`;
+      document.getElementById('quiz-progress-bar').style.width = `${(answeredCount / total) * 100}%`;
+    }
+
+    function selectOption(optIdx) {
+      const idx = quizSession.currentIndex;
+      const chosenText = quizSession.questions[idx].shuffledOptions[optIdx];
+      quizSession.userAnswers[idx] = chosenText;
+      renderCurrentQuestion();
+      renderQuestionNumberGrid();
+    }
+
+    function toggleDoubtCurrent() {
+      const idx = quizSession.currentIndex;
+      const checked = document.getElementById('doubt-checkbox').checked;
+      if (checked) {
+        quizSession.doubts[idx] = true;
+      } else {
+        delete quizSession.doubts[idx];
+      }
+      renderQuestionNumberGrid();
+    }
+
+    function renderQuestionNumberGrid() {
+      const grid = document.getElementById('question-number-grid');
+      grid.innerHTML = quizSession.questions.map((_, i) => {
+        const isCurrent = i === quizSession.currentIndex;
+        const isDoubt = !!quizSession.doubts[i];
+        const isAnswered = quizSession.userAnswers[i] !== undefined;
+
+        let styleClass = 'bg-white border border-slate-300 text-slate-700 hover:bg-lilac-50';
+        if (isDoubt) {
+          styleClass = 'bg-amber-400 text-amber-950 border border-amber-500';
+        } else if (isAnswered) {
+          styleClass = 'bg-lilac-600 text-white border border-lilac-600';
+        }
+
+        if (isCurrent) {
+          styleClass += ' ring-2 ring-offset-2 ring-indigo-500';
+        }
+
+        return `
+          <button onclick="jumpToQuestion(${i})" class="h-10 rounded-xl text-xs font-bold transition ${styleClass}">
+            ${i + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpToQuestion(index) {
+      quizSession.currentIndex = index;
+      renderCurrentQuestion();
+      renderQuestionNumberGrid();
+    }
+
+    function prevQuestion() {
+      if (quizSession.currentIndex > 0) {
+        quizSession.currentIndex--;
+        renderCurrentQuestion();
+        renderQuestionNumberGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (quizSession.currentIndex < quizSession.questions.length - 1) {
+        quizSession.currentIndex++;
+        renderCurrentQuestion();
+        renderQuestionNumberGrid();
+      }
+    }
+
+    function confirmAbortQuiz() {
+      showConfirmModal(
+        'Keluar dari Sesi Evaluasi?',
+        'Progres pengerjaan pada sesi kuis ini tidak akan disimpan jika Anda keluar sekarang.',
+        () => {
+          quizSession.active = false;
+          resetQuizToSetup();
+        }
+      );
+    }
+
+    function confirmFinishQuiz() {
+      const total = quizSession.questions.length;
+      const answered = Object.keys(quizSession.userAnswers).length;
+      const unanswered = total - answered;
+      const msg = unanswered > 0
+        ? `Masih ada ${unanswered} soal yang belum dijawab. Apakah Anda yakin ingin menyelesaikan dan mengoreksi jawaban sekarang?`
+        : 'Semua soal telah terjawab. Lanjutkan untuk melihat nilai dan pembahasan lengkap?';
+
+      showConfirmModal('Selesaikan Evaluasi?', msg, finalizeAndGradeQuiz);
+    }
+
+    function finalizeAndGradeQuiz() {
+      quizSession.active = false;
+      const total = quizSession.questions.length;
+      let correctCount = 0;
+
+      const wrongSet = new Set(appState.wrongQuestionIds);
+
+      quizSession.questions.forEach((q, idx) => {
+        const userAns = quizSession.userAnswers[idx];
+        const isCorrect = userAns === q.correctAnswerText;
+        if (isCorrect) {
+          correctCount++;
+          // Jika sebelumnya pernah salah dan kini dijawab benar, hapus dari daftar soal salah
+          wrongSet.delete(q.id);
+        } else {
+          // Simpan ID soal salah ke daftar untuk diulang
+          wrongSet.add(q.id);
+        }
+      });
+
+      appState.wrongQuestionIds = Array.from(wrongSet);
+
+      const wrongCount = total - correctCount;
+      const score = Math.round((correctCount / total) * 100);
+
+      // Simpan ke riwayat kuis
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      appState.quizHistory.push({
+        date: dateStr,
+        topicLabel: quizSession.topicLabel,
+        score,
+        correct: correctCount,
+        total
+      });
+
+      saveProgress();
+      renderQuizResult(score, correctCount, wrongCount, total);
+    }
+
+    function renderQuizResult(score, correctCount, wrongCount, total) {
+      document.getElementById('quiz-setup-panel').classList.add('hidden');
+      document.getElementById('quiz-active-panel').classList.add('hidden');
+      document.getElementById('quiz-result-panel').classList.remove('hidden');
+
+      document.getElementById('result-score-display').textContent = score;
+      document.getElementById('result-correct-count').textContent = correctCount;
+      document.getElementById('result-wrong-count').textContent = wrongCount;
+      document.getElementById('result-total-count').textContent = total;
+
+      let predicate = 'Terus Berlatih! Baca kembali modul materi dan coba ulangi soal yang salah.';
+      if (score >= 90) predicate = 'Istimewa! Pemahaman Anda sangat mendalam (Predikat A).';
+      else if (score >= 75) predicate = 'Baik Sekali! Anda telah melampaui batas ketuntasan (Predikat B).';
+      else if (score >= 60) predicate = 'Cukup Baik! Tingkatkan ketelitian pada analisis struktur dan kaidah kebahasaan.';
+
+      document.getElementById('result-predicate-text').textContent = predicate;
+
+      // Tombol Ulangi Soal yang Salah
+      const storedWrongTotal = appState.wrongQuestionIds.length;
+      const retryWrongBtn = document.getElementById('btn-result-retry-wrong');
+      if (storedWrongTotal > 0) {
+        document.getElementById('result-stored-wrong-count').textContent = storedWrongTotal;
+        retryWrongBtn.classList.remove('hidden');
+      } else {
+        retryWrongBtn.classList.add('hidden');
+      }
+
+      // Render Pembahasan Setiap Soal
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const reviewList = document.getElementById('result-review-list');
+      reviewList.innerHTML = quizSession.questions.map((q, idx) => {
+        const userAns = quizSession.userAnswers[idx];
+        const isCorrect = userAns === q.correctAnswerText;
+
+        return `
+          <div class="glass-card rounded-3xl p-6 border-2 ${isCorrect ? 'border-emerald-200' : 'border-rose-200'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-xl text-xs font-extrabold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                  Soal #${idx + 1} • ${isCorrect ? '✓ Benar' : '✕ Salah'}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-lilac-100 text-lilac-800 text-xs font-bold">${q.topicLabel}</span>
+              </div>
+            </div>
+
+            ${q.stimulus ? `<div class="p-3.5 rounded-xl bg-slate-50 border-l-4 border-lilac-500 text-xs sm:text-sm italic text-slate-700 mb-3">"${q.stimulus}"</div>` : ''}
+            <p class="font-bold text-slate-900 text-sm sm:text-base mb-4">${q.question}</p>
+
+            <div class="space-y-2 mb-4">
+              ${q.shuffledOptions.map((opt, oIdx) => {
+                const isThisCorrect = opt === q.correctAnswerText;
+                const isThisUser = opt === userAns;
+                let boxStyle = 'bg-white border-slate-200 text-slate-700';
+                let badge = '';
+
+                if (isThisCorrect) {
+                  boxStyle = 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold';
+                  badge = '<span class="ml-auto text-xs font-bold text-emerald-700">✓ Kunci Jawaban</span>';
+                } else if (isThisUser && !isThisCorrect) {
+                  boxStyle = 'bg-rose-50 border-rose-400 text-rose-950 font-semibold';
+                  badge = '<span class="ml-auto text-xs font-bold text-rose-700">✕ Jawaban Anda</span>';
+                }
+
+                return `
+                  <div class="p-3 rounded-xl border text-xs sm:text-sm flex items-center gap-2.5 ${boxStyle}">
+                    <span class="font-bold">${letters[oIdx]}.</span>
+                    <span>${opt}</span>
+                    ${badge}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${!userAns ? '<p class="text-xs font-bold text-rose-600 mb-3">Anda tidak memilih jawaban pada nomor ini.</p>' : ''}
+
+            <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-100 text-xs sm:text-sm text-indigo-950 leading-relaxed">
+              <strong class="block text-indigo-800 mb-1">💡 Pembahasan:</strong>
+              ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetQuizToSetup() {
+      quizSession.active = false;
+      updateAllBadgesAndStats();
+      updateAvailableCountInfo();
+      document.getElementById('quiz-active-panel').classList.add('hidden');
+      document.getElementById('quiz-result-panel').classList.add('hidden');
+      document.getElementById('quiz-setup-panel').classList.remove('hidden');
+    }
+
+    /*************************************************************************
+     * 10. FITUR UNDUH FILE INDEX.HTML UNTUK GITHUB PAGES
+     *************************************************************************/
+    function downloadStandaloneHTML() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('File index.html berhasil diunduh dan siap diunggah ke GitHub Pages!', 'success');
+      } catch (e) {
+        showToast('Gagal mengunduh file HTML.', 'error');
+      }
+    }
+
+    /*************************************************************************
+     * INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      navigateTo('beranda');
+    });
+  </script>
+</body>
+</html>
